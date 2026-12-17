@@ -10,7 +10,8 @@ import {
   Sparkles,
   CheckCircle2,
   RotateCcw,
-  Gauge
+  Gauge,
+  Palette
 } from 'lucide-react';
 import PipMascot from './PipMascot';
 import {
@@ -19,6 +20,7 @@ import {
   resolveSystemVoiceForPersona
 } from '../utils/voice';
 import { JINGLE_STYLES, soundFX } from '../utils/sound';
+import { BACKGROUND_THEMES, CRAYON_PRESETS } from '../utils/themes';
 
 const JINGLE_LIST = Object.values(JINGLE_STYLES);
 
@@ -82,7 +84,7 @@ export default function SettingsPage({ progress, onUpdate, onResetProgress, onBa
           ⚙️ Adventure Settings &amp; Voices
         </h1>
         <p className="text-sm sm:text-base font-bold text-white/90 mt-1">
-          Pick your favorite math narrator voice, customize step &amp; victory jingles, and set animation speed!
+          Customize your background world, pick your favorite math narrator voice, and tune step &amp; victory jingles!
         </p>
       </div>
 
@@ -92,6 +94,132 @@ export default function SettingsPage({ progress, onUpdate, onResetProgress, onBa
         size="sm"
         message="Choose one of our 3 friendly voices below and click Test Voice to hear how each coach sounds! Music jingles now play only after steps and celebrations."
       />
+
+      {/* SECTION 0: CUSTOMIZE BACKGROUND WORLD */}
+      <section className="bg-white rounded-3xl border-3 border-amber-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <h2 className="font-display font-bold text-2xl text-slate-800 flex items-center gap-2">
+            <Palette className="w-6 h-6 text-amber-500" /> Customize Background World
+          </h2>
+          <p className="text-sm font-bold text-slate-500">
+            Pick a magical adventure world or paint your own custom gradient colors!
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+          {BACKGROUND_THEMES.map((t) => {
+            const isSelected = (progress.bgTheme || 'meadow') === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  soundFX.playStepJingle();
+                  onUpdate({ bgTheme: t.id });
+                }}
+                data-theme-card={t.id}
+                className={`btn-3d rounded-2xl border-3 p-3 text-left transition-all cursor-pointer ${
+                  isSelected
+                    ? 'border-violet-500 bg-violet-50/70 ring-4 ring-violet-100 shadow-md'
+                    : 'border-slate-200 bg-white hover:border-amber-300'
+                }`}
+              >
+                <div
+                  style={
+                    t.id === 'custom'
+                      ? {
+                          background: `linear-gradient(135deg, ${progress.customBgTop || '#BAE6FD'}, ${progress.customBgBottom || '#FBCFE8'})`
+                        }
+                      : undefined
+                  }
+                  className={`h-16 rounded-xl mb-2.5 flex items-center justify-center text-3xl shadow-inner ${
+                    t.id === 'custom' ? '' : `bg-gradient-to-br ${t.swatch}`
+                  }`}
+                >
+                  {t.emoji}
+                </div>
+                <div className="flex items-center justify-between gap-1">
+                  <span className="font-display font-bold text-sm sm:text-base text-slate-800">
+                    {t.name}
+                  </span>
+                  {isSelected && <CheckCircle2 className="w-4 h-4 text-violet-600 shrink-0" />}
+                </div>
+                <p className="text-[11px] font-bold text-slate-500 mt-0.5 line-clamp-1">
+                  {t.tagline}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Custom Dual-Color Crayon & Color Picker */}
+        {(progress.bgTheme || 'meadow') === 'custom' && (
+          <div className="p-4 rounded-2xl bg-violet-50/80 border-2 border-violet-200 space-y-3">
+            <div className="font-display font-bold text-sm text-violet-900">
+              🎨 Paint Your Own Sky &amp; Meadow Colors!
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <label className="text-xs font-extrabold uppercase text-slate-600 flex items-center gap-2">
+                  Top Sky Color
+                  <input
+                    type="color"
+                    value={progress.customBgTop || '#BAE6FD'}
+                    onChange={(e) => onUpdate({ customBgTop: e.target.value, bgTheme: 'custom' })}
+                    className="w-8 h-8 rounded-lg cursor-pointer border-2 border-white shadow-xs"
+                  />
+                </label>
+                <div className="flex flex-wrap gap-1.5">
+                  {CRAYON_PRESETS.map((c) => (
+                    <button
+                      key={`top-${c.hex}`}
+                      type="button"
+                      onClick={() => {
+                        soundFX.click();
+                        onUpdate({ customBgTop: c.hex, bgTheme: 'custom' });
+                      }}
+                      title={`Top: ${c.name}`}
+                      style={{ backgroundColor: c.hex }}
+                      className={`w-7 h-7 rounded-full border-2 cursor-pointer transition-transform hover:scale-110 ${
+                        progress.customBgTop === c.hex ? 'border-slate-900 scale-110' : 'border-white shadow-xs'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-xs font-extrabold uppercase text-slate-600 flex items-center gap-2">
+                  Bottom Color
+                  <input
+                    type="color"
+                    value={progress.customBgBottom || '#FBCFE8'}
+                    onChange={(e) => onUpdate({ customBgBottom: e.target.value, bgTheme: 'custom' })}
+                    className="w-8 h-8 rounded-lg cursor-pointer border-2 border-white shadow-xs"
+                  />
+                </label>
+                <div className="flex flex-wrap gap-1.5">
+                  {CRAYON_PRESETS.map((c) => (
+                    <button
+                      key={`bot-${c.hex}`}
+                      type="button"
+                      onClick={() => {
+                        soundFX.click();
+                        onUpdate({ customBgBottom: c.hex, bgTheme: 'custom' });
+                      }}
+                      title={`Bottom: ${c.name}`}
+                      style={{ backgroundColor: c.hex }}
+                      className={`w-7 h-7 rounded-full border-2 cursor-pointer transition-transform hover:scale-110 ${
+                        progress.customBgBottom === c.hex ? 'border-slate-900 scale-110' : 'border-white shadow-xs'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
 
       {/* SECTION 1: VOICE SELECTION (3 DISTINCT VOICES) */}
       <section className="bg-white rounded-3xl border-3 border-sky-200 p-5 sm:p-6 shadow-sm space-y-4">

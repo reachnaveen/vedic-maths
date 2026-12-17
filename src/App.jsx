@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Volume2, VolumeX, Award, Map, Sparkles, X, Settings } from 'lucide-react';
+import { Volume2, VolumeX, Award, Map, Sparkles, X, Settings, Palette } from 'lucide-react';
 import GradeOperationMap from './components/GradeOperationMap';
 import MethodStudio from './components/MethodStudio';
 import SettingsPage from './components/SettingsPage';
@@ -9,6 +9,7 @@ import { loadProgress, saveProgress, getDefaultProgress } from './utils/storage'
 import { soundFX } from './utils/sound';
 import { voiceNarrator, getPersonaById } from './utils/voice';
 import { BUDDY_AVATARS, getBuddyById, toFriendlyTitle } from './utils/formatTitle';
+import { BACKGROUND_THEMES, getThemeById } from './utils/themes';
 
 export default function App() {
   const [curriculum, setCurriculum] = useState(null);
@@ -19,6 +20,7 @@ export default function App() {
   const [progress, setProgress] = useState(() => loadProgress());
   const [showBadges, setShowBadges] = useState(false);
   const [showBuddyPicker, setShowBuddyPicker] = useState(false);
+  const [showThemePicker, setShowThemePicker] = useState(false);
 
   useEffect(() => {
     soundFX.setConfig({
@@ -113,6 +115,9 @@ export default function App() {
       voiceEnabled: prev.voiceEnabled,
       voicePersona: prev.voicePersona,
       buddyAvatar: prev.buddyAvatar,
+      bgTheme: prev.bgTheme,
+      customBgTop: prev.customBgTop,
+      customBgBottom: prev.customBgBottom,
       defaultSpeed: prev.defaultSpeed
     }));
   };
@@ -151,11 +156,16 @@ export default function App() {
 
   const activePersona = getPersonaById(progress.voicePersona || 'pip');
   const activeBuddy = getBuddyById(progress.buddyAvatar || 'owl');
+  const activeTheme = getThemeById(progress.bgTheme || 'meadow');
   const audioOn = progress.soundEnabled !== false || progress.jinglesEnabled !== false;
 
   return (
     <div className="min-h-screen flex flex-col relative">
-      <AnimatedBackdrop />
+      <AnimatedBackdrop
+        themeId={progress.bgTheme || 'meadow'}
+        customBgTop={progress.customBgTop}
+        customBgBottom={progress.customBgBottom}
+      />
 
       {/* Bright Playful Toyland Navbar */}
       <header className="sticky top-0 z-40 bg-white/92 backdrop-blur-md border-b-4 border-sky-200 shadow-xs">
@@ -202,6 +212,71 @@ export default function App() {
                 <span className="hidden md:inline">Adventure Map</span>
               </button>
             )}
+
+            {/* Quick Background World Theme Switcher */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => {
+                  soundFX.pop();
+                  setShowBuddyPicker(false);
+                  setShowThemePicker((v) => !v);
+                }}
+                title="Customize Background World"
+                className="btn-3d px-2.5 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 font-extrabold text-xs sm:text-sm text-amber-900 flex items-center gap-1 cursor-pointer"
+              >
+                <Palette className="w-4 h-4 text-amber-600" />
+                <span className="text-sm">{activeTheme.emoji}</span>
+                <span className="hidden lg:inline">Theme</span>
+              </button>
+
+              <AnimatePresence>
+                {showThemePicker && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -8, scale: 0.92 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -6, scale: 0.92 }}
+                    className="absolute right-0 mt-2 w-64 bg-white rounded-3xl border-3 border-amber-300 shadow-xl p-3 z-50 space-y-2"
+                  >
+                    <div className="text-xs font-extrabold uppercase text-amber-700 px-1">
+                      🎨 Pick Your Background!
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      {BACKGROUND_THEMES.map((t) => (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => {
+                            soundFX.playStepJingle();
+                            updateSettings({ bgTheme: t.id });
+                            if (t.id === 'custom') {
+                              setShowThemePicker(false);
+                              setShowSettings(true);
+                            } else {
+                              setShowThemePicker(false);
+                            }
+                          }}
+                          className={`p-2 rounded-2xl border-2 text-left cursor-pointer transition-all ${
+                            activeTheme.id === t.id
+                              ? 'border-violet-500 bg-violet-50 scale-[1.02] shadow-xs'
+                              : 'border-slate-200 bg-slate-50 hover:bg-amber-50'
+                          }`}
+                        >
+                          <div
+                            className={`h-8 rounded-xl mb-1 flex items-center justify-center text-lg bg-gradient-to-r ${t.swatch}`}
+                          >
+                            {t.emoji}
+                          </div>
+                          <div className="text-[11px] font-extrabold text-slate-800 truncate">
+                            {t.name}
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
 
             {/* Buddy Avatar Sticker Picker */}
             <div className="relative">
@@ -361,6 +436,9 @@ export default function App() {
             curriculum={curriculum}
             progress={progress}
             buddy={activeBuddy}
+            themeId={progress.bgTheme || 'meadow'}
+            customBgTop={progress.customBgTop}
+            customBgBottom={progress.customBgBottom}
             onOpenMethod={openMethod}
           />
         )}

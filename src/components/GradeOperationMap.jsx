@@ -24,7 +24,16 @@ const GRADE_CANVAS_TINTS = {
 // Gentle Duolingo-style S-curve horizontal offsets (in px) for stepping stones
 const TRAIL_OFFSETS = [0, -76, -110, -56, 36, 98, 72, -16];
 
-export default function GradeOperationMap({ curriculum, progress, buddy, onOpenMethod }) {
+export default function GradeOperationMap({
+  curriculum,
+  progress,
+  buddy,
+  themeId = 'meadow',
+  customBgTop,
+  customBgBottom,
+  onOpenMethod
+}) {
+  const isDarkWorld = themeId === 'space';
   const [selectedGrade, setSelectedGrade] = useState('all');
   const [selectedOp, setSelectedOp] = useState('all');
   const [viewMode, setViewMode] = useState('trail'); // 'trail' | 'cards'
@@ -94,6 +103,9 @@ export default function GradeOperationMap({ curriculum, progress, buddy, onOpenM
         curriculum={curriculum}
         continueMethod={continueMethod}
         buddy={buddy}
+        themeId={themeId}
+        customBgTop={customBgTop}
+        customBgBottom={customBgBottom}
         totalStarsEarned={totalStarsEarned}
         totalStarsPossible={totalStarsPossible}
         completedMethods={completedMethods}
@@ -114,7 +126,11 @@ export default function GradeOperationMap({ curriculum, progress, buddy, onOpenM
       {/* 4 Big Chunky Squishy Operation Island Buttons */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-          <h2 className="font-display font-bold text-2xl sm:text-3xl text-slate-800 flex items-center gap-2">
+          <h2
+            className={`font-display font-bold text-2xl sm:text-3xl flex items-center gap-2 ${
+              isDarkWorld ? 'text-white drop-shadow' : 'text-slate-800'
+            }`}
+          >
             🏝️ Pick a Math Island
           </h2>
           {selectedOp !== 'all' && (
@@ -419,10 +435,20 @@ export default function GradeOperationMap({ curriculum, progress, buddy, onOpenM
                     {land.emoji}
                   </div>
                   <div>
-                    <h3 className="font-display font-bold text-2xl sm:text-3xl text-slate-800 leading-tight">
+                    <h3
+                      className={`font-display font-bold text-2xl sm:text-3xl leading-tight ${
+                        isDarkWorld ? 'text-white drop-shadow-xs' : 'text-slate-800'
+                      }`}
+                    >
                       {land.label}
                     </h3>
-                    <p className="text-xs sm:text-sm font-bold text-slate-500">{land.tagline}</p>
+                    <p
+                      className={`text-xs sm:text-sm font-bold ${
+                        isDarkWorld ? 'text-indigo-200' : 'text-slate-500'
+                      }`}
+                    >
+                      {land.tagline}
+                    </p>
                   </div>
                 </div>
                 <span className="px-3.5 py-1 rounded-full bg-white border-2 border-amber-200 font-extrabold text-xs text-amber-800">

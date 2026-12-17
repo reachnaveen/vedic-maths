@@ -4,12 +4,16 @@ import { Play } from 'lucide-react';
 import PipMascot from './PipMascot';
 import HeroToybox3D from './three/HeroToybox3D';
 import { toFriendlyTitle } from '../utils/formatTitle';
+import { getThemeById } from '../utils/themes';
 import { soundFX } from '../utils/sound';
 
 export default function StorybookSkyHeader({
   curriculum,
   continueMethod,
   buddy,
+  themeId = 'meadow',
+  customBgTop = '#BAE6FD',
+  customBgBottom = '#FBCFE8',
   totalStarsEarned,
   totalStarsPossible,
   completedMethods,
@@ -18,60 +22,83 @@ export default function StorybookSkyHeader({
   onRollOperation,
   onPlaySurprise
 }) {
+  const theme = getThemeById(themeId);
+  const isCustom = theme.id === 'custom';
+  const isDark = theme.heroDark;
+
   return (
-    <div className="relative rounded-[2.2rem] overflow-hidden border-4 border-sky-300 shadow-xl bg-gradient-to-b from-sky-300 via-sky-200 to-amber-100">
-      {/* Decorative Storybook Sky: Smiling Sun, Rainbow Arc, Fluffy Drifting Clouds */}
+    <div
+      style={
+        isCustom
+          ? { background: `linear-gradient(135deg, ${customBgTop} 0%, #FFFFFF 55%, ${customBgBottom} 100%)` }
+          : undefined
+      }
+      className={`relative rounded-[2.2rem] overflow-hidden border-4 ${theme.heroBorder} shadow-xl transition-all duration-500 ${
+        isCustom ? '' : `bg-gradient-to-b ${theme.heroBg}`
+      }`}
+    >
+      {/* Decorative Storybook Sky: Rainbow, Clouds/Stars, Rolling Hills */}
       <svg
         viewBox="0 0 1000 320"
         preserveAspectRatio="none"
         className="absolute inset-0 w-full h-full pointer-events-none select-none"
         aria-hidden="true"
       >
-        {/* Soft Rainbow Arc */}
-        <path d="M -40 310 Q 250 10 560 310" fill="none" stroke="#FDA4AF" strokeWidth="14" opacity="0.45" />
-        <path d="M -25 310 Q 250 30 545 310" fill="none" stroke="#FDE047" strokeWidth="14" opacity="0.5" />
-        <path d="M -10 310 Q 250 50 530 310" fill="none" stroke="#6EE7B7" strokeWidth="14" opacity="0.45" />
-        <path d="M 5 310 Q 250 70 515 310" fill="none" stroke="#93C5FD" strokeWidth="14" opacity="0.45" />
+        {!isDark && (
+          <>
+            <path d="M -40 310 Q 250 10 560 310" fill="none" stroke="#FDA4AF" strokeWidth="14" opacity="0.4" />
+            <path d="M -25 310 Q 250 30 545 310" fill="none" stroke="#FDE047" strokeWidth="14" opacity="0.45" />
+            <path d="M -10 310 Q 250 50 530 310" fill="none" stroke="#6EE7B7" strokeWidth="14" opacity="0.4" />
+            <path d="M 5 310 Q 250 70 515 310" fill="none" stroke="#93C5FD" strokeWidth="14" opacity="0.4" />
 
-        {/* Fluffy Clouds */}
-        <g className="animate-cloud" opacity="0.92">
-          <ellipse cx="140" cy="62" rx="46" ry="22" fill="#FFFFFF" />
-          <ellipse cx="172" cy="54" rx="34" ry="24" fill="#FFFFFF" />
-          <ellipse cx="112" cy="60" rx="28" ry="18" fill="#FFFFFF" />
-        </g>
-        <g className="animate-cloud" style={{ animationDelay: '2.4s' }} opacity="0.88">
-          <ellipse cx="620" cy="52" rx="44" ry="20" fill="#FFFFFF" />
-          <ellipse cx="655" cy="46" rx="32" ry="22" fill="#FFFFFF" />
-          <ellipse cx="592" cy="54" rx="26" ry="16" fill="#FFFFFF" />
-        </g>
+            <g className="animate-cloud" opacity="0.88">
+              <ellipse cx="140" cy="62" rx="46" ry="22" fill="#FFFFFF" />
+              <ellipse cx="172" cy="54" rx="34" ry="24" fill="#FFFFFF" />
+              <ellipse cx="112" cy="60" rx="28" ry="18" fill="#FFFFFF" />
+            </g>
+            <g className="animate-cloud" style={{ animationDelay: '2.4s' }} opacity="0.82">
+              <ellipse cx="620" cy="52" rx="44" ry="20" fill="#FFFFFF" />
+              <ellipse cx="655" cy="46" rx="32" ry="22" fill="#FFFFFF" />
+              <ellipse cx="592" cy="54" rx="26" ry="16" fill="#FFFFFF" />
+            </g>
+          </>
+        )}
 
-        {/* Rolling Storybook Green Meadow Hills at Bottom */}
-        <path d="M 0 265 Q 240 215 520 262 T 1000 250 L 1000 320 L 0 320 Z" fill="#86EFAC" opacity="0.85" />
-        <path d="M 0 285 Q 320 245 640 282 T 1000 272 L 1000 320 L 0 320 Z" fill="#4ADE80" opacity="0.7" />
+        {/* Rolling Landscape Hills / Waves */}
+        <path d="M 0 265 Q 240 215 520 262 T 1000 250 L 1000 320 L 0 320 Z" fill={theme.hillBack} opacity="0.65" />
+        <path d="M 0 285 Q 320 245 640 282 T 1000 272 L 1000 320 L 0 320 Z" fill={theme.hillFront} opacity="0.55" />
       </svg>
 
-      {/* Smiling Spinning Golden Sun */}
+      {/* Animated Theme Celestial Icon */}
       <motion.div
         animate={{ rotate: [0, 360] }}
         transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
-        className="hidden sm:flex absolute top-4 right-64 w-16 h-16 rounded-full bg-gradient-to-br from-yellow-300 to-amber-400 border-4 border-yellow-100 shadow-lg items-center justify-center text-2xl pointer-events-none select-none"
+        className="hidden sm:flex absolute top-4 right-64 w-16 h-16 rounded-full bg-white/30 backdrop-blur-xs border-4 border-white/60 shadow-lg items-center justify-center text-3xl pointer-events-none select-none"
       >
-        ☀️
+        {theme.celestial}
       </motion.div>
 
       {/* Foreground Content */}
       <div className="relative z-10 p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
         <div className="space-y-4 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border-2 border-amber-300 text-amber-900 font-extrabold text-xs sm:text-sm shadow-xs">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/92 border-2 border-amber-300 text-amber-900 font-extrabold text-xs sm:text-sm shadow-xs">
             <span className="text-base">{buddy.emoji}</span>
             <span>
-              Welcome, Math Explorer! • {curriculum.totalMethods} Fun 3D Tricks to Unlock!
+              {theme.emoji} {theme.name} World • {curriculum.totalMethods} Fun 3D Tricks!
             </span>
           </div>
 
-          <h1 className="font-display font-bold text-3xl sm:text-5xl text-slate-900 leading-tight drop-shadow-[0_2px_0_rgba(255,255,255,0.9)]">
+          <h1
+            className={`font-display font-bold text-3xl sm:text-5xl leading-tight ${
+              isDark
+                ? 'text-white drop-shadow-[0_2px_8px_rgba(129,140,248,0.5)]'
+                : 'text-slate-900 drop-shadow-[0_2px_0_rgba(255,255,255,0.9)]'
+            }`}
+          >
             Play, Spin &amp; Master{' '}
-            <span className="text-violet-700 whitespace-nowrap">Speed Math! 🚀</span>
+            <span className={`${isDark ? 'text-amber-300' : 'text-violet-700'} whitespace-nowrap`}>
+              Speed Math! 🚀
+            </span>
           </h1>
 
           <PipMascot

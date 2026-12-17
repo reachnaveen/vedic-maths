@@ -11,6 +11,9 @@ const defaultProgress = {
   voiceEnabled: true,
   voicePersona: 'pip',      // 'pip' | 'robocalc' | 'sparkle'
   buddyAvatar: 'owl',       // 'owl' | 'fox' | 'panda' | 'unicorn' | 'dino' | 'robot'
+  bgTheme: 'meadow',        // 'meadow' | 'space' | 'ocean' | 'candy' | 'jungle' | 'custom'
+  customBgTop: '#BAE6FD',
+  customBgBottom: '#FBCFE8',
   defaultSpeed: 'normal',   // 'slow' | 'normal' | 'fast'
   lastMethodId: 'ch01-m1',
   streak: 0
