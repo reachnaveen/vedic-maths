@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Volume2, VolumeX, Award, Map, Sparkles, X, Settings } from 'lucide-react';
 import GradeOperationMap from './components/GradeOperationMap';
 import MethodStudio from './components/MethodStudio';
@@ -8,6 +8,7 @@ import AnimatedBackdrop from './components/AnimatedBackdrop';
 import { loadProgress, saveProgress, getDefaultProgress } from './utils/storage';
 import { soundFX } from './utils/sound';
 import { voiceNarrator, getPersonaById } from './utils/voice';
+import { BUDDY_AVATARS, getBuddyById, toFriendlyTitle } from './utils/formatTitle';
 
 export default function App() {
   const [curriculum, setCurriculum] = useState(null);
@@ -17,6 +18,7 @@ export default function App() {
   const [error, setError] = useState(null);
   const [progress, setProgress] = useState(() => loadProgress());
   const [showBadges, setShowBadges] = useState(false);
+  const [showBuddyPicker, setShowBuddyPicker] = useState(false);
 
   useEffect(() => {
     soundFX.setConfig({
@@ -48,6 +50,7 @@ export default function App() {
   const openMethod = async (methodMeta) => {
     voiceNarrator.stop();
     setShowSettings(false);
+    setShowBuddyPicker(false);
     setLoadingMethod(true);
     setError(null);
     try {
@@ -109,6 +112,7 @@ export default function App() {
       jingleStyle: prev.jingleStyle,
       voiceEnabled: prev.voiceEnabled,
       voicePersona: prev.voicePersona,
+      buddyAvatar: prev.buddyAvatar,
       defaultSpeed: prev.defaultSpeed
     }));
   };
@@ -146,15 +150,16 @@ export default function App() {
     activeIdx >= 0 && activeIdx + 1 < allMethodsFlat.length ? allMethodsFlat[activeIdx + 1] : null;
 
   const activePersona = getPersonaById(progress.voicePersona || 'pip');
+  const activeBuddy = getBuddyById(progress.buddyAvatar || 'owl');
   const audioOn = progress.soundEnabled !== false || progress.jinglesEnabled !== false;
 
   return (
     <div className="min-h-screen flex flex-col relative">
       <AnimatedBackdrop />
 
-      {/* Sticky Playful Navbar */}
-      <header className="sticky top-0 z-40 bg-[#FFFBF2]/92 backdrop-blur-md border-b-3 border-amber-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      {/* Bright Playful Toyland Navbar */}
+      <header className="sticky top-0 z-40 bg-white/92 backdrop-blur-md border-b-4 border-sky-200 shadow-xs">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-17 flex items-center justify-between gap-2 sm:gap-3">
           <button
             type="button"
             onClick={() => {
@@ -166,17 +171,17 @@ export default function App() {
             className="flex items-center gap-2.5 group cursor-pointer"
           >
             <motion.div
-              whileHover={{ rotate: [0, -10, 10, 0], scale: 1.08 }}
-              className="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white font-display font-bold text-2xl flex items-center justify-center shadow-sm"
+              whileHover={{ rotate: [0, -12, 12, 0], scale: 1.1 }}
+              className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${activeBuddy.bg} text-white font-display font-bold text-2xl flex items-center justify-center shadow-md border-2 border-white`}
             >
-              🦉
+              {activeBuddy.emoji}
             </motion.div>
             <div className="text-left">
-              <div className="font-display font-bold text-lg sm:text-xl text-slate-900 leading-none">
-                Speed Math Adventure
+              <div className="font-display font-bold text-lg sm:text-2xl text-slate-900 leading-none">
+                Speed Math <span className="text-violet-600">Adventure</span>
               </div>
-              <div className="text-[11px] font-extrabold text-amber-700 hidden sm:block">
-                3D Interactive Math Tricks by Grade!
+              <div className="text-[11px] font-extrabold text-sky-600 hidden sm:block">
+                3D Toyland Math Tricks for Kids!
               </div>
             </div>
           </button>
@@ -191,21 +196,74 @@ export default function App() {
                   setShowSettings(false);
                   setActiveMethodData(null);
                 }}
-                className="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 border-2 border-amber-200 font-bold text-xs sm:text-sm text-slate-700 flex items-center gap-1.5 cursor-pointer"
+                className="btn-3d px-3.5 py-2 rounded-full bg-sky-100 hover:bg-sky-200 border-b-3 border-sky-300 font-display font-bold text-xs sm:text-sm text-sky-900 flex items-center gap-1.5 cursor-pointer"
               >
-                <Map className="w-4 h-4 text-amber-600" />
-                <span className="hidden md:inline">Skill Map</span>
+                <Map className="w-4 h-4 text-sky-600" />
+                <span className="hidden md:inline">Adventure Map</span>
               </button>
             )}
+
+            {/* Buddy Avatar Sticker Picker */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => {
+                  soundFX.pop();
+                  setShowBuddyPicker((v) => !v);
+                }}
+                title="Pick your Buddy Sticker!"
+                className="btn-3d px-2.5 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 font-extrabold text-xs sm:text-sm text-emerald-900 flex items-center gap-1 cursor-pointer"
+              >
+                <span className="text-base">{activeBuddy.emoji}</span>
+                <span className="hidden md:inline">{activeBuddy.name}</span>
+              </button>
+
+              <AnimatePresence>
+                {showBuddyPicker && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -8, scale: 0.92 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -6, scale: 0.92 }}
+                    className="absolute right-0 mt-2 w-60 bg-white rounded-3xl border-3 border-emerald-300 shadow-xl p-3 z-50"
+                  >
+                    <div className="text-xs font-extrabold uppercase text-emerald-700 px-1 mb-2">
+                      🐾 Pick Your Math Buddy!
+                    </div>
+                    <div className="grid grid-cols-3 gap-2">
+                      {BUDDY_AVATARS.map((b) => (
+                        <button
+                          key={b.id}
+                          type="button"
+                          onClick={() => {
+                            soundFX.playStepJingle();
+                            updateSettings({ buddyAvatar: b.id });
+                            setShowBuddyPicker(false);
+                          }}
+                          className={`p-2 rounded-2xl border-2 text-center cursor-pointer transition-all ${
+                            activeBuddy.id === b.id
+                              ? 'bg-emerald-100 border-emerald-400 scale-105 shadow-xs'
+                              : 'bg-slate-50 border-slate-200 hover:bg-amber-50'
+                          }`}
+                        >
+                          <div className="text-2xl">{b.emoji}</div>
+                          <div className="text-[11px] font-extrabold text-slate-700">{b.name}</div>
+                        </button>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
 
             <button
               type="button"
               onClick={() => {
                 soundFX.click();
                 voiceNarrator.stop();
+                setShowBuddyPicker(false);
                 setShowSettings((s) => !s);
               }}
-              className={`px-3 py-1.5 rounded-xl border-2 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer transition-colors ${
+              className={`btn-3d px-3 py-1.5 rounded-full border-2 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer transition-colors ${
                 showSettings
                   ? 'bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white border-violet-600 shadow-xs'
                   : 'bg-violet-50 hover:bg-violet-100 border-violet-200 text-violet-900'
@@ -223,7 +281,7 @@ export default function App() {
                 soundFX.click();
                 setShowBadges(true);
               }}
-              className="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 font-extrabold text-xs sm:text-sm text-amber-900 flex items-center gap-1.5 cursor-pointer"
+              className="btn-3d px-3 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 font-extrabold text-xs sm:text-sm text-amber-900 flex items-center gap-1.5 cursor-pointer"
             >
               <Award className="w-4 h-4 text-amber-600" />
               <span>⭐ {totalStars}</span>
@@ -233,7 +291,7 @@ export default function App() {
               type="button"
               onClick={toggleSoundAll}
               aria-label={audioOn ? 'Mute jingles and sound effects' : 'Enable jingles and sound effects'}
-              className="p-2 rounded-xl bg-white hover:bg-amber-50 border-2 border-amber-200 text-slate-700 cursor-pointer"
+              className="btn-3d p-2 rounded-full bg-white hover:bg-amber-50 border-2 border-amber-200 text-slate-700 cursor-pointer"
               title={audioOn ? 'Step & Victory Jingles ON' : 'Sound Muted'}
             >
               {audioOn ? (
@@ -272,7 +330,7 @@ export default function App() {
           <div className="py-24 text-center space-y-3">
             <Sparkles className="w-10 h-10 text-amber-500 mx-auto animate-spin" />
             <div className="font-display font-bold text-xl text-slate-700">
-              Opening 3D trick studio...
+              Opening 3D Toy Theater...
             </div>
           </div>
         ) : activeMethodData ? (
@@ -302,6 +360,7 @@ export default function App() {
           <GradeOperationMap
             curriculum={curriculum}
             progress={progress}
+            buddy={activeBuddy}
             onOpenMethod={openMethod}
           />
         )}
@@ -322,10 +381,10 @@ export default function App() {
             <div className="px-6 py-4 bg-amber-50 border-b-2 border-amber-200 flex items-center justify-between">
               <div>
                 <h3 className="font-display font-bold text-2xl text-slate-800">
-                  🏆 Your Speed Math Trophy Case
+                  🏆 {activeBuddy.name}’s Sticker &amp; Trophy Book
                 </h3>
                 <p className="text-xs font-bold text-amber-800">
-                  Unlocked {unlockedBadges.length} of {allMethodsFlat.length} Trick Badges • ⭐ {totalStars} Stars Earned
+                  Unlocked {unlockedBadges.length} of {allMethodsFlat.length} Trick Stickers • ⭐ {totalStars} Stars Earned
                 </p>
               </div>
               <button
@@ -357,7 +416,7 @@ export default function App() {
                   >
                     <div className="text-3xl mb-1">{earned ? m.badge?.icon || '🏅' : '🔒'}</div>
                     <div className="font-display font-bold text-sm text-slate-800 leading-tight">
-                      {m.badge?.name || m.methodName}
+                      {m.badge?.name || toFriendlyTitle(m.methodName)}
                     </div>
                     <div className="text-[11px] font-bold text-slate-500 mt-0.5">
                       {m.gradeLabel} • {m.operationLabel}

@@ -28,6 +28,7 @@ import TestYourselfPanel from './TestYourselfPanel';
 import JsonViewerModal from './JsonViewerModal';
 import { soundFX } from '../utils/sound';
 import { voiceNarrator, getPersonaById } from '../utils/voice';
+import { toFriendlyTitle } from '../utils/formatTitle';
 
 export default function MethodStudio({
   method,
@@ -250,7 +251,7 @@ export default function MethodStudio({
               </span>
             </div>
             <h2 className="font-display font-bold text-2xl sm:text-4xl drop-shadow-xs">
-              {method.badge?.icon} {method.methodName}
+              {method.badge?.icon} {toFriendlyTitle(method.methodName)}
             </h2>
             <p className="text-sm sm:text-base font-bold text-white/90">{method.subtitle}</p>
           </div>
@@ -282,39 +283,38 @@ export default function MethodStudio({
         </div>
       </div>
 
-      {/* Four Big Kid-Friendly Mode Tabs */}
+      {/* Four Big Kid-Friendly Squishy Arcade Tabs */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
         {[
           {
             id: 'learn',
-            label: 'Watch & Animate',
-            short: 'Animate',
+            label: '🎬 Watch Magic',
+            short: '🎬 Watch',
             icon: Sparkles,
             activeCls: 'bg-gradient-to-r from-amber-400 to-orange-500 text-white border-orange-600'
           },
           {
             id: 'drag',
-            label: 'Drag & Drop Play',
-            short: 'Drag & Drop',
+            label: '🧩 Drag & Build',
+            short: '🧩 Drag',
             icon: Hand,
             activeCls: 'bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white border-purple-700'
           },
           {
             id: 'step',
-            label: 'Step-by-Step',
-            short: 'Step-by-Step',
+            label: '🪜 Step by Step',
+            short: '🪜 Steps',
             icon: ListChecks,
             activeCls: 'bg-gradient-to-r from-sky-500 to-indigo-500 text-white border-indigo-700'
           },
           {
             id: 'test',
-            label: `Test Yourself (${method.testYourself?.length || 0})`,
-            short: `Test (${method.testYourself?.length || 0})`,
+            label: `🏆 Quiz & Race (${method.testYourself?.length || 0})`,
+            short: `🏆 Quiz (${method.testYourself?.length || 0})`,
             icon: Trophy,
             activeCls: 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white border-teal-700'
           }
         ].map((tab) => {
-          const Icon = tab.icon;
           const isActive = activeTab === tab.id;
           return (
             <button
@@ -324,13 +324,12 @@ export default function MethodStudio({
                 soundFX.click();
                 setActiveTab(tab.id);
               }}
-              className={`btn-3d py-3.5 px-3 sm:px-4 rounded-2xl font-display font-bold text-sm sm:text-base border-b-4 flex items-center justify-center gap-2 transition-all cursor-pointer ${
+              className={`btn-3d py-3.5 px-3 sm:px-4 rounded-full font-display font-bold text-sm sm:text-base border-b-[5px] flex items-center justify-center gap-2 transition-all cursor-pointer ${
                 isActive
                   ? `${tab.activeCls} shadow-md`
-                  : 'bg-white hover:bg-amber-50 text-slate-700 border-2 border-slate-200 border-b-4'
+                  : 'bg-white hover:bg-amber-50 text-slate-700 border-2 border-sky-200 border-b-[5px]'
               }`}
             >
-              <Icon className="w-5 h-5 shrink-0" />
               <span className="hidden sm:inline">{tab.label}</span>
               <span className="sm:hidden">{tab.short}</span>
             </button>

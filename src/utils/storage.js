@@ -10,6 +10,7 @@ const defaultProgress = {
   jingleStyle: 'adventure', // 'adventure' | 'magic' | 'arcade'
   voiceEnabled: true,
   voicePersona: 'pip',      // 'pip' | 'robocalc' | 'sparkle'
+  buddyAvatar: 'owl',       // 'owl' | 'fox' | 'panda' | 'unicorn' | 'dino' | 'robot'
   defaultSpeed: 'normal',   // 'slow' | 'normal' | 'fast'
   lastMethodId: 'ch01-m1',
   streak: 0
