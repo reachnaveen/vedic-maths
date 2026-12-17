@@ -308,11 +308,45 @@ export function buildGuidedSteps(method, q) {
     }
   }
 
-  // 6. BUTTERFLY & UNIT FRACTIONS (Ch 18)
+  // 6. BUTTERFLY & UNIT FRACTIONS
   if (method.visualEngine === 'fraction-butterfly') {
     const m = cleanQ.match(/^(\d+)\/(\d+)\s*([+\-÷])\s*(\d+)\/(\d+)$/);
     if (m) {
       const n1 = Number(m[1]), d1 = Number(m[2]), op = m[3], n2 = Number(m[4]), d2 = Number(m[5]);
+      // Dedicated super-clear Unit Fraction Shortcut (1/a + 1/b)
+      if (method.id === 'ch18-m2' && n1 === 1 && n2 === 1 && op === '+') {
+        const newTop = d1 + d2;
+        const newBot = d1 * d2;
+        return {
+          type: 'generic',
+          steps: [
+            {
+              id: 'top',
+              title: 'Top = ADD the Two Bottoms',
+              prompt: `Both tops are 1! Add the two bottoms (${d1} and ${d2}): ${d1} + ${d2} = ?`,
+              hint: `${d1} + ${d2} = ${newTop} (that is your new top!)`,
+              displayAnswer: String(newTop),
+              accepted: makeAccepted(newTop)
+            },
+            {
+              id: 'bot',
+              title: 'Bottom = MULTIPLY the Two Bottoms',
+              prompt: `Now multiply the two bottoms: ${d1} × ${d2} = ?`,
+              hint: `${d1} × ${d2} = ${newBot} (that is your new bottom!)`,
+              displayAnswer: String(newBot),
+              accepted: makeAccepted(newBot)
+            },
+            {
+              id: 'final',
+              title: 'Put Top Over Bottom!',
+              prompt: `Write the final fraction (${newTop} over ${newBot}) for 1/${d1} + 1/${d2}:`,
+              hint: `${newTop}/${newBot}`,
+              displayAnswer: String(q.answer),
+              accepted: makeAccepted(q.answer, [`${newTop}/${newBot}`, ...(q.acceptedAnswers || [])])
+            }
+          ]
+        };
+      }
       if (op === '+' || op === '-') {
         const wL = n1 * d2;
         const wR = n2 * d1;

@@ -3,7 +3,7 @@
   "totalGrades": 5,
   "totalOperations": 4,
   "totalMethods": 58,
-  "totalExamples": 98,
+  "totalExamples": 99,
   "totalExercises": 309,
   "grades": [
     {
@@ -615,7 +615,7 @@
       },
       "visualEngine": "fraction-butterfly",
       "jsonPath": "data/add/g4-unit-fraction-addition.json",
-      "exampleCount": 1,
+      "exampleCount": 2,
       "exerciseCount": 4
     },
     {

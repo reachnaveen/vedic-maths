@@ -5,18 +5,180 @@ export default function FractionButterflyStage({ visual, stepIndex }) {
   const { op, n1, d1, n2, d2, wingLeft, wingRight, newNum, newDen, finalAnswer, shortcut, flippedN2, flippedD2 } = visual;
   const isDivide = op === '÷';
 
+  // DEDICATED CRYSTAL-CLEAR ANIMATION FOR UNIT FRACTION SHORTCUT (1/a + 1/b)
+  if (shortcut && n1 === 1 && n2 === 1 && !isDivide) {
+    return (
+      <div className="flex flex-col items-center justify-center py-4 px-2 select-none w-full">
+        {/* Rule Banner */}
+        <motion.div
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          className="mb-5 px-4 py-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-display font-bold text-xs sm:text-sm shadow-sm"
+        >
+          ✨ Both tops are 1! Just ADD the bottoms for Top &amp; MULTIPLY the bottoms for Bottom!
+        </motion.div>
+
+        {/* Visual Transformation Row: [1/a + 1/b]  ==>  [(a+b) / (a×b)]  ==>  [Answer] */}
+        <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-8">
+          {/* Original Unit Fractions */}
+          <div className="flex items-center gap-3 sm:gap-4 bg-white/90 px-5 py-4 rounded-3xl border-3 border-slate-200 shadow-sm">
+            {/* Fraction 1 */}
+            <div className="flex flex-col items-center">
+              <motion.div
+                animate={stepIndex === 0 ? { scale: [1, 1.18, 1] } : {}}
+                transition={{ duration: 1.1, repeat: stepIndex === 0 ? Infinity : 0 }}
+                className={`w-12 h-12 rounded-xl font-display font-bold text-2xl flex items-center justify-center border-3 ${
+                  stepIndex === 0
+                    ? 'bg-emerald-100 border-emerald-500 text-emerald-800 ring-4 ring-emerald-200'
+                    : 'bg-slate-50 border-slate-300 text-slate-500'
+                }`}
+              >
+                1
+              </motion.div>
+              <div className="w-14 h-1.5 bg-slate-700 rounded-full my-1.5" />
+              <motion.div
+                animate={stepIndex === 1 || stepIndex === 2 ? { scale: [1, 1.14, 1] } : {}}
+                transition={{ duration: 1.1, repeat: stepIndex === 1 || stepIndex === 2 ? Infinity : 0 }}
+                className="tile-3d w-13 h-13 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 border-3 border-white text-white font-display font-bold text-3xl flex items-center justify-center"
+              >
+                {d1}
+              </motion.div>
+            </div>
+
+            <span className="font-display font-bold text-3xl text-slate-500">{op}</span>
+
+            {/* Fraction 2 */}
+            <div className="flex flex-col items-center">
+              <motion.div
+                animate={stepIndex === 0 ? { scale: [1, 1.18, 1] } : {}}
+                transition={{ duration: 1.1, delay: 0.15, repeat: stepIndex === 0 ? Infinity : 0 }}
+                className={`w-12 h-12 rounded-xl font-display font-bold text-2xl flex items-center justify-center border-3 ${
+                  stepIndex === 0
+                    ? 'bg-emerald-100 border-emerald-500 text-emerald-800 ring-4 ring-emerald-200'
+                    : 'bg-slate-50 border-slate-300 text-slate-500'
+                }`}
+              >
+                1
+              </motion.div>
+              <div className="w-14 h-1.5 bg-slate-700 rounded-full my-1.5" />
+              <motion.div
+                animate={stepIndex === 1 || stepIndex === 2 ? { scale: [1, 1.14, 1] } : {}}
+                transition={{ duration: 1.1, delay: 0.15, repeat: stepIndex === 1 || stepIndex === 2 ? Infinity : 0 }}
+                className="tile-3d w-13 h-13 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-purple-600 border-3 border-white text-white font-display font-bold text-3xl flex items-center justify-center"
+              >
+                {d2}
+              </motion.div>
+            </div>
+          </div>
+
+          {/* Animated Equals Arrow */}
+          {stepIndex >= 1 && (
+            <motion.span
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              className="font-display font-bold text-3xl text-slate-400"
+            >
+              =
+            </motion.span>
+          )}
+
+          {/* Step-by-Step Built Fraction Card: Top = d1 + d2 | Bottom = d1 × d2 */}
+          {stepIndex >= 1 && (
+            <motion.div
+              initial={{ opacity: 0, x: -16, scale: 0.9 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              className="flex flex-col items-center bg-white px-6 py-4 rounded-3xl border-3 border-sky-300 shadow-md min-w-[210px]"
+            >
+              {/* TOP: ADD THE BOTTOMS */}
+              <motion.div
+                initial={{ y: 26, opacity: 0, scale: 0.7 }}
+                animate={{ y: 0, opacity: 1, scale: 1 }}
+                transition={{ type: 'spring', bounce: 0.55 }}
+                className={`flex flex-col items-center px-4 py-2 rounded-2xl border-2 w-full ${
+                  stepIndex === 1
+                    ? 'bg-emerald-50 border-emerald-400 ring-3 ring-emerald-200'
+                    : 'bg-emerald-50/70 border-emerald-200'
+                }`}
+              >
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 mb-1">
+                  ⬆️ Top = ADD Bottoms
+                </span>
+                <div className="flex items-center gap-2 font-display font-bold text-2xl sm:text-3xl">
+                  <span className="px-2.5 py-0.5 rounded-lg bg-amber-400 text-white shadow-xs">{d1}</span>
+                  <span className="text-emerald-600">+</span>
+                  <span className="px-2.5 py-0.5 rounded-lg bg-fuchsia-500 text-white shadow-xs">{d2}</span>
+                  <span className="text-slate-400">=</span>
+                  <span className="text-emerald-700 text-3xl">{newNum}</span>
+                </div>
+              </motion.div>
+
+              {/* Fraction Line */}
+              <div className="w-full h-2 bg-slate-800 rounded-full my-2.5" />
+
+              {/* BOTTOM: MULTIPLY THE BOTTOMS */}
+              {stepIndex >= 2 ? (
+                <motion.div
+                  initial={{ y: -16, opacity: 0, scale: 0.7 }}
+                  animate={{ y: 0, opacity: 1, scale: 1 }}
+                  transition={{ type: 'spring', bounce: 0.55 }}
+                  className={`flex flex-col items-center px-4 py-2 rounded-2xl border-2 w-full ${
+                    stepIndex === 2
+                      ? 'bg-sky-50 border-sky-400 ring-3 ring-sky-200'
+                      : 'bg-sky-50/70 border-sky-200'
+                  }`}
+                >
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-sky-700 mb-1">
+                    ⬇️ Bottom = MULTIPLY Bottoms
+                  </span>
+                  <div className="flex items-center gap-2 font-display font-bold text-2xl sm:text-3xl">
+                    <span className="px-2.5 py-0.5 rounded-lg bg-amber-400 text-white shadow-xs">{d1}</span>
+                    <span className="text-sky-600">×</span>
+                    <span className="px-2.5 py-0.5 rounded-lg bg-fuchsia-500 text-white shadow-xs">{d2}</span>
+                    <span className="text-slate-400">=</span>
+                    <span className="text-sky-700 text-3xl">{newDen}</span>
+                  </div>
+                </motion.div>
+              ) : (
+                <div className="py-3 text-xs font-extrabold text-slate-400">
+                  Next: multiply {d1} × {d2} for bottom...
+                </div>
+              )}
+            </motion.div>
+          )}
+
+          {/* Final 3D Holographic Fraction Answer */}
+          {stepIndex >= 3 && (
+            <>
+              <motion.span
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                className="font-display font-bold text-3xl text-slate-400"
+              >
+                =
+              </motion.span>
+              <motion.div
+                initial={{ scale: 0.4, rotateY: 180, opacity: 0 }}
+                animate={{ scale: [0.4, 1.12, 1], rotateY: 0, opacity: 1 }}
+                transition={{ duration: 0.65 }}
+                className="sheen-3d tile-3d px-6 py-4 rounded-3xl bg-gradient-to-br from-emerald-500 via-teal-500 to-sky-500 text-white border-b-4 border-teal-800 flex flex-col items-center"
+              >
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-100 mb-1">
+                  ✨ Instant Answer
+                </span>
+                <span className="font-display font-bold text-4xl leading-none">{newNum}</span>
+                <div className="w-14 h-1.5 bg-white rounded-full my-1.5" />
+                <span className="font-display font-bold text-4xl leading-none">{newDen}</span>
+              </motion.div>
+            </>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // STANDARD BUTTERFLY METHOD & KEEP-FLIP-MULTIPLY ANIMATION
   return (
     <div className="flex flex-col items-center justify-center py-4 px-2 select-none">
-      {shortcut && (
-        <motion.div
-          initial={{ scale: 0.85, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          className="mb-3 px-4 py-1 rounded-full bg-emerald-100 border-2 border-emerald-300 font-bold text-xs sm:text-sm text-emerald-800"
-        >
-          ✨ Unit Shortcut: {shortcut}
-        </motion.div>
-      )}
-
       {/* Antennae (Cross-Products) */}
       {!isDivide && (
         <div className="flex items-center justify-center gap-16 sm:gap-24 h-14 mb-0 relative">
@@ -32,7 +194,6 @@ export default function FractionButterflyStage({ visual, stepIndex }) {
             {wingLeft}
           </motion.div>
 
-          {/* Cute Butterfly Head between antennae */}
           {stepIndex >= 1 && (
             <motion.div
               initial={{ scale: 0 }}
@@ -64,7 +225,6 @@ export default function FractionButterflyStage({ visual, stepIndex }) {
             viewBox="0 0 240 165"
             className="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
           >
-            {/* Curly Antennae Strokes */}
             <motion.path
               d="M 112 28 Q 92 4 70 -6"
               fill="none" stroke="#F59E0B" strokeWidth="3" strokeLinecap="round"
@@ -75,8 +235,6 @@ export default function FractionButterflyStage({ visual, stepIndex }) {
               fill="none" stroke="#D946EF" strokeWidth="3" strokeLinecap="round"
               initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.45, delay: 0.12 }}
             />
-
-            {/* Left-to-Right Fluttering Wing */}
             <motion.ellipse
               cx="120"
               cy="82"
@@ -91,8 +249,6 @@ export default function FractionButterflyStage({ visual, stepIndex }) {
               animate={{ opacity: 1, scale: [1, 1.04, 1] }}
               transition={{ scale: { duration: 1.8, repeat: Infinity, ease: 'easeInOut' } }}
             />
-
-            {/* Right-to-Left Fluttering Wing */}
             <motion.ellipse
               cx="120"
               cy="82"
@@ -107,8 +263,6 @@ export default function FractionButterflyStage({ visual, stepIndex }) {
               animate={{ opacity: 1, scale: [1, 1.04, 1] }}
               transition={{ scale: { duration: 1.8, delay: 0.2, repeat: Infinity, ease: 'easeInOut' } }}
             />
-
-            {/* Step 2: Bottom Denominator Smile Arc */}
             {stepIndex >= 2 && (
               <motion.path
                 d="M 55 135 Q 120 175 185 135"
@@ -124,12 +278,12 @@ export default function FractionButterflyStage({ visual, stepIndex }) {
           <motion.div
             animate={stepIndex === 1 ? { scale: [1, 1.1, 1] } : {}}
             transition={{ duration: 1.2, repeat: stepIndex === 1 ? Infinity : 0 }}
-            className="w-12 h-12 rounded-xl bg-white border-3 border-amber-400 font-display font-bold text-2xl text-slate-800 flex items-center justify-center shadow-sm"
+            className="tile-3d w-12 h-12 rounded-xl bg-white border-3 border-amber-400 font-display font-bold text-2xl text-slate-800 flex items-center justify-center"
           >
             {n1}
           </motion.div>
           <div className="w-14 h-1.5 bg-slate-700 rounded-full my-1.5" />
-          <div className="w-12 h-12 rounded-xl bg-white border-3 border-fuchsia-400 font-display font-bold text-2xl text-slate-800 flex items-center justify-center shadow-sm">
+          <div className="tile-3d w-12 h-12 rounded-xl bg-white border-3 border-fuchsia-400 font-display font-bold text-2xl text-slate-800 flex items-center justify-center">
             {d1}
           </div>
         </div>
@@ -143,7 +297,7 @@ export default function FractionButterflyStage({ visual, stepIndex }) {
           {isDivide && stepIndex >= 1 ? '×' : op}
         </motion.div>
 
-        {/* Fraction 2 (flips smoothly if divide!) */}
+        {/* Fraction 2 */}
         <motion.div
           animate={isDivide && stepIndex >= 1 ? { rotate: 180 } : { rotate: 0 }}
           transition={{ type: 'spring', stiffness: 160, damping: 13 }}
@@ -151,21 +305,21 @@ export default function FractionButterflyStage({ visual, stepIndex }) {
         >
           <motion.div
             animate={isDivide && stepIndex >= 1 ? { rotate: -180 } : { rotate: 0 }}
-            className="w-12 h-12 rounded-xl bg-white border-3 border-fuchsia-400 font-display font-bold text-2xl text-slate-800 flex items-center justify-center shadow-sm"
+            className="tile-3d w-12 h-12 rounded-xl bg-white border-3 border-fuchsia-400 font-display font-bold text-2xl text-slate-800 flex items-center justify-center"
           >
             {isDivide && stepIndex >= 1 ? flippedD2 : n2}
           </motion.div>
           <div className="w-14 h-1.5 bg-slate-700 rounded-full my-1.5" />
           <motion.div
             animate={isDivide && stepIndex >= 1 ? { rotate: -180 } : { rotate: 0 }}
-            className="w-12 h-12 rounded-xl bg-white border-3 border-amber-400 font-display font-bold text-2xl text-slate-800 flex items-center justify-center shadow-sm"
+            className="tile-3d w-12 h-12 rounded-xl bg-white border-3 border-amber-400 font-display font-bold text-2xl text-slate-800 flex items-center justify-center"
           >
             {isDivide && stepIndex >= 1 ? flippedN2 : d2}
           </motion.div>
         </motion.div>
       </div>
 
-      {/* Bottom Body (Denominator Product) & Final Answer */}
+      {/* Bottom Body & Final Answer */}
       <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
         {stepIndex >= 2 && (
           <motion.div
@@ -181,10 +335,10 @@ export default function FractionButterflyStage({ visual, stepIndex }) {
 
         {stepIndex >= 3 && (
           <motion.div
-            initial={{ scale: 0.4, rotate: -10, opacity: 0 }}
-            animate={{ scale: [0.4, 1.12, 1], rotate: 0, opacity: 1 }}
-            transition={{ duration: 0.55 }}
-            className="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-display font-bold text-3xl shadow-xl border-b-4 border-teal-700"
+            initial={{ scale: 0.4, rotateY: 180, opacity: 0 }}
+            animate={{ scale: [0.4, 1.12, 1], rotateY: 0, opacity: 1 }}
+            transition={{ duration: 0.65 }}
+            className="sheen-3d tile-3d px-6 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-display font-bold text-3xl border-b-4 border-teal-700"
           >
             🦋 {finalAnswer}
           </motion.div>
