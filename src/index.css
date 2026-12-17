@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #FFFBF2;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(255, 209, 102, 0.22) 0%, transparent 32%),
+      radial-gradient(circle at 88% 12%, rgba(6, 214, 160, 0.16) 0%, transparent 30%),
+      radial-gradient(circle at 80% 85%, rgba(123, 97, 255, 0.14) 0%, transparent 34%),
+      radial-gradient(circle at 15% 88%, rgba(255, 107, 107, 0.13) 0%, transparent 30%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Fredoka', 'Nunito', sans-serif;
+  }
+}
+
+/* Tactile arcade button press */
+.btn-3d {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.btn-3d:active:not(:disabled) {
+  transform: translateY(3px);
+}
+
+/* Playful dotted notebook pattern for math boards */
+.math-board-grid {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(#CBD5E1 1.15px, transparent 1.15px);
+  background-size: 20px 20px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF6E0;
+}
+::-webkit-scrollbar-thumb {
+  background: #F5C26B;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E8A63E;
+}
+
+/* Drag-and-drop highlight pulse */
+@keyframes dropPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(123, 97, 255, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(123, 97, 255, 0);
+  }
+}
+.drop-zone-active {
+  animation: dropPulse 1.35s infinite;
+}

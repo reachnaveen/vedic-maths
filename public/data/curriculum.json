@@ -1,0 +1,1278 @@
+{
+  "title": "Speed Math Adventure",
+  "sourceBook": "Speed Math for Kids by Bill Handley",
+  "totalChapters": 21,
+  "totalMethods": 58,
+  "totalExamples": 98,
+  "totalExercises": 309,
+  "worlds": [
+    {
+      "id": "circle-magic",
+      "name": "World 1: Circle Magic",
+      "emoji": "🎯",
+      "description": "Multiply near 10 & 100 using magic circles below and balloons above!",
+      "accent": "from-amber-400 to-orange-500"
+    },
+    {
+      "id": "math-detective",
+      "name": "World 2: Math Detective",
+      "emoji": "🕵️",
+      "description": "Catch mistakes fast with Substitute Numbers & Casting Out Nines!",
+      "accent": "from-rose-400 to-pink-600"
+    },
+    {
+      "id": "reference-master",
+      "name": "World 3: Reference Master",
+      "emoji": "🧭",
+      "description": "Conquer Ref 5, 20, 50, 200, 500, 1000 & Two Reference Numbers!",
+      "accent": "from-cyan-400 to-indigo-600"
+    },
+    {
+      "id": "super-shortcuts",
+      "name": "World 4: Super Shortcuts",
+      "emoji": "🪄",
+      "description": "Multiply by 11, hop decimals like a frog, and Criss-Cross on one line!",
+      "accent": "from-fuchsia-400 to-purple-600"
+    },
+    {
+      "id": "add-sub-wiz",
+      "name": "World 5: Add & Subtract Wiz",
+      "emoji": "🌈",
+      "description": "Round & adjust, bridge 100, and chant All from 9, Last from 10!",
+      "accent": "from-amber-400 to-red-500"
+    },
+    {
+      "id": "division-hero",
+      "name": "World 6: Division Hero",
+      "emoji": "🍕",
+      "description": "One-line short division, ÷9 flash trick, factor ladders & direct division!",
+      "accent": "from-teal-400 to-blue-600"
+    },
+    {
+      "id": "fraction-bonus",
+      "name": "World 7: Fractions & Bonus Arcade",
+      "emoji": "🦋",
+      "description": "Butterfly fractions, divisibility X-ray, percentages, squaring 5s & drills!",
+      "accent": "from-emerald-400 to-amber-500"
+    }
+  ],
+  "chapters": [
+    {
+      "chapterId": "ch01",
+      "chapterNumber": 1,
+      "chapterTitle": "Multiplication: Getting Started",
+      "worldId": "circle-magic",
+      "color": "from-amber-400 to-orange-500",
+      "emoji": "🌟",
+      "summary": "Learn the secret circle trick to multiply numbers up to 100 in seconds!",
+      "methods": [
+        {
+          "id": "ch01-m1",
+          "slug": "m1-speed-math-below-10",
+          "methodNumber": "1.1",
+          "methodName": "THE SPEED MATHEMATICS METHOD",
+          "subtitle": "Multiply numbers just below 10 with magic circles",
+          "difficulty": 1,
+          "badge": {
+            "icon": "🎯",
+            "name": "Circle Starter"
+          },
+          "visualEngine": "reference-circles",
+          "bookPage": "pp. 4–9",
+          "jsonPath": "data/ch01/m1-speed-math-below-10.json",
+          "exampleCount": 2,
+          "exerciseCount": 8
+        },
+        {
+          "id": "ch01-m2",
+          "slug": "m2-multiplying-below-100",
+          "methodNumber": "1.2",
+          "methodName": "MULTIPLYING NUMBERS JUST BELOW 100",
+          "subtitle": "Beat a calculator on big numbers like 96 × 97!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "⚡",
+            "name": "Calculator Beater"
+          },
+          "visualEngine": "reference-circles",
+          "bookPage": "pp. 9–12",
+          "jsonPath": "data/ch01/m2-multiplying-below-100.json",
+          "exampleCount": 3,
+          "exerciseCount": 8
+        }
+      ]
+    },
+    {
+      "chapterId": "ch02",
+      "chapterNumber": 2,
+      "chapterTitle": "Using a Reference Number",
+      "worldId": "circle-magic",
+      "color": "from-sky-400 to-blue-600",
+      "emoji": "🧭",
+      "summary": "Unlock reference numbers (10 and 100) and even double-circle multiplication!",
+      "methods": [
+        {
+          "id": "ch02-m1",
+          "slug": "m1-reference-number-10",
+          "methodNumber": "2.1",
+          "methodName": "USING 10 AS A REFERENCE NUMBER",
+          "subtitle": "Handle tricky two-digit circle products like 6 × 7 effortlessly!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "🔟",
+            "name": "Ref-10 Explorer"
+          },
+          "visualEngine": "reference-circles",
+          "bookPage": "pp. 13–16",
+          "jsonPath": "data/ch02/m1-reference-number-10.json",
+          "exampleCount": 2,
+          "exerciseCount": 6
+        },
+        {
+          "id": "ch02-m2",
+          "slug": "m2-reference-number-100",
+          "methodNumber": "2.2",
+          "methodName": "USING 100 AS A REFERENCE NUMBER",
+          "subtitle": "Never get tripped up by zeros like 98 × 98 = 9,604!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "💯",
+            "name": "Century Ace"
+          },
+          "visualEngine": "reference-circles",
+          "bookPage": "pp. 16–18",
+          "jsonPath": "data/ch02/m2-reference-number-100.json",
+          "exampleCount": 2,
+          "exerciseCount": 5
+        },
+        {
+          "id": "ch02-m3",
+          "slug": "m3-double-multiplication",
+          "methodNumber": "2.3",
+          "methodName": "DOUBLE MULTIPLICATION",
+          "subtitle": "Stack a second pair of circles when the first circles are tricky to multiply!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "🫧",
+            "name": "Double Bubble Pro"
+          },
+          "visualEngine": "reference-circles",
+          "bookPage": "pp. 18–20",
+          "jsonPath": "data/ch02/m3-double-multiplication.json",
+          "exampleCount": 1,
+          "exerciseCount": 4
+        }
+      ]
+    },
+    {
+      "chapterId": "ch03",
+      "chapterNumber": 3,
+      "chapterTitle": "Numbers Above the Reference Number",
+      "worldId": "circle-magic",
+      "color": "from-emerald-400 to-teal-600",
+      "emoji": "🎈",
+      "summary": "Float circles ABOVE the numbers to multiply teens, numbers over 100, and eighties!",
+      "methods": [
+        {
+          "id": "ch03-m1",
+          "slug": "m1-multiplying-teens-ref-10",
+          "methodNumber": "3.1",
+          "methodName": "MULTIPLYING NUMBERS IN THE TEENS",
+          "subtitle": "Put plus circles ABOVE the numbers and ADD crossways!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "🎈",
+            "name": "Teen Balloonist"
+          },
+          "visualEngine": "reference-circles",
+          "bookPage": "pp. 21–24",
+          "jsonPath": "data/ch03/m1-multiplying-teens-ref-10.json",
+          "exampleCount": 3,
+          "exerciseCount": 10
+        },
+        {
+          "id": "ch03-m2",
+          "slug": "m2-multiplying-above-100",
+          "methodNumber": "3.2",
+          "methodName": "MULTIPLYING NUMBERS ABOVE 100",
+          "subtitle": "Multiply huge three-digit numbers like 113 × 102 in your head!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "🚀",
+            "name": "Rocket Multiplier"
+          },
+          "visualEngine": "reference-circles",
+          "bookPage": "pp. 24–26",
+          "jsonPath": "data/ch03/m2-multiplying-above-100.json",
+          "exampleCount": 2,
+          "exerciseCount": 5
+        },
+        {
+          "id": "ch03-m3",
+          "slug": "m3-double-multiplication-eighties",
+          "methodNumber": "3.3",
+          "methodName": "DOUBLE MULTIPLICATION IN THE EIGHTIES",
+          "subtitle": "Combine below-100 circles with teen multiplication!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "🏆",
+            "name": "Eighties Champion"
+          },
+          "visualEngine": "reference-circles",
+          "bookPage": "pp. 26–28",
+          "jsonPath": "data/ch03/m3-double-multiplication-eighties.json",
+          "exampleCount": 1,
+          "exerciseCount": 4
+        }
+      ]
+    },
+    {
+      "chapterId": "ch04",
+      "chapterNumber": 4,
+      "chapterTitle": "Multiplying Above & Below the Reference",
+      "worldId": "circle-magic",
+      "color": "from-violet-400 to-purple-600",
+      "emoji": "⚖️",
+      "summary": "Mix one circle below and one balloon above — then SUBTRACT the circle product!",
+      "methods": [
+        {
+          "id": "ch04-m1",
+          "slug": "m1-above-and-below-reference",
+          "methodNumber": "4.1",
+          "methodName": "ONE ABOVE & ONE BELOW THE REFERENCE",
+          "subtitle": "Follow the sign of the circle, and subtract the circle product!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "⚖️",
+            "name": "Balance Wizard"
+          },
+          "visualEngine": "reference-circles",
+          "bookPage": "pp. 29–33",
+          "jsonPath": "data/ch04/m1-above-and-below-reference.json",
+          "exampleCount": 2,
+          "exerciseCount": 8
+        }
+      ]
+    },
+    {
+      "chapterId": "ch05",
+      "chapterNumber": 5,
+      "chapterTitle": "Checking Your Answers",
+      "worldId": "math-detective",
+      "color": "from-rose-400 to-pink-600",
+      "emoji": "🕵️",
+      "summary": "Become a Math Detective! Catch sneaky mistakes in seconds with Substitute Numbers and Casting Out Nines.",
+      "methods": [
+        {
+          "id": "ch05-m1",
+          "slug": "m1-substitute-numbers",
+          "methodNumber": "5.1",
+          "methodName": "SUBSTITUTE NUMBERS (DIGIT SUM CHECK)",
+          "subtitle": "Shrink big numbers into single-digit clues to verify any multiplication!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "🔎",
+            "name": "Clue Finder"
+          },
+          "visualEngine": "casting-nines",
+          "bookPage": "pp. 34–38",
+          "jsonPath": "data/ch05/m1-substitute-numbers.json",
+          "exampleCount": 2,
+          "exerciseCount": 4
+        },
+        {
+          "id": "ch05-m2",
+          "slug": "m2-casting-out-nines",
+          "methodNumber": "5.2",
+          "methodName": "CASTING OUT NINES SHORTCUT",
+          "subtitle": "Zap every 9 and every pair that adds to 9 — they act like zero!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "💥",
+            "name": "Nine Zapper"
+          },
+          "visualEngine": "casting-nines",
+          "bookPage": "pp. 38–42",
+          "jsonPath": "data/ch05/m2-casting-out-nines.json",
+          "exampleCount": 2,
+          "exerciseCount": 4
+        }
+      ]
+    },
+    {
+      "chapterId": "ch06",
+      "chapterNumber": 6,
+      "chapterTitle": "Multiplication Using Any Reference Number",
+      "worldId": "reference-master",
+      "color": "from-cyan-400 to-teal-600",
+      "emoji": "🎯",
+      "summary": "Master Reference 20, 50, 200, 500, 1,000 — plus lightning-fast Doubling and Halving!",
+      "methods": [
+        {
+          "id": "ch06-m1",
+          "slug": "m1-reference-number-20",
+          "methodNumber": "6.1",
+          "methodName": "USING 20 AS A REFERENCE NUMBER",
+          "subtitle": "Multiply by 20 fast: double the number, then stick a zero on the end!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "✌️",
+            "name": "Ref-20 Ace"
+          },
+          "visualEngine": "reference-circles",
+          "bookPage": "pp. 43–48",
+          "jsonPath": "data/ch06/m1-reference-number-20.json",
+          "exampleCount": 3,
+          "exerciseCount": 6
+        },
+        {
+          "id": "ch06-m2",
+          "slug": "m2-reference-number-50",
+          "methodNumber": "6.2",
+          "methodName": "USING 50 AS A REFERENCE NUMBER",
+          "subtitle": "50 is half of 100! Multiply by 100, then cut in half!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "🪙",
+            "name": "Half-Century Hero"
+          },
+          "visualEngine": "reference-circles",
+          "bookPage": "pp. 49–53",
+          "jsonPath": "data/ch06/m2-reference-number-50.json",
+          "exampleCount": 3,
+          "exerciseCount": 8
+        },
+        {
+          "id": "ch06-m3",
+          "slug": "m3-higher-reference-numbers",
+          "methodNumber": "6.3",
+          "methodName": "HIGHER REFERENCE NUMBERS (200, 500, 1000)",
+          "subtitle": "Multiply GIANT three-digit numbers like 989 × 994 in seconds!",
+          "difficulty": 3,
+          "badge": {
+            "icon": "🏔️",
+            "name": "Giant Number Climber"
+          },
+          "visualEngine": "reference-circles",
+          "bookPage": "pp. 53–56",
+          "jsonPath": "data/ch06/m3-higher-reference-numbers.json",
+          "exampleCount": 3,
+          "exerciseCount": 4
+        },
+        {
+          "id": "ch06-m4",
+          "slug": "m4-doubling-and-halving",
+          "methodNumber": "6.4",
+          "methodName": "DOUBLING AND HALVING NUMBERS",
+          "subtitle": "Round up to a neat ten, double/halve it, then subtract the tiny extra!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "✂️",
+            "name": "Half & Double Ninja"
+          },
+          "visualEngine": "round-adjust",
+          "bookPage": "pp. 56–58",
+          "jsonPath": "data/ch06/m4-doubling-and-halving.json",
+          "exampleCount": 2,
+          "exerciseCount": 14
+        }
+      ]
+    },
+    {
+      "chapterId": "ch07",
+      "chapterNumber": 7,
+      "chapterTitle": "Multiplying Lower Numbers",
+      "worldId": "reference-master",
+      "color": "from-lime-400 to-emerald-600",
+      "emoji": "🖐️",
+      "summary": "Use Reference 5, the High-Five ×5 shortcut, and experiment with ANY reference number!",
+      "methods": [
+        {
+          "id": "ch07-m1",
+          "slug": "m1-reference-number-5",
+          "methodNumber": "7.1",
+          "methodName": "USING 5 AS A REFERENCE NUMBER",
+          "subtitle": "Multiply small numbers like 4 × 4 and 6 × 4 with Reference (5)!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "🖐️",
+            "name": "High-Five Wiz"
+          },
+          "visualEngine": "reference-circles",
+          "bookPage": "pp. 59–62",
+          "jsonPath": "data/ch07/m1-reference-number-5.json",
+          "exampleCount": 2,
+          "exerciseCount": 6
+        },
+        {
+          "id": "ch07-m2",
+          "slug": "m2-multiplying-by-5",
+          "methodNumber": "7.2",
+          "methodName": "MULTIPLICATION BY 5",
+          "subtitle": "Times 10, then cut in half — works for ANY even or odd number!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "⭐",
+            "name": "Five-Star Flyer"
+          },
+          "visualEngine": "round-adjust",
+          "bookPage": "pp. 62–64",
+          "jsonPath": "data/ch07/m2-multiplying-by-5.json",
+          "exampleCount": 2,
+          "exerciseCount": 8
+        },
+        {
+          "id": "ch07-m3",
+          "slug": "m3-experimenting-reference-numbers",
+          "methodNumber": "7.3",
+          "methodName": "EXPERIMENTING WITH ANY REFERENCE NUMBER",
+          "subtitle": "Discover that ANY reference number (even 7, 9, or 11!) gives the exact same answer!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "🧪",
+            "name": "Math Scientist"
+          },
+          "visualEngine": "reference-circles",
+          "bookPage": "pp. 65–68",
+          "jsonPath": "data/ch07/m3-experimenting-reference-numbers.json",
+          "exampleCount": 2,
+          "exerciseCount": 4
+        }
+      ]
+    },
+    {
+      "chapterId": "ch08",
+      "chapterNumber": 8,
+      "chapterTitle": "Multiplication by 11",
+      "worldId": "super-shortcuts",
+      "color": "from-fuchsia-400 to-purple-600",
+      "emoji": "🪄",
+      "summary": "The famous \"Split & Add\" 11 trick — works on 2-digit numbers, giant numbers, and multiples of 11!",
+      "methods": [
+        {
+          "id": "ch08-m1",
+          "slug": "m1-two-digit-times-11",
+          "methodNumber": "8.1",
+          "methodName": "TWO-DIGIT NUMBER × 11",
+          "subtitle": "Split the two digits apart and pop their sum right in the middle!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "🪄",
+            "name": "Eleven Magician"
+          },
+          "visualEngine": "multiply-11",
+          "bookPage": "pp. 69–71",
+          "jsonPath": "data/ch08/m1-two-digit-times-11.json",
+          "exampleCount": 3,
+          "exerciseCount": 6
+        },
+        {
+          "id": "ch08-m2",
+          "slug": "m2-larger-numbers-times-11",
+          "methodNumber": "8.2",
+          "methodName": "LARGER NUMBERS × 11 (+ CHECK)",
+          "subtitle": "Put a 0 in front and add every digit to its right-hand neighbor!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "🚂",
+            "name": "Neighbor Train"
+          },
+          "visualEngine": "multiply-11",
+          "bookPage": "pp. 71–74",
+          "jsonPath": "data/ch08/m2-larger-numbers-times-11.json",
+          "exampleCount": 2,
+          "exerciseCount": 4
+        },
+        {
+          "id": "ch08-m3",
+          "slug": "m3-multiples-of-11",
+          "methodNumber": "8.3",
+          "methodName": "MULTIPLYING BY MULTIPLES OF 11 (22, 33, 44)",
+          "subtitle": "Multiply by the small digit first (2, 3, 4...), then do the ×11 magic!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "👯",
+            "name": "Twin-Digit Pro"
+          },
+          "visualEngine": "multiply-11",
+          "bookPage": "pp. 74–76",
+          "jsonPath": "data/ch08/m3-multiples-of-11.json",
+          "exampleCount": 2,
+          "exerciseCount": 4
+        }
+      ]
+    },
+    {
+      "chapterId": "ch09",
+      "chapterNumber": 9,
+      "chapterTitle": "Multiplying Decimals",
+      "worldId": "super-shortcuts",
+      "color": "from-sky-400 to-indigo-600",
+      "emoji": "🐸",
+      "summary": "Hop the decimal point like a frog — and use the secret \".0\" trick to beat the system!",
+      "methods": [
+        {
+          "id": "ch09-m1",
+          "slug": "m1-multiplying-decimals",
+          "methodNumber": "9.1",
+          "methodName": "IGNORING & PLACING THE DECIMAL POINT",
+          "subtitle": "Ignore the dots, multiply normally, then hop the dot back in!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "🐸",
+            "name": "Decimal Hopper"
+          },
+          "visualEngine": "decimal-shift",
+          "bookPage": "pp. 77–82",
+          "jsonPath": "data/ch09/m1-multiplying-decimals.json",
+          "exampleCount": 2,
+          "exerciseCount": 10
+        },
+        {
+          "id": "ch09-m2",
+          "slug": "m2-beating-the-system-decimals",
+          "methodNumber": "9.2",
+          "methodName": "BEATING THE SYSTEM (THE .0 TRICK)",
+          "subtitle": "Turn 8 × 79 into 8.0 × 79 so both numbers are close to 100!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "🧠",
+            "name": "System Hacker"
+          },
+          "visualEngine": "decimal-shift",
+          "bookPage": "pp. 83–86",
+          "jsonPath": "data/ch09/m2-beating-the-system-decimals.json",
+          "exampleCount": 2,
+          "exerciseCount": 5
+        }
+      ]
+    },
+    {
+      "chapterId": "ch10",
+      "chapterNumber": 10,
+      "chapterTitle": "Multiplication Using Two Reference Numbers",
+      "worldId": "reference-master",
+      "color": "from-indigo-500 to-violet-600",
+      "emoji": "🔗",
+      "summary": "Multiply ANY two numbers — no matter how far apart — by pairing two linked reference numbers!",
+      "methods": [
+        {
+          "id": "ch10-m1",
+          "slug": "m1-two-references-whole-multiples",
+          "methodNumber": "10.1",
+          "methodName": "TWO REFERENCE NUMBERS (R × k)",
+          "subtitle": "Multiply numbers far apart like 8 × 37 or 96 × 289!",
+          "difficulty": 3,
+          "badge": {
+            "icon": "🔗",
+            "name": "Twin-Ref Master"
+          },
+          "visualEngine": "two-references",
+          "bookPage": "pp. 87–94",
+          "jsonPath": "data/ch10/m1-two-references-whole-multiples.json",
+          "exampleCount": 2,
+          "exerciseCount": 4
+        },
+        {
+          "id": "ch10-m2",
+          "slug": "m2-easy-multiplication-by-9",
+          "methodNumber": "10.2",
+          "methodName": "EASY MULTIPLICATION BY 9",
+          "subtitle": "Multiply ANY number by 9 effortlessly using (10 × nearest ten)!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "9️⃣",
+            "name": "Nine-Time Wizard"
+          },
+          "visualEngine": "two-references",
+          "bookPage": "pp. 94–96",
+          "jsonPath": "data/ch10/m2-easy-multiplication-by-9.json",
+          "exampleCount": 2,
+          "exerciseCount": 4
+        },
+        {
+          "id": "ch10-m3",
+          "slug": "m3-two-references-fractions-decimals",
+          "methodNumber": "10.3",
+          "methodName": "FRACTIONS, DIVISION & DECIMALS AS FACTORS",
+          "subtitle": "Use (100 ÷ 2), (100 × 3½), or (100 × 0.6) to unlock ANY pair of numbers!",
+          "difficulty": 3,
+          "badge": {
+            "icon": "👑",
+            "name": "Reference Grandmaster"
+          },
+          "visualEngine": "two-references",
+          "bookPage": "pp. 96–105",
+          "jsonPath": "data/ch10/m3-two-references-fractions-decimals.json",
+          "exampleCount": 2,
+          "exerciseCount": 4
+        }
+      ]
+    },
+    {
+      "chapterId": "ch11",
+      "chapterNumber": 11,
+      "chapterTitle": "Addition",
+      "worldId": "add-sub-wiz",
+      "color": "from-amber-400 to-yellow-500",
+      "emoji": "➕",
+      "summary": "Add huge numbers in your head by rounding up, going left-to-right, making tens, and checking with 9s!",
+      "methods": [
+        {
+          "id": "ch11-m1",
+          "slug": "m1-round-up-and-adjust-addition",
+          "methodNumber": "11.1",
+          "methodName": "ROUND UP & ADJUST (AND SPLIT & ADD)",
+          "subtitle": "Turn 297 into 300, add it fast, then take away the extra 3!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "🎈",
+            "name": "Round-Up Adder"
+          },
+          "visualEngine": "round-adjust",
+          "bookPage": "pp. 106–111",
+          "jsonPath": "data/ch11/m1-round-up-and-adjust-addition.json",
+          "exampleCount": 2,
+          "exerciseCount": 17
+        },
+        {
+          "id": "ch11-m2",
+          "slug": "m2-left-to-right-and-making-tens",
+          "methodNumber": "11.2",
+          "methodName": "LEFT-TO-RIGHT ADDITION & MAKING TENS",
+          "subtitle": "Add big place values first, and pair up best-friend numbers that make 10!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "🤝",
+            "name": "Ten-Maker"
+          },
+          "visualEngine": "round-adjust",
+          "bookPage": "pp. 111–113",
+          "jsonPath": "data/ch11/m2-left-to-right-and-making-tens.json",
+          "exampleCount": 2,
+          "exerciseCount": 5
+        },
+        {
+          "id": "ch11-m3",
+          "slug": "m3-checking-addition-casting-nines",
+          "methodNumber": "11.3",
+          "methodName": "CHECKING ADDITION BY CASTING OUT NINES",
+          "subtitle": "Zap 9s across ALL the numbers in your addition column to verify instantly!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "✅",
+            "name": "Sum Detective"
+          },
+          "visualEngine": "casting-nines",
+          "bookPage": "pp. 113–115",
+          "jsonPath": "data/ch11/m3-checking-addition-casting-nines.json",
+          "exampleCount": 1,
+          "exerciseCount": 3
+        }
+      ]
+    },
+    {
+      "chapterId": "ch12",
+      "chapterNumber": 12,
+      "chapterTitle": "Subtraction",
+      "worldId": "add-sub-wiz",
+      "color": "from-orange-400 to-red-500",
+      "emoji": "➖",
+      "summary": "Never borrow awkwardly again! Learn Round-Off, Around-100, Easy Written, and \"All from 9, Last from 10\"!",
+      "methods": [
+        {
+          "id": "ch12-m1",
+          "slug": "m1-round-off-and-adjust-subtraction",
+          "methodNumber": "12.1",
+          "methodName": "ROUND OFF AND ADJUST (SUBTRACTION)",
+          "subtitle": "Subtract a friendly round number, then ADD BACK the extra you took away!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "🦘",
+            "name": "Bounce-Back Subtractor"
+          },
+          "visualEngine": "round-adjust",
+          "bookPage": "pp. 116–119",
+          "jsonPath": "data/ch12/m1-round-off-and-adjust-subtraction.json",
+          "exampleCount": 2,
+          "exerciseCount": 6
+        },
+        {
+          "id": "ch12-m2",
+          "slug": "m2-numbers-around-100",
+          "methodNumber": "12.2",
+          "methodName": "SUBTRACTING NUMBERS AROUND 100 (AND 10)",
+          "subtitle": "Cross the 100 bridge! Turn 123 - 75 into easy addition: 23 + 25 = 48!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "🌉",
+            "name": "Bridge Builder"
+          },
+          "visualEngine": "round-adjust",
+          "bookPage": "pp. 119–121",
+          "jsonPath": "data/ch12/m2-numbers-around-100.json",
+          "exampleCount": 2,
+          "exerciseCount": 10
+        },
+        {
+          "id": "ch12-m3",
+          "slug": "m3-easy-written-subtraction",
+          "methodNumber": "12.3",
+          "methodName": "EASY WRITTEN SUBTRACTION (SUBTRACT FROM 10)",
+          "subtitle": "When the bottom digit is bigger, subtract it from 10 and ADD the top digit!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "✍️",
+            "name": "Column Master"
+          },
+          "visualEngine": "round-adjust",
+          "bookPage": "pp. 122–123",
+          "jsonPath": "data/ch12/m3-easy-written-subtraction.json",
+          "exampleCount": 1,
+          "exerciseCount": 2
+        },
+        {
+          "id": "ch12-m4",
+          "slug": "m4-all-from-9-last-from-10",
+          "methodNumber": "12.4",
+          "methodName": "ALL FROM 9, LAST FROM 10",
+          "subtitle": "Subtract from 1,000 or 10,000 or 60,000 in ONE glance — left to right!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "🌈",
+            "name": "Nine-Ten Rainbow"
+          },
+          "visualEngine": "power-of-10",
+          "bookPage": "pp. 124–126",
+          "jsonPath": "data/ch12/m4-all-from-9-last-from-10.json",
+          "exampleCount": 2,
+          "exerciseCount": 4
+        },
+        {
+          "id": "ch12-m5",
+          "slug": "m5-checking-subtraction-casting-nines",
+          "methodNumber": "12.5",
+          "methodName": "CHECKING SUBTRACTION BY CASTING OUT NINES",
+          "subtitle": "Add the bottom two substitutes upward to check any subtraction!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "🕵️‍♂️",
+            "name": "Error Buster"
+          },
+          "visualEngine": "casting-nines",
+          "bookPage": "pp. 127–129",
+          "jsonPath": "data/ch12/m5-checking-subtraction-casting-nines.json",
+          "exampleCount": 1,
+          "exerciseCount": 4
+        }
+      ]
+    },
+    {
+      "chapterId": "ch13",
+      "chapterNumber": 13,
+      "chapterTitle": "Simple Division",
+      "worldId": "division-hero",
+      "color": "from-teal-400 to-cyan-600",
+      "emoji": "🍕",
+      "summary": "Master One-Line Short Division, Circle Division (by 7, 8, 9), and the awesome ÷9 Shortcut!",
+      "methods": [
+        {
+          "id": "ch13-m1",
+          "slug": "m1-one-line-short-division",
+          "methodNumber": "13.1",
+          "methodName": "ONE-LINE SHORT DIVISION",
+          "subtitle": "Divide huge numbers on ONE tidy line by carrying tiny remainders forward!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "🍕",
+            "name": "Pizza Slicer"
+          },
+          "visualEngine": "division-stage",
+          "bookPage": "pp. 130–135",
+          "jsonPath": "data/ch13/m1-one-line-short-division.json",
+          "exampleCount": 1,
+          "exerciseCount": 4
+        },
+        {
+          "id": "ch13-m2",
+          "slug": "m2-simple-division-using-circles",
+          "methodNumber": "13.2",
+          "methodName": "SIMPLE DIVISION USING CIRCLES (BY 7, 8, 9)",
+          "subtitle": "Use the reverse circle trick to divide by 7, 8, and 9 with remainders!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "⭕",
+            "name": "Circle Divider"
+          },
+          "visualEngine": "division-stage",
+          "bookPage": "pp. 135–138",
+          "jsonPath": "data/ch13/m2-simple-division-using-circles.json",
+          "exampleCount": 1,
+          "exerciseCount": 6
+        },
+        {
+          "id": "ch13-m3",
+          "slug": "m3-shortcut-division-by-9",
+          "methodNumber": "13.3",
+          "methodName": "BONUS: SHORTCUT FOR DIVISION BY 9",
+          "subtitle": "First digit = answer, sum of digits = remainder! Instant magic!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "⚡",
+            "name": "Divide-by-9 Flash"
+          },
+          "visualEngine": "division-stage",
+          "bookPage": "pp. 139–140",
+          "jsonPath": "data/ch13/m3-shortcut-division-by-9.json",
+          "exampleCount": 2,
+          "exerciseCount": 5
+        }
+      ]
+    },
+    {
+      "chapterId": "ch14",
+      "chapterNumber": 14,
+      "chapterTitle": "Long Division by Factors",
+      "worldId": "division-hero",
+      "color": "from-blue-500 to-indigo-600",
+      "emoji": "🪜",
+      "summary": "Turn scary long division (÷36, ÷28, ÷35) into TWO super-easy short divisions!",
+      "methods": [
+        {
+          "id": "ch14-m1",
+          "slug": "m1-dividing-by-factors",
+          "methodNumber": "14.1",
+          "methodName": "DIVIDING BY FACTORS (& NUMBERS ENDING IN 5)",
+          "subtitle": "Instead of ÷36, just do ÷6 and then ÷6 again! And double both for ÷35!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "🪜",
+            "name": "Factor Climber"
+          },
+          "visualEngine": "division-stage",
+          "bookPage": "pp. 141–145",
+          "jsonPath": "data/ch14/m1-dividing-by-factors.json",
+          "exampleCount": 2,
+          "exerciseCount": 4
+        },
+        {
+          "id": "ch14-m2",
+          "slug": "m2-true-remainder-with-factors",
+          "methodNumber": "14.2",
+          "methodName": "FINDING THE TRUE REMAINDER WITH FACTORS",
+          "subtitle": "Combine both step remainders with the magic formula: (first divisor × second remainder) + first remainder!",
+          "difficulty": 3,
+          "badge": {
+            "icon": "🧩",
+            "name": "Remainder Sleuth"
+          },
+          "visualEngine": "division-stage",
+          "bookPage": "pp. 145–146",
+          "jsonPath": "data/ch14/m2-true-remainder-with-factors.json",
+          "exampleCount": 1,
+          "exerciseCount": 2
+        },
+        {
+          "id": "ch14-m3",
+          "slug": "m3-factor-division-decimals",
+          "methodNumber": "14.3",
+          "methodName": "FACTOR DIVISION WITH DECIMALS & ROUNDING",
+          "subtitle": "Keep dividing past the decimal point for super accurate decimal answers!",
+          "difficulty": 3,
+          "badge": {
+            "icon": "🎯",
+            "name": "Decimal Precisionist"
+          },
+          "visualEngine": "division-stage",
+          "bookPage": "pp. 146–148",
+          "jsonPath": "data/ch14/m3-factor-division-decimals.json",
+          "exampleCount": 1,
+          "exerciseCount": 4
+        }
+      ]
+    },
+    {
+      "chapterId": "ch15",
+      "chapterNumber": 15,
+      "chapterTitle": "Standard Long Division Made Easy",
+      "worldId": "division-hero",
+      "color": "from-violet-500 to-indigo-600",
+      "emoji": "🚀",
+      "summary": "Divide by prime & ugly divisors like 29, 31, 389, and 252 by rounding to a friendly helper!",
+      "methods": [
+        {
+          "id": "ch15-m1",
+          "slug": "m1-rounding-divisor-to-factors",
+          "methodNumber": "15.1",
+          "methodName": "ROUNDING THE DIVISOR TO FACTORS (+ DOUBLING)",
+          "subtitle": "Estimate every quotient digit accurately by rounding 29 → 30 or doubling 252 → 504!",
+          "difficulty": 3,
+          "badge": {
+            "icon": "🧭",
+            "name": "Long-Div Navigator"
+          },
+          "visualEngine": "division-stage",
+          "bookPage": "pp. 149–156",
+          "jsonPath": "data/ch15/m1-rounding-divisor-to-factors.json",
+          "exampleCount": 1,
+          "exerciseCount": 4
+        }
+      ]
+    },
+    {
+      "chapterId": "ch16",
+      "chapterNumber": 16,
+      "chapterTitle": "Direct Long Division",
+      "worldId": "division-hero",
+      "color": "from-purple-500 to-fuchsia-600",
+      "emoji": "⚡",
+      "summary": "Do long division on ONE line by rounding the divisor down or up and adjusting as you go!",
+      "methods": [
+        {
+          "id": "ch16-m1",
+          "slug": "m1-direct-long-division-round-down",
+          "methodNumber": "16.1",
+          "methodName": "DIRECT LONG DIVISION (ROUNDING DOWN)",
+          "subtitle": "Split 32 into 30 and 2 — divide by 30 and subtract (2 × quotient) at each step!",
+          "difficulty": 3,
+          "badge": {
+            "icon": "🎯",
+            "name": "Direct Divider"
+          },
+          "visualEngine": "division-stage",
+          "bookPage": "pp. 157–162",
+          "jsonPath": "data/ch16/m1-direct-long-division-round-down.json",
+          "exampleCount": 2,
+          "exerciseCount": 3
+        },
+        {
+          "id": "ch16-m2",
+          "slug": "m2-direct-long-division-round-up",
+          "methodNumber": "16.2",
+          "methodName": "REVERSE DIRECT DIVISION (ROUNDING UPWARD)",
+          "subtitle": "For 39 or 29, round UP to 40 or 30 and ADD (+1 × quotient) at each step!",
+          "difficulty": 3,
+          "badge": {
+            "icon": "⬆️",
+            "name": "Reverse Division Ace"
+          },
+          "visualEngine": "division-stage",
+          "bookPage": "pp. 162–165",
+          "jsonPath": "data/ch16/m2-direct-long-division-round-up.json",
+          "exampleCount": 1,
+          "exerciseCount": 3
+        }
+      ]
+    },
+    {
+      "chapterId": "ch17",
+      "chapterNumber": 17,
+      "chapterTitle": "Checking Answers (Division)",
+      "worldId": "math-detective",
+      "color": "from-pink-500 to-rose-600",
+      "emoji": "🔬",
+      "summary": "Verify division with Reverse-Multiply + Casting Out 9s, 2s, 5s, 10s, and Minus Substitutes!",
+      "methods": [
+        {
+          "id": "ch17-m1",
+          "slug": "m1-checking-division-reverse-multiply",
+          "methodNumber": "17.1",
+          "methodName": "CHECKING DIVISION (REVERSE MULTIPLY + REMAINDER)",
+          "subtitle": "Turn division backward into multiplication, add the remainder, and zap 9s!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "🔄",
+            "name": "Reverse Checker"
+          },
+          "visualEngine": "casting-nines",
+          "bookPage": "pp. 166–169",
+          "jsonPath": "data/ch17/m1-checking-division-reverse-multiply.json",
+          "exampleCount": 1,
+          "exerciseCount": 3
+        },
+        {
+          "id": "ch17-m2",
+          "slug": "m2-casting-out-2s-5s-10s-minus-subs",
+          "methodNumber": "17.2",
+          "methodName": "CASTING OUT 2s, 5s, 10s & MINUS SUBSTITUTES",
+          "subtitle": "Spot the right multiple-choice answer in 2 seconds using last-digit checks and minus substitutes!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "⚡",
+            "name": "Speed Inspector"
+          },
+          "visualEngine": "casting-nines",
+          "bookPage": "pp. 169–172",
+          "jsonPath": "data/ch17/m2-casting-out-2s-5s-10s-minus-subs.json",
+          "exampleCount": 1,
+          "exerciseCount": 3
+        }
+      ]
+    },
+    {
+      "chapterId": "ch18",
+      "chapterNumber": 18,
+      "chapterTitle": "Fractions Made Easy",
+      "worldId": "fraction-bonus",
+      "color": "from-emerald-400 to-teal-500",
+      "emoji": "🦋",
+      "summary": "Add, subtract, multiply, and divide fractions with the colorful Butterfly Trick and Unit-Fraction Shortcut!",
+      "methods": [
+        {
+          "id": "ch18-m1",
+          "slug": "m1-adding-fractions-butterfly",
+          "methodNumber": "18.1",
+          "methodName": "ADDING FRACTIONS (BUTTERFLY CROSS-MULTIPLY)",
+          "subtitle": "Cross-multiply the butterfly wings for the top, multiply bottoms for the bottom!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "🦋",
+            "name": "Butterfly Builder"
+          },
+          "visualEngine": "fraction-butterfly",
+          "bookPage": "pp. 173–178",
+          "jsonPath": "data/ch18/m1-adding-fractions-butterfly.json",
+          "exampleCount": 2,
+          "exerciseCount": 4
+        },
+        {
+          "id": "ch18-m2",
+          "slug": "m2-unit-fraction-addition",
+          "methodNumber": "18.2",
+          "methodName": "UNIT FRACTION SHORTCUT (1/a + 1/b)",
+          "subtitle": "When BOTH tops are 1: ADD the bottoms for the top, MULTIPLY the bottoms for the bottom!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "✨",
+            "name": "Unit-Fraction Flash"
+          },
+          "visualEngine": "fraction-butterfly",
+          "bookPage": "pp. 178–179",
+          "jsonPath": "data/ch18/m2-unit-fraction-addition.json",
+          "exampleCount": 1,
+          "exerciseCount": 4
+        },
+        {
+          "id": "ch18-m3",
+          "slug": "m3-subtracting-fractions",
+          "methodNumber": "18.3",
+          "methodName": "SUBTRACTING FRACTIONS (BUTTERFLY & UNIT SHORTCUT)",
+          "subtitle": "Subtract the butterfly wings — and for 1/a - 1/b, just subtract bottoms backward (b - a)!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "🦋",
+            "name": "Subtraction Butterfly"
+          },
+          "visualEngine": "fraction-butterfly",
+          "bookPage": "pp. 179–181",
+          "jsonPath": "data/ch18/m3-subtracting-fractions.json",
+          "exampleCount": 1,
+          "exerciseCount": 8
+        },
+        {
+          "id": "ch18-m4",
+          "slug": "m4-multiplying-dividing-converting-fractions",
+          "methodNumber": "18.4",
+          "methodName": "MULTIPLYING, DIVIDING & DECIMAL FRACTIONS",
+          "subtitle": "Multiply straight across; to divide, FLIP the second fraction upside down and multiply!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "🤸",
+            "name": "Fraction Flipper"
+          },
+          "visualEngine": "fraction-butterfly",
+          "bookPage": "pp. 181–184",
+          "jsonPath": "data/ch18/m4-multiplying-dividing-converting-fractions.json",
+          "exampleCount": 1,
+          "exerciseCount": 4
+        }
+      ]
+    },
+    {
+      "chapterId": "ch19",
+      "chapterNumber": 19,
+      "chapterTitle": "Direct Multiplication",
+      "worldId": "super-shortcuts",
+      "color": "from-rose-500 to-orange-500",
+      "emoji": "⚔️",
+      "summary": "Multiply ANY two-digit numbers directly on one line with Split, Criss-Cross, and Negative-Digit shortcuts!",
+      "methods": [
+        {
+          "id": "ch19-m1",
+          "slug": "m1-direct-split-multiplication",
+          "methodNumber": "19.1",
+          "methodName": "DIRECT SPLIT MULTIPLICATION (& REF 60/70/80)",
+          "subtitle": "Split 6 × 27 into (6 × 20) + (6 × 7) = 120 + 42 = 162 in your head!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "⚡",
+            "name": "Left-to-Right Multiplier"
+          },
+          "visualEngine": "criss-cross",
+          "bookPage": "pp. 185–189",
+          "jsonPath": "data/ch19/m1-direct-split-multiplication.json",
+          "exampleCount": 1,
+          "exerciseCount": 5
+        },
+        {
+          "id": "ch19-m2",
+          "slug": "m2-criss-cross-one-line",
+          "methodNumber": "19.2",
+          "methodName": "CRISS-CROSS ONE-LINE MULTIPLICATION",
+          "subtitle": "Vertical, Criss-Cross, Vertical — write the answer to ANY 2×2 multiplication on ONE line!",
+          "difficulty": 3,
+          "badge": {
+            "icon": "⚔️",
+            "name": "Criss-Cross Samurai"
+          },
+          "visualEngine": "criss-cross",
+          "bookPage": "pp. 189–191",
+          "jsonPath": "data/ch19/m2-criss-cross-one-line.json",
+          "exampleCount": 1,
+          "exerciseCount": 4
+        },
+        {
+          "id": "ch19-m3",
+          "slug": "m3-direct-multiplication-negative-numbers",
+          "methodNumber": "19.3",
+          "methodName": "DIRECT MULTIPLICATION USING NEGATIVE DIGITS",
+          "subtitle": "Turn ugly 79 into (80 - 1) so you only multiply by tiny digits!",
+          "difficulty": 3,
+          "badge": {
+            "icon": "🧊",
+            "name": "Negative-Digit Ninja"
+          },
+          "visualEngine": "criss-cross",
+          "bookPage": "pp. 191–194",
+          "jsonPath": "data/ch19/m3-direct-multiplication-negative-numbers.json",
+          "exampleCount": 1,
+          "exerciseCount": 2
+        }
+      ]
+    },
+    {
+      "chapterId": "ch20",
+      "chapterNumber": 20,
+      "chapterTitle": "Putting It All into Practice",
+      "worldId": "fraction-bonus",
+      "color": "from-amber-500 to-rose-500",
+      "emoji": "🏆",
+      "summary": "Spot the BEST trick for every problem and conquer the Mixed Math Genius Arena!",
+      "methods": [
+        {
+          "id": "ch20-m1",
+          "slug": "m1-math-genius-mixed-practice",
+          "methodNumber": "20.1",
+          "methodName": "STRATEGY PICKER & MATH GENIUS CHALLENGE",
+          "subtitle": "Pause for 1 second, pick the fastest trick in your toolbox, and dazzle everyone!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "🏆",
+            "name": "Speed Math Genius"
+          },
+          "visualEngine": "bonus-trick",
+          "bookPage": "pp. 195–198",
+          "jsonPath": "data/ch20/m1-math-genius-mixed-practice.json",
+          "exampleCount": 1,
+          "exerciseCount": 6
+        }
+      ]
+    },
+    {
+      "chapterId": "bonus",
+      "chapterNumber": "Bonus",
+      "chapterTitle": "Bonus Super-Tricks & Practice Sheets (Appendices)",
+      "worldId": "fraction-bonus",
+      "color": "from-yellow-400 to-amber-600",
+      "emoji": "🎁",
+      "summary": "Unlock secret appendix tricks: Divisibility Tests, Easy Percentages, Estimating, Squaring Ending in 5, & Speed Drills!",
+      "methods": [
+        {
+          "id": "bonus-m1",
+          "slug": "m1-divisibility-rules",
+          "methodNumber": "App. D",
+          "methodName": "TESTS FOR DIVISIBILITY (2 THROUGH 13)",
+          "subtitle": "Tell instantly if ANY huge number divides evenly by 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, or 13!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "🔍",
+            "name": "Divisibility X-Ray"
+          },
+          "visualEngine": "bonus-trick",
+          "bookPage": "Appendix D (pp. 208–212)",
+          "jsonPath": "data/bonus/m1-divisibility-rules.json",
+          "exampleCount": 1,
+          "exerciseCount": 4
+        },
+        {
+          "id": "bonus-m2",
+          "slug": "m2-easy-percentages",
+          "methodNumber": "App. G",
+          "methodName": "EASY PERCENTAGES",
+          "subtitle": "Find 10% (hop 1 dot left) and 1% (hop 2 dots left) to compute ANY percentage fast!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "💯",
+            "name": "Percent Pro"
+          },
+          "visualEngine": "round-adjust",
+          "bookPage": "Appendix G (pp. 217–220)",
+          "jsonPath": "data/bonus/m2-easy-percentages.json",
+          "exampleCount": 1,
+          "exerciseCount": 4
+        },
+        {
+          "id": "bonus-m3",
+          "slug": "m3-quick-estimating",
+          "methodNumber": "App. I",
+          "methodName": "QUICK ESTIMATING",
+          "subtitle": "Round numbers to friendly zeros to know the ballpark answer in 1 second!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "🔭",
+            "name": "Ballpark Spotter"
+          },
+          "visualEngine": "round-adjust",
+          "bookPage": "Appendix I (pp. 225–227)",
+          "jsonPath": "data/bonus/m3-quick-estimating.json",
+          "exampleCount": 1,
+          "exerciseCount": 3
+        },
+        {
+          "id": "bonus-m4",
+          "slug": "m4-squaring-numbers-ending-in-5",
+          "methodNumber": "App. J",
+          "methodName": "SQUARING NUMBERS ENDING IN 5",
+          "subtitle": "Multiply the front part by the NEXT number up, then slap 25 on the end!",
+          "difficulty": 1,
+          "badge": {
+            "icon": "🌟",
+            "name": "Five-Square Wizard"
+          },
+          "visualEngine": "bonus-trick",
+          "bookPage": "Appendix J (pp. 228–230)",
+          "jsonPath": "data/bonus/m4-squaring-numbers-ending-in-5.json",
+          "exampleCount": 2,
+          "exerciseCount": 4
+        },
+        {
+          "id": "bonus-m5",
+          "slug": "m5-speed-practice-sheets",
+          "methodNumber": "App. K",
+          "methodName": "PRACTICE SHEETS 1–7 SPEED DRILL",
+          "subtitle": "Race the clock through Bill Handley’s classic Speed Practice Sheets!",
+          "difficulty": 2,
+          "badge": {
+            "icon": "🏁",
+            "name": "Practice Sheet Champion"
+          },
+          "visualEngine": "bonus-trick",
+          "bookPage": "Appendix K (pp. 231–238)",
+          "jsonPath": "data/bonus/m5-speed-practice-sheets.json",
+          "exampleCount": 1,
+          "exerciseCount": 8
+        }
+      ]
+    }
+  ]
+}
