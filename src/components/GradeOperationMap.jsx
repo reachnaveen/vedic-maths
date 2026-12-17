@@ -147,7 +147,20 @@ export default function GradeOperationMap({ curriculum, progress, onOpenMethod }
 
           {/* 3D Spinning Math Cube + Quest Progress */}
           <div className="flex flex-col sm:flex-row lg:flex-col items-center gap-5 shrink-0">
-            <MathCube3D />
+            <MathCube3D
+              onRollOperation={(op) => {
+                setSelectedOp(op);
+              }}
+              onPlaySurprise={(op) => {
+                const pool = allMethods.filter(
+                  (m) =>
+                    (op === 'all' || m.operation === op) &&
+                    (selectedGrade === 'all' || m.gradeId === selectedGrade)
+                );
+                const pick = pool[Math.floor(Math.random() * pool.length)] || allMethods[0];
+                if (pick) onOpenMethod(pick);
+              }}
+            />
 
             <div className="bg-white/95 backdrop-blur-xs rounded-3xl border-3 border-amber-300 p-4 w-64 shadow-md space-y-2.5">
               <div className="flex items-center justify-between">
