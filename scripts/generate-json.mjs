@@ -139,6 +139,7 @@ const METHOD_CLASSIFICATION = {
   'ch11-m2': { gradeId: 'g1-2', operation: 'add', topic: 'Making Tens' },
   'ch18-m1': { gradeId: 'g4', operation: 'add', topic: 'Butterfly Fractions' },
   'ch18-m2': { gradeId: 'g4', operation: 'add', topic: 'Unit Fractions' },
+  'ch18-m5': { gradeId: 'g4', operation: 'add', topic: 'Uneven Fractions' },
   'ch11-m3': { gradeId: 'g5', operation: 'add', topic: 'Addition Checks' },
 
   // Subtract
@@ -147,6 +148,7 @@ const METHOD_CLASSIFICATION = {
   'ch12-m3': { gradeId: 'g4', operation: 'subtract', topic: 'Subtract from 10' },
   'ch12-m4': { gradeId: 'g4', operation: 'subtract', topic: 'All from 9, Last 10' },
   'ch18-m3': { gradeId: 'g4', operation: 'subtract', topic: 'Butterfly Fractions' },
+  'ch18-m6': { gradeId: 'g4', operation: 'subtract', topic: 'Uneven Fractions' },
   'ch12-m5': { gradeId: 'g5', operation: 'subtract', topic: 'Subtraction Checks' },
 
   // Divide

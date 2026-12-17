@@ -2,9 +2,9 @@
   "title": "Speed Math Adventure",
   "totalGrades": 5,
   "totalOperations": 4,
-  "totalMethods": 58,
-  "totalExamples": 99,
-  "totalExercises": 309,
+  "totalMethods": 60,
+  "totalExamples": 105,
+  "totalExercises": 325,
   "grades": [
     {
       "id": "g1-2",
@@ -619,6 +619,25 @@
       "exerciseCount": 4
     },
     {
+      "id": "ch18-m5",
+      "gradeId": "g4",
+      "gradeLabel": "Grade 4",
+      "operation": "add",
+      "operationLabel": "Add",
+      "topic": "Uneven Fractions",
+      "methodName": "ADDING UNEVEN FRACTIONS (DIFFERENT TOPS)",
+      "subtitle": "Add fractions with any different top numbers like 2/5 + 3/7 and 3/4 + 5/6!",
+      "difficulty": 2,
+      "badge": {
+        "icon": "🦋",
+        "name": "Uneven Adder"
+      },
+      "visualEngine": "fraction-butterfly",
+      "jsonPath": "data/add/g4-adding-uneven-top-fractions.json",
+      "exampleCount": 3,
+      "exerciseCount": 8
+    },
+    {
       "id": "ch12-m4",
       "gradeId": "g4",
       "gradeLabel": "Grade 4",
@@ -674,6 +693,25 @@
       "jsonPath": "data/subtract/g4-easy-written-subtraction.json",
       "exampleCount": 1,
       "exerciseCount": 2
+    },
+    {
+      "id": "ch18-m6",
+      "gradeId": "g4",
+      "gradeLabel": "Grade 4",
+      "operation": "subtract",
+      "operationLabel": "Subtract",
+      "topic": "Uneven Fractions",
+      "methodName": "SUBTRACTING UNEVEN FRACTIONS (DIFFERENT TOPS)",
+      "subtitle": "Subtract fractions with any different top numbers like 4/5 − 2/3 and 5/6 − 3/8!",
+      "difficulty": 2,
+      "badge": {
+        "icon": "🦋",
+        "name": "Uneven Subtractor"
+      },
+      "visualEngine": "fraction-butterfly",
+      "jsonPath": "data/subtract/g4-subtracting-uneven-top-fractions.json",
+      "exampleCount": 3,
+      "exerciseCount": 8
     },
     {
       "id": "ch14-m1",

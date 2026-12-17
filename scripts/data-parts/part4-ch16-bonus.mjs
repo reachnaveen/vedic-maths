@@ -540,6 +540,204 @@ export const part4Chapters = [
           { id: 'ty-3', question: '2/5 ÷ 1/4', answer: '8/5', acceptedAnswers: ['8/5', '1 3/5', '1.6'], hint: '2/5 × 4/1 = 8/5 (or 1 3/5).', solutionSteps: ['Flip 1/4 → 4/1.', '2/5 × 4/1 = 8/5 = 1 3/5.'], targetSeconds: 7 },
           { id: 'ty-4', question: '1/4 ÷ 1/4', answer: '1', acceptedAnswers: ['1', '4/4'], hint: 'Anything divided by itself is 1! (1/4 × 4/1 = 4/4 = 1.)', solutionSteps: ['1/4 × 4/1 = 4/4 = 1.'], targetSeconds: 5 }
         ]
+      },
+      {
+        id: 'ch18-m5',
+        slug: 'm5-adding-uneven-top-fractions',
+        methodNumber: '18.5',
+        methodName: 'ADDING UNEVEN FRACTIONS (DIFFERENT TOPS)',
+        subtitle: 'Add fractions with any different top numbers like 2/5 + 3/7 and 3/4 + 5/6!',
+        bookPage: 'Fractions Plus',
+        difficulty: 2,
+        badge: { icon: '🦋', name: 'Uneven Adder' },
+        visualEngine: 'fraction-butterfly',
+        kidIntro: 'When BOTH top numbers are bigger than 1 and different (like 2/5 + 3/7 or 3/4 + 5/6), cross-multiply the two butterfly wings, add them for the top, multiply the bottoms, and simplify!',
+        steps: [
+          { stepNumber: 1, title: 'Left Wing (Top-Left × Bottom-Right)', description: 'Multiply the first top number by the second bottom number!', tip: 'In 2/5 + 3/7: 2 × 7 = 14!' },
+          { stepNumber: 2, title: 'Right Wing (Top-Right × Bottom-Left)', description: 'Multiply the second top number by the first bottom number!', tip: '3 × 5 = 15!' },
+          { stepNumber: 3, title: 'Add Both Wings for the New Top', description: 'Add the left wing + right wing together!', tip: '14 + 15 = 29!' },
+          { stepNumber: 4, title: 'Multiply Bottoms & Simplify', description: 'Multiply the two bottom numbers (5 × 7 = 35 → 29/35). If top & bottom share a factor, divide both to simplify!', tip: 'For 38/24, divide top & bottom by 2 → 19/12 (or 1 7/12)!' }
+        ],
+        examples: [
+          {
+            id: 'ex-1',
+            problem: '2/5 + 3/7',
+            answer: '29/35',
+            visual: { op: '+', n1: 2, d1: 5, n2: 3, d2: 7, wingLeft: 14, wingRight: 15, newNum: 29, newDen: 35, finalAnswer: '29/35' },
+            walkthrough: [
+              'Uneven tops! Let’s add 2/5 + 3/7 with the Butterfly Method.',
+              'Left wing: 2 × 7 = 14. Right wing: 3 × 5 = 15.',
+              'Add the wings for the top: 14 + 15 = 29. Multiply bottoms: 5 × 7 = 35.',
+              'Put top over bottom — answer: 29/35!'
+            ],
+            dragChallenge: {
+              instruction: 'Build the butterfly for uneven-top addition: 2/5 + 3/7!',
+              slots: [
+                { id: 'wingLeft', label: 'Left Wing (2 × 7)', expected: '14', zoneHint: '2 × 7' },
+                { id: 'wingRight', label: 'Right Wing (3 × 5)', expected: '15', zoneHint: '3 × 5' },
+                { id: 'newNum', label: 'New Top (14 + 15)', expected: '29', zoneHint: 'Add both wings' },
+                { id: 'newDen', label: 'New Bottom (5 × 7)', expected: '35', zoneHint: 'Multiply bottoms' }
+              ],
+              tiles: ['14', '15', '29', '35', '21', '10'],
+              celebration: 'Uneven tops mastered! 2/5 + 3/7 = 29/35!'
+            }
+          },
+          {
+            id: 'ex-2',
+            problem: '2/3 + 3/4',
+            answer: '17/12',
+            visual: { op: '+', n1: 2, d1: 3, n2: 3, d2: 4, wingLeft: 8, wingRight: 9, newNum: 17, newDen: 12, finalAnswer: '17/12', mixedNote: '1 5/12' },
+            walkthrough: [
+              'Add 2/3 + 3/4 — notice the answer will be bigger than 1!',
+              'Left wing: 2 × 4 = 8. Right wing: 3 × 3 = 9.',
+              'Add wings: 8 + 9 = 17. Multiply bottoms: 3 × 4 = 12.',
+              'Answer: 17/12 (which is also 1 and 5/12)!'
+            ],
+            dragChallenge: {
+              instruction: 'Cross-multiply uneven tops for 2/3 + 3/4!',
+              slots: [
+                { id: 'wingLeft', label: 'Left Wing (2 × 4)', expected: '8', zoneHint: '2 × 4' },
+                { id: 'wingRight', label: 'Right Wing (3 × 3)', expected: '9', zoneHint: '3 × 3' },
+                { id: 'newNum', label: 'New Top (8 + 9)', expected: '17', zoneHint: 'Add wings' },
+                { id: 'newDen', label: 'New Bottom (3 × 4)', expected: '12', zoneHint: 'Multiply bottoms' }
+              ],
+              tiles: ['8', '9', '17', '12', '7', '15'],
+              celebration: 'Over 1 whole! 2/3 + 3/4 = 17/12 (1 5/12)!'
+            }
+          },
+          {
+            id: 'ex-3',
+            problem: '3/4 + 5/6',
+            answer: '19/12',
+            visual: { op: '+', n1: 3, d1: 4, n2: 5, d2: 6, wingLeft: 18, wingRight: 20, newNum: 38, newDen: 24, finalAnswer: '19/12', simplifiedAnswer: '19/12', mixedNote: '1 7/12' },
+            walkthrough: [
+              'Add 3/4 + 5/6 and watch the simplify step at the end!',
+              'Left wing: 3 × 6 = 18. Right wing: 5 × 4 = 20.',
+              'Add wings: 18 + 20 = 38. Multiply bottoms: 4 × 6 = 24 → 38/24.',
+              'Both 38 and 24 are even — divide both by 2 → 19/12 (or 1 7/12)!'
+            ],
+            dragChallenge: {
+              instruction: 'Solve 3/4 + 5/6 with the Butterfly Method!',
+              slots: [
+                { id: 'wingLeft', label: 'Left Wing (3 × 6)', expected: '18', zoneHint: '3 × 6' },
+                { id: 'wingRight', label: 'Right Wing (5 × 4)', expected: '20', zoneHint: '5 × 4' },
+                { id: 'newNum', label: 'Top (18 + 20)', expected: '38', zoneHint: 'Add wings' },
+                { id: 'newDen', label: 'Bottom (4 × 6)', expected: '24', zoneHint: '38/24 simplifies to 19/12!' }
+              ],
+              tiles: ['18', '20', '38', '24', '15', '30'],
+              celebration: 'Awesome! 38/24 simplifies to 19/12 (1 7/12)!'
+            }
+          }
+        ],
+        testYourself: [
+          { id: 'ty-1', question: '2/3 + 3/5', answer: '19/15', acceptedAnswers: ['19/15', '1 4/15'], hint: 'Wings: 2×5=10 and 3×3=9 → 10+9=19; bottom: 3×5=15.', solutionSteps: ['Left wing: 2 × 5 = 10; Right wing: 3 × 3 = 9.', 'Top: 10 + 9 = 19; Bottom: 3 × 5 = 15 → 19/15 (1 4/15).'], targetSeconds: 9 },
+          { id: 'ty-2', question: '3/4 + 2/5', answer: '23/20', acceptedAnswers: ['23/20', '1 3/20'], hint: 'Wings: 3×5=15 and 2×4=8 → 15+8=23; bottom: 4×5=20.', solutionSteps: ['Left: 15; Right: 8 → Top = 23.', 'Bottom: 4 × 5 = 20 → 23/20 (1 3/20).'], targetSeconds: 9 },
+          { id: 'ty-3', question: '2/5 + 3/7', answer: '29/35', hint: 'Wings: 14 + 15 = 29; bottom: 5 × 7 = 35.', solutionSteps: ['2×7 = 14; 3×5 = 15 → 14+15 = 29.', '5 × 7 = 35 → 29/35.'], targetSeconds: 10 },
+          { id: 'ty-4', question: '3/7 + 2/3', answer: '23/21', acceptedAnswers: ['23/21', '1 2/21'], hint: 'Wings: 9 + 14 = 23; bottom: 7 × 3 = 21.', solutionSteps: ['3×3 = 9; 2×7 = 14 → 9+14 = 23.', '7 × 3 = 21 → 23/21 (1 2/21).'], targetSeconds: 10 },
+          { id: 'ty-5', question: '4/5 + 2/3', answer: '22/15', acceptedAnswers: ['22/15', '1 7/15'], hint: 'Wings: 12 + 10 = 22; bottom: 5 × 3 = 15.', solutionSteps: ['4×3 = 12; 2×5 = 10 → 12+10 = 22.', '5 × 3 = 15 → 22/15 (1 7/15).'], targetSeconds: 9 },
+          { id: 'ty-6', question: '3/8 + 2/5', answer: '31/40', hint: 'Wings: 15 + 16 = 31; bottom: 8 × 5 = 40.', solutionSteps: ['3×5 = 15; 2×8 = 16 → 15+16 = 31.', '8 × 5 = 40 → 31/40.'], targetSeconds: 10 },
+          { id: 'ty-7', question: '2/3 + 3/4', answer: '17/12', acceptedAnswers: ['17/12', '1 5/12'], hint: 'Wings: 8 + 9 = 17; bottom: 3 × 4 = 12.', solutionSteps: ['2×4 = 8; 3×3 = 9 → 8+9 = 17.', '3 × 4 = 12 → 17/12 (1 5/12).'], targetSeconds: 9 },
+          { id: 'ty-8', question: '3/4 + 5/6 (simplify!)', answer: '19/12', acceptedAnswers: ['19/12', '38/24', '1 7/12'], hint: 'Wings: 18 + 20 = 38; bottom: 24 → 38/24 simplifies (÷2) to 19/12!', solutionSteps: ['3×6 = 18; 5×4 = 20 → 38/24.', 'Divide top & bottom by 2 → 19/12 (1 7/12).'], targetSeconds: 12 }
+        ]
+      },
+      {
+        id: 'ch18-m6',
+        slug: 'm6-subtracting-uneven-top-fractions',
+        methodNumber: '18.6',
+        methodName: 'SUBTRACTING UNEVEN FRACTIONS (DIFFERENT TOPS)',
+        subtitle: 'Subtract fractions with any different top numbers like 4/5 − 2/3 and 5/6 − 3/8!',
+        bookPage: 'Fractions Minus',
+        difficulty: 2,
+        badge: { icon: '🦋', name: 'Uneven Subtractor' },
+        visualEngine: 'fraction-butterfly',
+        kidIntro: 'To subtract fractions with different top numbers (like 4/5 − 2/3 or 5/6 − 3/8), cross-multiply both wings, SUBTRACT left wing minus right wing, multiply bottoms, and simplify!',
+        steps: [
+          { stepNumber: 1, title: 'Left Wing First (Top-Left × Bottom-Right)', description: 'Always compute the LEFT wing first — order matters in subtraction!', tip: 'In 4/5 − 2/3: Left wing = 4 × 3 = 12!' },
+          { stepNumber: 2, title: 'Right Wing (Top-Right × Bottom-Left)', description: 'Multiply the second top number by the first bottom number.', tip: 'Right wing = 2 × 5 = 10!' },
+          { stepNumber: 3, title: 'Subtract Left Wing Minus Right Wing', description: 'Take away the right wing from the left wing for your new numerator!', tip: '12 − 10 = 2!' },
+          { stepNumber: 4, title: 'Multiply Bottoms & Simplify', description: 'Multiply the two denominators (5 × 3 = 15 → 2/15), and simplify if both divide by 2 or 3!', tip: 'For 22/48, divide top & bottom by 2 → 11/24!' }
+        ],
+        examples: [
+          {
+            id: 'ex-1',
+            problem: '4/5 - 2/3',
+            answer: '2/15',
+            visual: { op: '-', n1: 4, d1: 5, n2: 2, d2: 3, wingLeft: 12, wingRight: 10, newNum: 2, newDen: 15, finalAnswer: '2/15' },
+            walkthrough: [
+              'Subtract uneven-top fractions 4/5 − 2/3 with the Butterfly Method!',
+              'Left wing first: 4 × 3 = 12. Right wing: 2 × 5 = 10.',
+              'Subtract left minus right: 12 − 10 = 2. Multiply bottoms: 5 × 3 = 15.',
+              'Answer: 2/15!'
+            ],
+            dragChallenge: {
+              instruction: 'Subtract uneven tops for 4/5 − 2/3!',
+              slots: [
+                { id: 'wingLeft', label: 'Left Wing (4 × 3)', expected: '12', zoneHint: '4 × 3' },
+                { id: 'wingRight', label: 'Right Wing (2 × 5)', expected: '10', zoneHint: '2 × 5' },
+                { id: 'newNum', label: 'Top (12 − 10)', expected: '2', zoneHint: 'Subtract wings' },
+                { id: 'newDen', label: 'Bottom (5 × 3)', expected: '15', zoneHint: 'Multiply bottoms' }
+              ],
+              tiles: ['12', '10', '2', '15', '22', '8'],
+              celebration: 'Spot on! 4/5 − 2/3 = 2/15!'
+            }
+          },
+          {
+            id: 'ex-2',
+            problem: '5/6 - 2/5',
+            answer: '13/30',
+            visual: { op: '-', n1: 5, d1: 6, n2: 2, d2: 5, wingLeft: 25, wingRight: 12, newNum: 13, newDen: 30, finalAnswer: '13/30' },
+            walkthrough: [
+              'Subtract 5/6 − 2/5 with the Butterfly Method!',
+              'Left wing: 5 × 5 = 25. Right wing: 2 × 6 = 12.',
+              'Subtract: 25 − 12 = 13. Multiply bottoms: 6 × 5 = 30.',
+              'Answer: 13/30!'
+            ],
+            dragChallenge: {
+              instruction: 'Build the subtraction butterfly for 5/6 − 2/5!',
+              slots: [
+                { id: 'wingLeft', label: 'Left Wing (5 × 5)', expected: '25', zoneHint: '5 × 5' },
+                { id: 'wingRight', label: 'Right Wing (2 × 6)', expected: '12', zoneHint: '2 × 6' },
+                { id: 'newNum', label: 'Top (25 − 12)', expected: '13', zoneHint: 'Subtract wings' },
+                { id: 'newDen', label: 'Bottom (6 × 5)', expected: '30', zoneHint: 'Multiply bottoms' }
+              ],
+              tiles: ['25', '12', '13', '30', '37', '11'],
+              celebration: 'Super clean! 5/6 − 2/5 = 13/30!'
+            }
+          },
+          {
+            id: 'ex-3',
+            problem: '5/6 - 3/8',
+            answer: '11/24',
+            visual: { op: '-', n1: 5, d1: 6, n2: 3, d2: 8, wingLeft: 40, wingRight: 18, newNum: 22, newDen: 48, finalAnswer: '11/24', simplifiedAnswer: '11/24' },
+            walkthrough: [
+              'Subtract 5/6 − 3/8 and simplify at the end!',
+              'Left wing: 5 × 8 = 40. Right wing: 3 × 6 = 18.',
+              'Subtract: 40 − 18 = 22. Multiply bottoms: 6 × 8 = 48 → 22/48.',
+              'Divide top & bottom by 2 to simplify: 11/24!'
+            ],
+            dragChallenge: {
+              instruction: 'Cross-multiply and subtract 5/6 − 3/8!',
+              slots: [
+                { id: 'wingLeft', label: 'Left Wing (5 × 8)', expected: '40', zoneHint: '5 × 8' },
+                { id: 'wingRight', label: 'Right Wing (3 × 6)', expected: '18', zoneHint: '3 × 6' },
+                { id: 'newNum', label: 'Top (40 − 18)', expected: '22', zoneHint: 'Subtract wings' },
+                { id: 'newDen', label: 'Bottom (6 × 8)', expected: '48', zoneHint: '22/48 simplifies to 11/24!' }
+              ],
+              tiles: ['40', '18', '22', '48', '58', '24'],
+              celebration: 'Master level! 22/48 simplifies cleanly to 11/24!'
+            }
+          }
+        ],
+        testYourself: [
+          { id: 'ty-1', question: '3/4 - 2/5', answer: '7/20', hint: 'Wings: 3×5=15 minus 2×4=8 → 7; bottom: 4×5=20.', solutionSteps: ['Left: 15; Right: 8 → 15 − 8 = 7.', 'Bottom: 4 × 5 = 20 → 7/20.'], targetSeconds: 9 },
+          { id: 'ty-2', question: '4/5 - 2/3', answer: '2/15', hint: 'Wings: 12 − 10 = 2; bottom: 5 × 3 = 15.', solutionSteps: ['4×3 = 12; 2×5 = 10 → 12 − 10 = 2.', '5 × 3 = 15 → 2/15.'], targetSeconds: 9 },
+          { id: 'ty-3', question: '5/6 - 2/5', answer: '13/30', hint: 'Wings: 25 − 12 = 13; bottom: 6 × 5 = 30.', solutionSteps: ['5×5 = 25; 2×6 = 12 → 25 − 12 = 13.', '6 × 5 = 30 → 13/30.'], targetSeconds: 10 },
+          { id: 'ty-4', question: '3/5 - 2/7', answer: '11/35', hint: 'Wings: 21 − 10 = 11; bottom: 5 × 7 = 35.', solutionSteps: ['3×7 = 21; 2×5 = 10 → 21 − 10 = 11.', '5 × 7 = 35 → 11/35.'], targetSeconds: 10 },
+          { id: 'ty-5', question: '5/8 - 2/5', answer: '9/40', hint: 'Wings: 25 − 16 = 9; bottom: 8 × 5 = 40.', solutionSteps: ['5×5 = 25; 2×8 = 16 → 25 − 16 = 9.', '8 × 5 = 40 → 9/40.'], targetSeconds: 10 },
+          { id: 'ty-6', question: '4/7 - 2/5', answer: '6/35', hint: 'Wings: 20 − 14 = 6; bottom: 7 × 5 = 35.', solutionSteps: ['4×5 = 20; 2×7 = 14 → 20 − 14 = 6.', '7 × 5 = 35 → 6/35.'], targetSeconds: 10 },
+          { id: 'ty-7', question: '7/8 - 2/3', answer: '5/24', hint: 'Wings: 21 − 16 = 5; bottom: 8 × 3 = 24.', solutionSteps: ['7×3 = 21; 2×8 = 16 → 21 − 16 = 5.', '8 × 3 = 24 → 5/24.'], targetSeconds: 10 },
+          { id: 'ty-8', question: '5/6 - 3/4 (simplify!)', answer: '1/12', acceptedAnswers: ['1/12', '2/24'], hint: 'Wings: 20 − 18 = 2; bottom: 24 → 2/24 simplifies (÷2) to 1/12!', solutionSteps: ['5×4 = 20; 3×6 = 18 → 2/24.', 'Divide top & bottom by 2 → 1/12!'], targetSeconds: 11 }
+        ]
       }
     ]
   },
