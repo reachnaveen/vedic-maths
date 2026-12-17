@@ -11,6 +11,7 @@ import {
   HelpCircle
 } from 'lucide-react';
 import PipMascot from './PipMascot';
+import TrophyStar3D from './three/TrophyStar3D';
 import { buildGuidedSteps } from '../utils/stepBuilder';
 import { soundFX } from '../utils/sound';
 import { voiceNarrator } from '../utils/voice';
@@ -162,7 +163,7 @@ export default function StepByStepPractice({ method, voiceEnabled, onComplete })
         animate={{ opacity: 1, scale: 1 }}
         className="bg-gradient-to-br from-sky-50 via-white to-emerald-50 rounded-3xl border-4 border-sky-300 p-8 text-center shadow-lg space-y-4"
       >
-        <div className="text-5xl">🏅</div>
+        <TrophyStar3D className="w-28 h-28" />
         <h3 className="font-display font-bold text-3xl text-slate-800">
           Step-by-Step Master!
         </h3>

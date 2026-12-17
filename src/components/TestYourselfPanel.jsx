@@ -14,6 +14,7 @@ import {
   Bot
 } from 'lucide-react';
 import PipMascot from './PipMascot';
+import TrophyStar3D from './three/TrophyStar3D';
 import { soundFX } from '../utils/sound';
 
 function normalizeAns(str) {
@@ -176,6 +177,7 @@ export default function TestYourselfPanel({ method, onComplete }) {
         className="space-y-5"
       >
         <div className="bg-gradient-to-br from-amber-50 via-white to-violet-50 rounded-3xl border-4 border-amber-300 p-6 sm:p-8 text-center shadow-lg">
+          {stars >= 2 && <TrophyStar3D className="w-28 h-28 -mt-2 mb-1" />}
           <div className="flex justify-center gap-2 mb-3">
             {[1, 2, 3].map((s) => (
               <motion.div

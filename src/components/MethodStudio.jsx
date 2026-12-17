@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import PipMascot from './PipMascot';
 import AnimatedStage from './stages/AnimatedStage';
+import ToyBlockStage3D from './three/ToyBlockStage3D';
 import DragWorkshop from './DragWorkshop';
 import StepByStepPractice from './StepByStepPractice';
 import TestYourselfPanel from './TestYourselfPanel';
@@ -488,6 +489,16 @@ export default function MethodStudio({
               </div>
 
               <div className="my-auto">
+                {enable3D && (
+                  <ToyBlockStage3D
+                    visualEngine={method.visualEngine}
+                    visual={currentExample?.visual}
+                    stepIndex={stepIndex}
+                    problem={currentExample?.problem}
+                    answer={currentExample?.answer}
+                    maxSteps={maxSteps}
+                  />
+                )}
                 <AnimatedStage
                   visualEngine={method.visualEngine}
                   visual={currentExample?.visual}

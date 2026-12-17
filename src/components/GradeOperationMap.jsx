@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Search, Star, Play, Sparkles, CheckCircle2, Layers } from 'lucide-react';
 import PipMascot from './PipMascot';
-import MathCube3D from './MathCube3D';
+import HeroToybox3D from './three/HeroToybox3D';
 import Card3D from './Card3D';
 import { soundFX } from '../utils/sound';
 
@@ -145,9 +145,9 @@ export default function GradeOperationMap({ curriculum, progress, onOpenMethod }
             </div>
           </div>
 
-          {/* 3D Spinning Math Cube + Quest Progress */}
-          <div className="flex flex-col sm:flex-row lg:flex-col items-center gap-5 shrink-0">
-            <MathCube3D
+          {/* Real WebGL 3D Toybox Math Cube + Quest Progress */}
+          <div className="flex flex-col sm:flex-row lg:flex-col items-center gap-4 shrink-0">
+            <HeroToybox3D
               onRollOperation={(op) => {
                 setSelectedOp(op);
               }}

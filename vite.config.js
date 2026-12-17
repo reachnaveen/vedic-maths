@@ -4,8 +4,11 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  optimizeDeps: {
+    include: ['three', '@react-three/fiber']
+  },
   server: {
     port: 5173,
-    strictPort: false,
-  },
+    strictPort: false
+  }
 });

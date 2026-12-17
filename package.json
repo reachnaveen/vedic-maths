@@ -10,11 +10,13 @@
     "verify-data": "node scripts/verify-data.mjs"
   },
   "dependencies": {
+    "@react-three/fiber": "^9.8.2",
     "canvas-confetti": "^1.9.3",
     "framer-motion": "^12.6.0",
     "lucide-react": "^0.475.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.14",
