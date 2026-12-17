@@ -1,47 +1,34 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Volume2, VolumeX, Award, Map, Sparkles, X, Music } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Volume2, VolumeX, Award, Map, Sparkles, X, Settings } from 'lucide-react';
 import ChapterMap from './components/ChapterMap';
 import MethodStudio from './components/MethodStudio';
+import SettingsPage from './components/SettingsPage';
 import AnimatedBackdrop from './components/AnimatedBackdrop';
-import { loadProgress, saveProgress } from './utils/storage';
-import { soundFX, musicPlayer, MUSIC_TRACKS } from './utils/sound';
-import { voiceNarrator } from './utils/voice';
-
-const TRACK_LIST = Object.values(MUSIC_TRACKS);
+import { loadProgress, saveProgress, getDefaultProgress } from './utils/storage';
+import { soundFX } from './utils/sound';
+import { voiceNarrator, getPersonaById } from './utils/voice';
 
 export default function App() {
   const [curriculum, setCurriculum] = useState(null);
   const [activeMethodData, setActiveMethodData] = useState(null);
+  const [showSettings, setShowSettings] = useState(false);
   const [loadingMethod, setLoadingMethod] = useState(false);
   const [error, setError] = useState(null);
   const [progress, setProgress] = useState(() => loadProgress());
   const [showBadges, setShowBadges] = useState(false);
-  const [showMusicMenu, setShowMusicMenu] = useState(false);
-  const [audioUnlocked, setAudioUnlocked] = useState(false);
 
-  // Sync audio preferences & localStorage
+  // Sync audio, jingles, and voice persona preferences + localStorage
   useEffect(() => {
-    soundFX.enabled = progress.soundEnabled;
-    musicPlayer.setTrack(progress.musicTrack || 'adventure');
-    musicPlayer.setEnabled(!!progress.musicEnabled);
+    soundFX.setConfig({
+      soundEnabled: progress.soundEnabled !== false,
+      jinglesEnabled: progress.jinglesEnabled !== false,
+      jingleStyle: progress.jingleStyle || 'adventure'
+    });
     voiceNarrator.setEnabled(progress.voiceEnabled !== false);
+    voiceNarrator.setPersona(progress.voicePersona || 'pip');
     saveProgress(progress);
   }, [progress]);
-
-  // Unlock browser Web Audio cleanly on first user interaction
-  useEffect(() => {
-    const unlock = () => {
-      musicPlayer.unlockAndSync();
-      setAudioUnlocked(true);
-    };
-    window.addEventListener('pointerdown', unlock, { once: true });
-    window.addEventListener('keydown', unlock, { once: true });
-    return () => {
-      window.removeEventListener('pointerdown', unlock);
-      window.removeEventListener('keydown', unlock);
-    };
-  }, []);
 
   useEffect(() => {
     fetch('./data/curriculum.json')
@@ -65,6 +52,8 @@ export default function App() {
   }, [curriculum]);
 
   const openMethod = async (methodMeta) => {
+    voiceNarrator.stop();
+    setShowSettings(false);
     setLoadingMethod(true);
     setError(null);
     try {
@@ -95,15 +84,6 @@ export default function App() {
     }));
   };
 
-  const toggleVoice = () => {
-    setProgress((prev) => {
-      const next = prev.voiceEnabled === false ? true : false;
-      voiceNarrator.setEnabled(next);
-      if (next) soundFX.pop();
-      return { ...prev, voiceEnabled: next };
-    });
-  };
-
   const handleTestComplete = (methodId, stars, totalSec) => {
     setProgress((prev) => {
       const prevStars = prev.methodStars?.[methodId] || 0;
@@ -122,30 +102,40 @@ export default function App() {
     });
   };
 
-  const toggleSound = () => {
+  const updateSettings = (patch) => {
+    setProgress((prev) => ({ ...prev, ...patch }));
+  };
+
+  const resetQuestProgress = () => {
+    const def = getDefaultProgress();
+    setProgress((prev) => ({
+      ...def,
+      soundEnabled: prev.soundEnabled,
+      jinglesEnabled: prev.jinglesEnabled,
+      jingleStyle: prev.jingleStyle,
+      voiceEnabled: prev.voiceEnabled,
+      voicePersona: prev.voicePersona,
+      defaultSpeed: prev.defaultSpeed
+    }));
+  };
+
+  const toggleSoundAll = () => {
     setProgress((prev) => {
-      const next = !prev.soundEnabled;
-      soundFX.enabled = next;
-      if (next) soundFX.pop();
-      return { ...prev, soundEnabled: next };
+      const currentlyOn = prev.soundEnabled !== false || prev.jinglesEnabled !== false;
+      const next = !currentlyOn;
+      soundFX.setConfig({ soundEnabled: next, jinglesEnabled: next });
+      if (next) soundFX.playStepJingle(prev.jingleStyle);
+      return { ...prev, soundEnabled: next, jinglesEnabled: next };
     });
   };
 
-  const toggleMusic = () => {
-    setAudioUnlocked(true);
+  const toggleVoice = () => {
     setProgress((prev) => {
-      const next = !prev.musicEnabled;
-      musicPlayer.setEnabled(next);
+      const next = prev.voiceEnabled === false ? true : false;
+      voiceNarrator.setEnabled(next);
       if (next) soundFX.pop();
-      return { ...prev, musicEnabled: next };
+      return { ...prev, voiceEnabled: next };
     });
-  };
-
-  const selectTrack = (trackId) => {
-    setAudioUnlocked(true);
-    soundFX.pop();
-    setProgress((prev) => ({ ...prev, musicEnabled: true, musicTrack: trackId }));
-    setShowMusicMenu(false);
   };
 
   const totalStars = Object.values(progress.methodStars || {}).reduce((a, b) => a + b, 0);
@@ -161,7 +151,8 @@ export default function App() {
   const nextMethod =
     activeIdx >= 0 && activeIdx + 1 < allMethodsFlat.length ? allMethodsFlat[activeIdx + 1] : null;
 
-  const currentTrack = MUSIC_TRACKS[progress.musicTrack] || MUSIC_TRACKS.adventure;
+  const activePersona = getPersonaById(progress.voicePersona || 'pip');
+  const audioOn = progress.soundEnabled !== false || progress.jinglesEnabled !== false;
 
   return (
     <div className="min-h-screen flex flex-col relative">
@@ -175,6 +166,8 @@ export default function App() {
             type="button"
             onClick={() => {
               soundFX.click();
+              voiceNarrator.stop();
+              setShowSettings(false);
               setActiveMethodData(null);
             }}
             className="flex items-center gap-2.5 group cursor-pointer"
@@ -196,11 +189,13 @@ export default function App() {
           </button>
 
           <div className="flex items-center gap-1.5 sm:gap-2">
-            {activeMethodData && (
+            {(activeMethodData || showSettings) && (
               <button
                 type="button"
                 onClick={() => {
                   soundFX.click();
+                  voiceNarrator.stop();
+                  setShowSettings(false);
                   setActiveMethodData(null);
                 }}
                 className="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 border-2 border-amber-200 font-bold text-xs sm:text-sm text-slate-700 flex items-center gap-1.5 cursor-pointer"
@@ -210,90 +205,25 @@ export default function App() {
               </button>
             )}
 
-            {/* Music Player Pill + Animated Equalizer Bars */}
-            <div className="relative">
-              <div className="flex items-center rounded-xl overflow-hidden border-2 border-fuchsia-300 bg-fuchsia-50">
-                <button
-                  type="button"
-                  onClick={toggleMusic}
-                  aria-label={progress.musicEnabled ? 'Pause background music' : 'Play background music'}
-                  className={`px-2.5 py-1.5 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer transition-colors ${
-                    progress.musicEnabled
-                      ? 'bg-gradient-to-r from-fuchsia-500 to-violet-500 text-white'
-                      : 'bg-white text-slate-500 hover:bg-fuchsia-50'
-                  }`}
-                >
-                  <Music className="w-4 h-4" />
-                  {progress.musicEnabled ? (
-                    <span className="flex items-end gap-0.5 h-3.5" aria-hidden="true">
-                      <motion.span
-                        animate={{ height: ['35%', '100%', '45%'] }}
-                        transition={{ duration: 0.55, repeat: Infinity }}
-                        className="w-1 bg-amber-300 rounded-full"
-                      />
-                      <motion.span
-                        animate={{ height: ['90%', '30%', '85%'] }}
-                        transition={{ duration: 0.45, repeat: Infinity }}
-                        className="w-1 bg-emerald-300 rounded-full"
-                      />
-                      <motion.span
-                        animate={{ height: ['50%', '100%', '30%'] }}
-                        transition={{ duration: 0.65, repeat: Infinity }}
-                        className="w-1 bg-white rounded-full"
-                      />
-                    </span>
-                  ) : (
-                    <span className="hidden sm:inline">Music Off</span>
-                  )}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundFX.click();
-                    setShowMusicMenu((v) => !v);
-                  }}
-                  title="Choose Music Track"
-                  className="px-2 py-1.5 text-xs font-extrabold text-fuchsia-800 hover:bg-fuchsia-100 cursor-pointer"
-                >
-                  {currentTrack.emoji} ▾
-                </button>
-              </div>
-
-              {/* Music Track Selector Popover */}
-              <AnimatePresence>
-                {showMusicMenu && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -8, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -6, scale: 0.95 }}
-                    className="absolute right-0 mt-2 w-52 bg-white rounded-2xl border-3 border-fuchsia-200 shadow-xl p-2 z-50"
-                  >
-                    <div className="px-2.5 py-1 text-[11px] font-extrabold uppercase text-fuchsia-600">
-                      🎵 Choose Music Theme
-                    </div>
-                    {TRACK_LIST.map((t) => (
-                      <button
-                        key={t.id}
-                        type="button"
-                        onClick={() => selectTrack(t.id)}
-                        className={`w-full text-left px-3 py-2 rounded-xl text-sm font-bold flex items-center justify-between cursor-pointer ${
-                          progress.musicTrack === t.id && progress.musicEnabled
-                            ? 'bg-fuchsia-100 text-fuchsia-900'
-                            : 'hover:bg-amber-50 text-slate-700'
-                        }`}
-                      >
-                        <span>
-                          {t.emoji} {t.name}
-                        </span>
-                        {progress.musicTrack === t.id && progress.musicEnabled && (
-                          <span className="text-xs text-fuchsia-600">●</span>
-                        )}
-                      </button>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+            {/* Settings / Voice Config Button */}
+            <button
+              type="button"
+              onClick={() => {
+                soundFX.click();
+                voiceNarrator.stop();
+                setShowSettings((s) => !s);
+              }}
+              className={`px-3 py-1.5 rounded-xl border-2 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer transition-colors ${
+                showSettings
+                  ? 'bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white border-violet-600 shadow-xs'
+                  : 'bg-violet-50 hover:bg-violet-100 border-violet-200 text-violet-900'
+              }`}
+              title="Voice & Sound Settings"
+            >
+              <Settings className="w-4 h-4" />
+              <span className="hidden sm:inline">Settings</span>
+              <span className="text-sm">{activePersona.emoji}</span>
+            </button>
 
             <button
               type="button"
@@ -309,12 +239,12 @@ export default function App() {
 
             <button
               type="button"
-              onClick={toggleSound}
-              aria-label={progress.soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
+              onClick={toggleSoundAll}
+              aria-label={audioOn ? 'Mute jingles and sound effects' : 'Enable jingles and sound effects'}
               className="p-2 rounded-xl bg-white hover:bg-amber-50 border-2 border-amber-200 text-slate-700 cursor-pointer"
-              title={progress.soundEnabled ? 'Sound FX ON' : 'Sound FX OFF'}
+              title={audioOn ? 'Step & Victory Jingles ON' : 'Sound Muted'}
             >
-              {progress.soundEnabled ? (
+              {audioOn ? (
                 <Volume2 className="w-4 h-4 text-emerald-600" />
               ) : (
                 <VolumeX className="w-4 h-4 text-slate-400" />
@@ -324,30 +254,6 @@ export default function App() {
         </div>
       </header>
 
-      {/* Gentle Tap-to-Start Music Toast (before first user gesture unlocks Web Audio) */}
-      <AnimatePresence>
-        {progress.musicEnabled && !audioUnlocked && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            className="fixed bottom-4 right-4 z-50"
-          >
-            <button
-              type="button"
-              onClick={() => {
-                musicPlayer.unlockAndSync();
-                setAudioUnlocked(true);
-                soundFX.pop();
-              }}
-              className="btn-3d px-4 py-2.5 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-violet-600 text-white font-display font-bold text-sm border-b-4 border-violet-800 shadow-xl flex items-center gap-2 cursor-pointer animate-bounce"
-            >
-              <Music className="w-4 h-4" /> Tap to Play Music! 🎵
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* Main Content */}
       <main className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 flex-1">
         {error && (
@@ -356,7 +262,14 @@ export default function App() {
           </div>
         )}
 
-        {!curriculum ? (
+        {showSettings ? (
+          <SettingsPage
+            progress={progress}
+            onUpdate={updateSettings}
+            onResetProgress={resetQuestProgress}
+            onBack={() => setShowSettings(false)}
+          />
+        ) : !curriculum ? (
           <div className="py-24 text-center space-y-3">
             <div className="text-5xl animate-bounce">🦉</div>
             <div className="font-display font-bold text-2xl text-slate-700">
@@ -376,7 +289,12 @@ export default function App() {
             chapter={activeChapter}
             progress={progress}
             voiceEnabled={progress.voiceEnabled !== false}
+            defaultSpeed={progress.defaultSpeed || 'normal'}
             onToggleVoice={toggleVoice}
+            onOpenSettings={() => {
+              voiceNarrator.stop();
+              setShowSettings(true);
+            }}
             onBack={() => {
               voiceNarrator.stop();
               setActiveMethodData(null);

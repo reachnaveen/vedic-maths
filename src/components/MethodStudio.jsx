@@ -25,14 +25,16 @@ import StepByStepPractice from './StepByStepPractice';
 import TestYourselfPanel from './TestYourselfPanel';
 import JsonViewerModal from './JsonViewerModal';
 import { soundFX } from '../utils/sound';
-import { voiceNarrator } from '../utils/voice';
+import { voiceNarrator, getPersonaById } from '../utils/voice';
 
 export default function MethodStudio({
   method,
   chapter,
   progress,
   voiceEnabled = true,
+  defaultSpeed = 'normal',
   onToggleVoice,
+  onOpenSettings,
   onBack,
   onSelectMethod,
   onDragSolved,
@@ -45,9 +47,15 @@ export default function MethodStudio({
   const [exampleIdx, setExampleIdx] = useState(0);
   const [stepIndex, setStepIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [playSpeed, setPlaySpeed] = useState('normal'); // 'slow' | 'normal' | 'fast'
+  const [playSpeed, setPlaySpeed] = useState(defaultSpeed); // 'slow' | 'normal' | 'fast'
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [showJson, setShowJson] = useState(false);
+
+  const activePersona = getPersonaById(progress?.voicePersona || 'pip');
+
+  useEffect(() => {
+    setPlaySpeed(defaultSpeed);
+  }, [defaultSpeed]);
 
   const playSessionRef = useRef(0);
   const examples = method.examples || [];
@@ -98,12 +106,13 @@ export default function MethodStudio({
     const advance = () => {
       if (playSessionRef.current !== sessionId) return;
       if (stepIndex >= maxSteps) {
+        soundFX.playSuccessJingle();
         setIsPlaying(false);
         return;
       }
+      soundFX.playStepJingle();
       fallbackTimer = setTimeout(() => {
         if (playSessionRef.current !== sessionId) return;
-        soundFX.whoosh();
         setStepIndex((s) => Math.min(maxSteps, s + 1));
       }, 650);
     };
@@ -117,10 +126,11 @@ export default function MethodStudio({
       fallbackTimer = setTimeout(() => {
         if (playSessionRef.current !== sessionId) return;
         if (stepIndex >= maxSteps) {
+          soundFX.playSuccessJingle();
           setIsPlaying(false);
           return;
         }
-        soundFX.whoosh();
+        soundFX.playStepJingle();
         setStepIndex((s) => Math.min(maxSteps, s + 1));
       }, speedMs);
     }
@@ -157,7 +167,11 @@ export default function MethodStudio({
   const handleManualStep = (nextIdx) => {
     playSessionRef.current += 1;
     setIsPlaying(false);
-    soundFX.whoosh();
+    if (nextIdx >= maxSteps) {
+      soundFX.playSuccessJingle();
+    } else {
+      soundFX.playStepJingle();
+    }
     setStepIndex(nextIdx);
     const nextText = currentExample?.walkthrough?.[nextIdx] || method.kidIntro;
     speakStepNow(nextText);
@@ -392,23 +406,38 @@ export default function MethodStudio({
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold uppercase text-slate-400 mb-2">
                 <span>🎬 Interactive Animated Stage</span>
                 <div className="flex flex-wrap items-center gap-2">
-                  {/* Voice Narration Toggle */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      soundFX.click();
-                      onToggleVoice?.();
-                    }}
-                    aria-label={voiceEnabled ? 'Turn off Pip voice narration' : 'Turn on Pip voice narration'}
-                    className={`px-3 py-1 rounded-full font-extrabold text-xs flex items-center gap-1.5 cursor-pointer transition-all border ${
-                      voiceEnabled
-                        ? 'bg-sky-500 text-white border-sky-600 shadow-xs'
-                        : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-slate-200'
-                    }`}
-                  >
-                    {voiceEnabled ? <Mic className="w-3.5 h-3.5" /> : <MicOff className="w-3.5 h-3.5" />}
-                    <span>{voiceEnabled ? 'Voice ON' : 'Voice OFF'}</span>
-                  </button>
+                  {/* Voice Narration Toggle + Quick Switch to Settings */}
+                  <div className="inline-flex items-center rounded-full overflow-hidden border border-sky-300">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        soundFX.click();
+                        onToggleVoice?.();
+                      }}
+                      aria-label={voiceEnabled ? 'Turn off voice narration' : 'Turn on voice narration'}
+                      className={`px-3 py-1 font-extrabold text-xs flex items-center gap-1.5 cursor-pointer transition-all ${
+                        voiceEnabled
+                          ? 'bg-sky-500 text-white'
+                          : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
+                      }`}
+                    >
+                      {voiceEnabled ? <Mic className="w-3.5 h-3.5" /> : <MicOff className="w-3.5 h-3.5" />}
+                      <span>{voiceEnabled ? `${activePersona.emoji} Voice ON` : 'Voice OFF'}</span>
+                    </button>
+                    {onOpenSettings && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          soundFX.click();
+                          onOpenSettings();
+                        }}
+                        title="Change Voice in Settings"
+                        className="px-2 py-1 bg-sky-50 hover:bg-sky-100 text-sky-700 font-extrabold text-xs cursor-pointer"
+                      >
+                        ⚙️
+                      </button>
+                    )}
+                  </div>
 
                   {/* Speed Pills */}
                   <div className="inline-flex items-center bg-slate-100 rounded-full p-0.5 border border-slate-200">

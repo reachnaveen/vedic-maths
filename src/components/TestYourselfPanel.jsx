@@ -14,7 +14,7 @@ import {
   Bot
 } from 'lucide-react';
 import PipMascot from './PipMascot';
-import { soundFX, musicPlayer } from '../utils/sound';
+import { soundFX } from '../utils/sound';
 
 function normalizeAns(str) {
   return String(str || '')
@@ -35,19 +35,6 @@ export default function TestYourselfPanel({ method, onComplete }) {
   const [finished, setFinished] = useState(false);
   const [streak, setStreak] = useState(0);
   const [streakPopup, setStreakPopup] = useState(null);
-
-  // Switch automatically to Turbo Race music when racing Calc-Bot!
-  useEffect(() => {
-    const prevTrack = musicPlayer.trackId;
-    if (mode === 'race' && musicPlayer.enabled) {
-      musicPlayer.setTrack('arcade');
-    }
-    return () => {
-      if (mode === 'race' && prevTrack !== 'arcade') {
-        musicPlayer.setTrack(prevTrack);
-      }
-    };
-  }, [mode]);
 
   // Beat-the-Calculator Timer State
   const [elapsedMs, setElapsedMs] = useState(0);

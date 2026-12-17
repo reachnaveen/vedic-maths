@@ -6,9 +6,11 @@ const defaultProgress = {
   stepCompleted: {},     // { [methodId]: true }
   bestTimes: {},         // { [methodId]: seconds }
   soundEnabled: true,
-  musicEnabled: true,
+  jinglesEnabled: true,
+  jingleStyle: 'adventure', // 'adventure' | 'magic' | 'arcade'
   voiceEnabled: true,
-  musicTrack: 'adventure',
+  voicePersona: 'pip',      // 'pip' | 'robocalc' | 'sparkle'
+  defaultSpeed: 'normal',   // 'slow' | 'normal' | 'fast'
   lastMethodId: 'ch01-m1',
   streak: 0
 };
@@ -29,4 +31,8 @@ export function saveProgress(progress) {
   } catch {
     // Ignore storage quota errors
   }
+}
+
+export function getDefaultProgress() {
+  return { ...defaultProgress };
 }
