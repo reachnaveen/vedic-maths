@@ -62,7 +62,8 @@
       "walkthrough": [
         "Use Reference (20) for 23 × 21.",
         "Balloons above: +3 and +1.",
-        "Crossways: 23 + 1 = 24. Double it (48), ×10 → 480!",
+        "Combine crossways: 23 + 1 = 24.",
+        "Multiply by Reference Number (20): 24 × 20 = 480!",
         "Circles: 3 × 1 = 3. Add: 480 + 3 = 483!"
       ],
       "dragChallenge": {
@@ -123,7 +124,8 @@
       "walkthrough": [
         "Both 18 and 17 are close to 20 — use Ref (20)!",
         "Circles below: -2 and -3.",
-        "Crossways: 17 - 2 = 15. Multiply by 20 (15 × 2 × 10) = 300!",
+        "Combine crossways: 18 − 3 = 15.",
+        "Multiply by Reference Number (20): 15 × 20 = 300!",
         "Circles: 2 × 3 = 6. Add: 300 + 6 = 306!"
       ],
       "dragChallenge": {
@@ -184,7 +186,8 @@
       "walkthrough": [
         "One below and one above Reference (20): 18 × 34!",
         "18 gets -2 below; 34 gets +14 above.",
-        "Crossways: 34 - 2 = 32 → ×20 = 640.",
+        "Combine crossways: 18 + 14 = 32.",
+        "Multiply by Reference Number (20): 32 × 20 = 640!",
         "Circles: (-2) × (+14) = -28 → 640 - 28 = 612!"
       ],
       "dragChallenge": {

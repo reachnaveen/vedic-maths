@@ -62,7 +62,8 @@
       "walkthrough": [
         "Write reference number (10) to the left of 6 × 7.",
         "6 is 4 below 10 (-4). 7 is 3 below 10 (-3).",
-        "Subtract crossways: 6 - 3 = 3. Multiply by ref 10 → 30.",
+        "Combine crossways: 6 − 3 = 3.",
+        "Multiply by Reference Number (10): 3 × 10 = 30!",
         "Multiply circles: 4 × 3 = 12. Add to subtotal: 30 + 12 = 42!"
       ],
       "dragChallenge": {
@@ -123,7 +124,8 @@
       "walkthrough": [
         "Write reference number (10) beside 7 × 8.",
         "7 is -3 below 10, and 8 is -2 below 10.",
-        "Crossways: 7 - 2 = 5. Multiply by 10 → 50.",
+        "Combine crossways: 7 − 2 = 5.",
+        "Multiply by Reference Number (10): 5 × 10 = 50!",
         "Multiply circles: 3 × 2 = 6. Add: 50 + 6 = 56!"
       ],
       "dragChallenge": {

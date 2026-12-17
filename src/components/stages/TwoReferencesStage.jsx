@@ -110,7 +110,7 @@ export default function TwoReferencesStage({ visual, stepIndex }) {
               Crossways × {baseRef}
             </div>
             <div className="font-display font-bold text-lg sm:text-xl text-slate-800">
-              {b} {scaledDiffA >= 0 ? `+ ${scaledDiffA}` : `- ${Math.abs(scaledDiffA)}`} = {crossResult} →{' '}
+              {b} {scaledDiffA >= 0 ? `+ ${scaledDiffA}` : `− ${Math.abs(scaledDiffA)}`} = {crossResult} × {baseRef} ={' '}
               <span className="text-indigo-700">{subtotal.toLocaleString()}</span>
             </div>
           </motion.div>

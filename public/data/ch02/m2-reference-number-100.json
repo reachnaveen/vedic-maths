@@ -62,7 +62,8 @@
       "walkthrough": [
         "Use reference number (100) for 98 × 98.",
         "Both 98s are -2 below 100.",
-        "Subtract crossways: 98 - 2 = 96. Multiply by 100 → 9,600.",
+        "Combine crossways: 98 − 2 = 96.",
+        "Multiply by Reference Number (100): 96 × 100 = 9,600!",
         "Multiply circles: 2 × 2 = 4. Add: 9,600 + 4 = 9,604!"
       ],
       "dragChallenge": {
@@ -123,7 +124,8 @@
       "walkthrough": [
         "Write (100) to the left of 96 × 97.",
         "Circles below: -4 and -3.",
-        "Crossways: 96 - 3 = 93 → ×100 = 9,300.",
+        "Combine crossways: 96 − 3 = 93.",
+        "Multiply by Reference Number (100): 93 × 100 = 9,300!",
         "Circles: 4 × 3 = 12 → 9,300 + 12 = 9,312!"
       ],
       "dragChallenge": {

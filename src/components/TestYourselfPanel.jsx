@@ -14,7 +14,7 @@ import {
   Bot
 } from 'lucide-react';
 import PipMascot from './PipMascot';
-import { soundFX } from '../utils/sound';
+import { soundFX, musicPlayer } from '../utils/sound';
 
 function normalizeAns(str) {
   return String(str || '')
@@ -33,6 +33,21 @@ export default function TestYourselfPanel({ method, onComplete }) {
   const [feedback, setFeedback] = useState(null); // { isCorrect, expected, steps }
   const [results, setResults] = useState([]); // [{ question, userAnswer, correct, elapsed }]
   const [finished, setFinished] = useState(false);
+  const [streak, setStreak] = useState(0);
+  const [streakPopup, setStreakPopup] = useState(null);
+
+  // Switch automatically to Turbo Race music when racing Calc-Bot!
+  useEffect(() => {
+    const prevTrack = musicPlayer.trackId;
+    if (mode === 'race' && musicPlayer.enabled) {
+      musicPlayer.setTrack('arcade');
+    }
+    return () => {
+      if (mode === 'race' && prevTrack !== 'arcade') {
+        musicPlayer.setTrack(prevTrack);
+      }
+    };
+  }, [mode]);
 
   // Beat-the-Calculator Timer State
   const [elapsedMs, setElapsedMs] = useState(0);
@@ -85,8 +100,16 @@ export default function TestYourselfPanel({ method, onComplete }) {
 
     if (isCorrect) {
       soundFX.snap();
+      const nextStreak = streak + 1;
+      setStreak(nextStreak);
+      setStreakPopup({
+        id: Date.now(),
+        text: nextStreak >= 2 ? `🔥 ${nextStreak}x STREAK! +10` : '✨ AWESOME!'
+      });
+      setTimeout(() => setStreakPopup(null), 1100);
     } else {
       soundFX.wrong();
+      setStreak(0);
     }
 
     const record = {
@@ -342,7 +365,20 @@ export default function TestYourselfPanel({ method, onComplete }) {
       <PipMascot mood={currentMood} message={currentMessage} size="sm" />
 
       {/* Main Question Card */}
-      <div className="math-board-grid rounded-3xl border-4 border-sky-200 p-6 sm:p-8 text-center shadow-inner">
+      <div className="math-board-grid rounded-3xl border-4 border-sky-200 p-6 sm:p-8 text-center shadow-inner relative overflow-hidden">
+        <AnimatePresence>
+          {streakPopup && (
+            <motion.div
+              key={streakPopup.id}
+              initial={{ opacity: 0, y: 12, scale: 0.6 }}
+              animate={{ opacity: 1, y: -22, scale: 1.15 }}
+              exit={{ opacity: 0, y: -48 }}
+              className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-white font-display font-bold text-lg shadow-lg"
+            >
+              {streakPopup.text}
+            </motion.div>
+          )}
+        </AnimatePresence>
         <div className="text-xs font-extrabold uppercase tracking-wider text-sky-600 mb-2">
           Test Yourself • Problem #{qIndex + 1}
         </div>

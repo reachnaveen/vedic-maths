@@ -62,7 +62,8 @@
       "walkthrough": [
         "Use Reference (200) for 212 × 212.",
         "Balloons above: +12 and +12.",
-        "Crossways: 212 + 12 = 224. Double (448) × 100 = 44,800!",
+        "Combine crossways: 212 + 12 = 224.",
+        "Multiply by Reference Number (200): 224 × 200 = 44,800!",
         "Circles: 12 × 12 = 144. Add: 44,800 + 144 = 44,944!"
       ],
       "dragChallenge": {
@@ -123,7 +124,8 @@
       "walkthrough": [
         "Use Reference (500) for 511 × 503.",
         "Balloons above: +11 and +3.",
-        "Crossways: 511 + 3 = 514. Half of 514 is 257 → ×1,000 = 257,000!",
+        "Combine crossways: 511 + 3 = 514.",
+        "Multiply by Reference Number (500): 514 × 500 = 257,000!",
         "Circles: 11 × 3 = 33 → 257,033!"
       ],
       "dragChallenge": {
@@ -184,7 +186,8 @@
       "walkthrough": [
         "Almost a million! Use Reference (1000) for 989 × 994.",
         "Circles below: -11 and -6.",
-        "Crossways: 989 - 6 = 983 → ×1,000 = 983,000!",
+        "Combine crossways: 989 − 6 = 983.",
+        "Multiply by Reference Number (1000): 983 × 1000 = 983,000!",
         "Circles: 11 × 6 = 66 → 983,066!"
       ],
       "dragChallenge": {

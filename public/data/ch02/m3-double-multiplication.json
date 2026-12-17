@@ -70,7 +70,8 @@
       "walkthrough": [
         "Start 92 × 94 with Reference (100). Circles: -8 and -6.",
         "Crossways: 92 - 6 = 86 → ×100 = 8,600.",
-        "Need 8 × 6? Draw nested Ref (10) circles: -2 and -4 → (8-4)×10 + (2×4) = 48!",
+        "Combine crossways: 92 − 6 = 86.",
+        "Multiply by Reference Number (100): 86 × 100 = 8,600!",
         "Add together: 8,600 + 48 = 8,648!"
       ],
       "dragChallenge": {

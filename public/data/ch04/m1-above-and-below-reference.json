@@ -62,7 +62,8 @@
       "walkthrough": [
         "Reference (100) sits right between 97 and 125!",
         "97 gets -3 below; 125 gets +25 above.",
-        "Crossways (pick the easy way!): 125 - 3 = 122 → ×100 = 12,200.",
+        "Combine crossways: 97 + 25 = 122.",
+        "Multiply by Reference Number (100): 122 × 100 = 12,200!",
         "Circles: (-3) × (+25) = -75. Subtract: 12,200 - 75 = 12,125!"
       ],
       "dragChallenge": {
@@ -123,7 +124,8 @@
       "walkthrough": [
         "Try Reference (10) on 8 × 42!",
         "8 gets -2 below; 42 gets +32 above.",
-        "Easy crossways: 42 - 2 = 40 → ×10 = 400.",
+        "Combine crossways: 8 + 32 = 40.",
+        "Multiply by Reference Number (10): 40 × 10 = 400!",
         "Circles: (-2) × (+32) = -64. Subtract: 400 - 64 = 336!"
       ],
       "dragChallenge": {

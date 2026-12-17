@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
@@ -13,37 +13,56 @@ import {
   FileJson,
   BookOpen,
   Star,
-  CheckCircle2
+  CheckCircle2,
+  ListChecks,
+  Mic,
+  MicOff
 } from 'lucide-react';
 import PipMascot from './PipMascot';
 import AnimatedStage from './stages/AnimatedStage';
 import DragWorkshop from './DragWorkshop';
+import StepByStepPractice from './StepByStepPractice';
 import TestYourselfPanel from './TestYourselfPanel';
 import JsonViewerModal from './JsonViewerModal';
 import { soundFX } from '../utils/sound';
+import { voiceNarrator } from '../utils/voice';
 
 export default function MethodStudio({
   method,
   chapter,
   progress,
+  voiceEnabled = true,
+  onToggleVoice,
   onBack,
   onSelectMethod,
   onDragSolved,
+  onStepComplete,
   onTestComplete,
   prevMethod,
   nextMethod
 }) {
-  const [activeTab, setActiveTab] = useState('learn'); // 'learn' | 'drag' | 'test'
+  const [activeTab, setActiveTab] = useState('learn'); // 'learn' | 'drag' | 'step' | 'test'
   const [exampleIdx, setExampleIdx] = useState(0);
   const [stepIndex, setStepIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [playSpeed, setPlaySpeed] = useState('normal'); // 'slow' | 'normal' | 'fast'
+  const [isSpeaking, setIsSpeaking] = useState(false);
   const [showJson, setShowJson] = useState(false);
 
+  const playSessionRef = useRef(0);
   const examples = method.examples || [];
   const currentExample = examples[exampleIdx] || examples[0];
   const maxSteps = (currentExample?.walkthrough?.length || 4) - 1;
+  const speedMs = playSpeed === 'slow' ? 3200 : playSpeed === 'fast' ? 1400 : 2200;
+  const currentCaption = currentExample?.walkthrough?.[stepIndex] || method.kidIntro;
 
   useEffect(() => {
+    return voiceNarrator.subscribe(setIsSpeaking);
+  }, []);
+
+  useEffect(() => {
+    voiceNarrator.stop();
+    playSessionRef.current += 1;
     setActiveTab('learn');
     setExampleIdx(0);
     setStepIndex(0);
@@ -51,34 +70,97 @@ export default function MethodStudio({
   }, [method.id]);
 
   useEffect(() => {
+    voiceNarrator.stop();
+    playSessionRef.current += 1;
     setStepIndex(0);
     setIsPlaying(false);
   }, [exampleIdx]);
 
   useEffect(() => {
-    if (!isPlaying) return;
-    if (stepIndex >= maxSteps) {
+    if (activeTab !== 'learn') {
       setIsPlaying(false);
-      return;
+      voiceNarrator.stop();
     }
-    const timer = setTimeout(() => {
-      soundFX.step();
-      setStepIndex((s) => Math.min(maxSteps, s + 1));
-    }, 2100);
-    return () => clearTimeout(timer);
-  }, [isPlaying, stepIndex, maxSteps]);
+  }, [activeTab]);
+
+  // Stop speech cleanly on unmount
+  useEffect(() => {
+    return () => voiceNarrator.stop();
+  }, []);
+
+  // Voice-synced Auto-Play in Watch & Animate!
+  useEffect(() => {
+    if (activeTab !== 'learn' || !isPlaying) return;
+
+    const sessionId = ++playSessionRef.current;
+    let fallbackTimer = null;
+
+    const advance = () => {
+      if (playSessionRef.current !== sessionId) return;
+      if (stepIndex >= maxSteps) {
+        setIsPlaying(false);
+        return;
+      }
+      fallbackTimer = setTimeout(() => {
+        if (playSessionRef.current !== sessionId) return;
+        soundFX.whoosh();
+        setStepIndex((s) => Math.min(maxSteps, s + 1));
+      }, 650);
+    };
+
+    if (voiceEnabled && voiceNarrator.supported) {
+      voiceNarrator.speak(currentCaption, {
+        speed: playSpeed,
+        onEnd: advance
+      });
+    } else {
+      fallbackTimer = setTimeout(() => {
+        if (playSessionRef.current !== sessionId) return;
+        if (stepIndex >= maxSteps) {
+          setIsPlaying(false);
+          return;
+        }
+        soundFX.whoosh();
+        setStepIndex((s) => Math.min(maxSteps, s + 1));
+      }, speedMs);
+    }
+
+    return () => {
+      clearTimeout(fallbackTimer);
+    };
+  }, [isPlaying, stepIndex, maxSteps, speedMs, playSpeed, voiceEnabled, activeTab, currentCaption]);
+
+  const speakStepNow = (text) => {
+    if (voiceEnabled && voiceNarrator.supported) {
+      voiceNarrator.speak(text, { speed: playSpeed });
+    }
+  };
 
   const earnedStars = progress.methodStars?.[method.id] || 0;
   const dragDone = !!progress.dragCompleted?.[method.id];
+  const stepDone = !!progress.stepCompleted?.[method.id];
 
   const handleTogglePlay = () => {
     soundFX.click();
+    if (isPlaying) {
+      playSessionRef.current += 1;
+      voiceNarrator.stop();
+      setIsPlaying(false);
+      return;
+    }
     if (stepIndex >= maxSteps) {
       setStepIndex(0);
-      setIsPlaying(true);
-    } else {
-      setIsPlaying((p) => !p);
     }
+    setIsPlaying(true);
+  };
+
+  const handleManualStep = (nextIdx) => {
+    playSessionRef.current += 1;
+    setIsPlaying(false);
+    soundFX.whoosh();
+    setStepIndex(nextIdx);
+    const nextText = currentExample?.walkthrough?.[nextIdx] || method.kidIntro;
+    speakStepNow(nextText);
   };
 
   return (
@@ -89,6 +171,7 @@ export default function MethodStudio({
           type="button"
           onClick={() => {
             soundFX.click();
+            voiceNarrator.stop();
             onBack();
           }}
           className="btn-3d px-4 py-2 rounded-2xl bg-white hover:bg-amber-50 border-2 border-amber-200 border-b-4 font-bold text-sm text-slate-700 flex items-center gap-2 cursor-pointer"
@@ -113,6 +196,7 @@ export default function MethodStudio({
               type="button"
               onClick={() => {
                 soundFX.click();
+                voiceNarrator.stop();
                 onSelectMethod(prevMethod);
               }}
               className="btn-3d px-3.5 py-2 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-200 border-b-4 font-bold text-xs sm:text-sm text-slate-700 flex items-center gap-1 cursor-pointer"
@@ -125,6 +209,7 @@ export default function MethodStudio({
               type="button"
               onClick={() => {
                 soundFX.click();
+                voiceNarrator.stop();
                 onSelectMethod(nextMethod);
               }}
               className="btn-3d px-3.5 py-2 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-900 border-b-4 border-orange-600 font-bold text-xs sm:text-sm flex items-center gap-1 cursor-pointer"
@@ -164,17 +249,24 @@ export default function MethodStudio({
                 />
               ))}
             </div>
-            {dragDone && (
-              <span className="px-3 py-1 rounded-full bg-emerald-400 text-slate-900 font-extrabold text-xs flex items-center gap-1 shadow-xs">
-                <CheckCircle2 className="w-3.5 h-3.5" /> Drag Builder Done!
-              </span>
-            )}
+            <div className="flex flex-wrap justify-end gap-1.5">
+              {dragDone && (
+                <span className="px-2.5 py-1 rounded-full bg-emerald-400 text-slate-900 font-extrabold text-xs flex items-center gap-1 shadow-xs">
+                  <CheckCircle2 className="w-3.5 h-3.5" /> Drag Done
+                </span>
+              )}
+              {stepDone && (
+                <span className="px-2.5 py-1 rounded-full bg-sky-300 text-slate-900 font-extrabold text-xs flex items-center gap-1 shadow-xs">
+                  <CheckCircle2 className="w-3.5 h-3.5" /> Step-by-Step Done
+                </span>
+              )}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Three Big Kid-Friendly Mode Tabs */}
-      <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+      {/* Four Big Kid-Friendly Mode Tabs */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
         {[
           {
             id: 'learn',
@@ -189,6 +281,13 @@ export default function MethodStudio({
             short: 'Drag & Drop',
             icon: Hand,
             activeCls: 'bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white border-purple-700'
+          },
+          {
+            id: 'step',
+            label: 'Step-by-Step',
+            short: 'Step-by-Step',
+            icon: ListChecks,
+            activeCls: 'bg-gradient-to-r from-sky-500 to-indigo-500 text-white border-indigo-700'
           },
           {
             id: 'test',
@@ -208,7 +307,7 @@ export default function MethodStudio({
                 soundFX.click();
                 setActiveTab(tab.id);
               }}
-              className={`btn-3d py-3.5 px-3 sm:px-5 rounded-2xl font-display font-bold text-sm sm:text-lg border-b-4 flex items-center justify-center gap-2 transition-all cursor-pointer ${
+              className={`btn-3d py-3.5 px-3 sm:px-4 rounded-2xl font-display font-bold text-sm sm:text-base border-b-4 flex items-center justify-center gap-2 transition-all cursor-pointer ${
                 isActive
                   ? `${tab.activeCls} shadow-md`
                   : 'bg-white hover:bg-amber-50 text-slate-700 border-2 border-slate-200 border-b-4'
@@ -222,7 +321,7 @@ export default function MethodStudio({
         })}
       </div>
 
-      {/* TAB 1: WATCH & ANIMATE */}
+      {/* TAB 1: WATCH & ANIMATE (WITH VOICE NARRATION!) */}
       <AnimatePresence mode="wait">
         {activeTab === 'learn' && (
           <motion.div
@@ -258,22 +357,87 @@ export default function MethodStudio({
               </div>
             )}
 
-            {/* Mascot Live Step Caption */}
+            {/* Mascot Live Step Caption with Voice Replay */}
             <PipMascot
               mood={stepIndex === maxSteps ? 'cheering' : 'happy'}
-              message={
-                currentExample?.walkthrough?.[stepIndex] || method.kidIntro
-              }
+              message={currentCaption}
               size="sm"
+              speaking={isSpeaking}
+              onSpeakClick={() =>
+                voiceNarrator.speak(currentCaption, { speed: playSpeed, force: true })
+              }
             />
 
             {/* Animated Interactive Stage */}
-            <div className="math-board-grid rounded-3xl border-4 border-amber-200 p-4 sm:p-7 shadow-inner min-h-[290px] flex flex-col justify-between">
-              <div className="flex items-center justify-between text-xs font-extrabold uppercase text-slate-400 mb-2">
-                <span>Interactive Animated Stage</span>
-                <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800">
-                  Step {stepIndex + 1} of {maxSteps + 1}
-                </span>
+            <div className="math-board-grid rounded-3xl border-4 border-amber-200 p-4 sm:p-7 shadow-inner min-h-[300px] flex flex-col justify-between relative overflow-hidden">
+              {/* Smooth Cinema Auto-Play Progress Bar */}
+              {isPlaying && !voiceEnabled && (
+                <motion.div
+                  key={`bar-${exampleIdx}-${stepIndex}-${playSpeed}`}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: speedMs / 1000, ease: 'linear' }}
+                  style={{ transformOrigin: '0% 50%' }}
+                  className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-400 via-fuchsia-500 to-emerald-400"
+                />
+              )}
+              {isPlaying && voiceEnabled && (
+                <motion.div
+                  animate={{ opacity: [0.5, 1, 0.5] }}
+                  transition={{ duration: 1.2, repeat: Infinity }}
+                  className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-sky-400 via-violet-500 to-fuchsia-400"
+                />
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold uppercase text-slate-400 mb-2">
+                <span>🎬 Interactive Animated Stage</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  {/* Voice Narration Toggle */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundFX.click();
+                      onToggleVoice?.();
+                    }}
+                    aria-label={voiceEnabled ? 'Turn off Pip voice narration' : 'Turn on Pip voice narration'}
+                    className={`px-3 py-1 rounded-full font-extrabold text-xs flex items-center gap-1.5 cursor-pointer transition-all border ${
+                      voiceEnabled
+                        ? 'bg-sky-500 text-white border-sky-600 shadow-xs'
+                        : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-slate-200'
+                    }`}
+                  >
+                    {voiceEnabled ? <Mic className="w-3.5 h-3.5" /> : <MicOff className="w-3.5 h-3.5" />}
+                    <span>{voiceEnabled ? 'Voice ON' : 'Voice OFF'}</span>
+                  </button>
+
+                  {/* Speed Pills */}
+                  <div className="inline-flex items-center bg-slate-100 rounded-full p-0.5 border border-slate-200">
+                    {[
+                      { id: 'slow', label: '🐢' },
+                      { id: 'normal', label: '🐇' },
+                      { id: 'fast', label: '🚀' }
+                    ].map((sp) => (
+                      <button
+                        key={sp.id}
+                        type="button"
+                        onClick={() => {
+                          soundFX.click();
+                          setPlaySpeed(sp.id);
+                        }}
+                        title={`Playback speed: ${sp.id}`}
+                        className={`px-2 py-0.5 rounded-full text-xs cursor-pointer transition-all ${
+                          playSpeed === sp.id ? 'bg-white shadow-xs scale-105' : 'opacity-70 hover:opacity-100'
+                        }`}
+                      >
+                        {sp.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800">
+                    Step {stepIndex + 1} of {maxSteps + 1}
+                  </span>
+                </div>
               </div>
 
               <div className="my-auto">
@@ -289,11 +453,7 @@ export default function MethodStudio({
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => {
-                      soundFX.step();
-                      setIsPlaying(false);
-                      setStepIndex((s) => Math.max(0, s - 1));
-                    }}
+                    onClick={() => handleManualStep(Math.max(0, stepIndex - 1))}
                     disabled={stepIndex === 0}
                     className="btn-3d p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 border-b-3 border-slate-300 cursor-pointer"
                     title="Previous Step"
@@ -307,16 +467,12 @@ export default function MethodStudio({
                     className="btn-3d px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-white font-display font-bold text-base border-b-4 border-orange-700 shadow flex items-center gap-2 cursor-pointer"
                   >
                     {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5" />}
-                    {isPlaying ? 'Pause' : stepIndex >= maxSteps ? 'Replay Magic' : 'Auto-Play Steps'}
+                    {isPlaying ? 'Pause' : stepIndex >= maxSteps ? 'Replay Magic' : voiceEnabled ? 'Auto-Play with Voice' : 'Auto-Play Steps'}
                   </button>
 
                   <button
                     type="button"
-                    onClick={() => {
-                      soundFX.step();
-                      setIsPlaying(false);
-                      setStepIndex((s) => Math.min(maxSteps, s + 1));
-                    }}
+                    onClick={() => handleManualStep(Math.min(maxSteps, stepIndex + 1))}
                     disabled={stepIndex >= maxSteps}
                     className="btn-3d px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 disabled:opacity-40 text-white font-display font-bold text-base border-b-4 border-sky-700 flex items-center gap-1.5 cursor-pointer"
                   >
@@ -329,11 +485,7 @@ export default function MethodStudio({
                     <button
                       key={idx}
                       type="button"
-                      onClick={() => {
-                        soundFX.step();
-                        setIsPlaying(false);
-                        setStepIndex(idx);
-                      }}
+                      onClick={() => handleManualStep(idx)}
                       aria-label={`Go to step ${idx + 1}`}
                       className={`h-3 rounded-full transition-all cursor-pointer ${
                         idx === stepIndex
@@ -382,7 +534,7 @@ export default function MethodStudio({
                 ))}
               </div>
 
-              {/* Call to Action into Drag Workshop */}
+              {/* Quick Actions into Drag Workshop & Step-by-Step */}
               <div className="mt-5 flex flex-wrap justify-end gap-3">
                 <button
                   type="button"
@@ -392,7 +544,17 @@ export default function MethodStudio({
                   }}
                   className="btn-3d px-5 py-2.5 rounded-2xl bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white font-display font-bold text-base border-b-4 border-purple-700 shadow flex items-center gap-2 cursor-pointer"
                 >
-                  <Hand className="w-5 h-5" /> Try It Yourself with Drag &amp; Drop!
+                  <Hand className="w-5 h-5" /> Drag &amp; Drop Play
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFX.click();
+                    setActiveTab('step');
+                  }}
+                  className="btn-3d px-5 py-2.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-display font-bold text-base border-b-4 border-indigo-700 shadow flex items-center gap-2 cursor-pointer"
+                >
+                  <ListChecks className="w-5 h-5" /> Practice Step-by-Step
                 </button>
               </div>
             </div>
@@ -441,7 +603,23 @@ export default function MethodStudio({
           </motion.div>
         )}
 
-        {/* TAB 3: TEST YOURSELF */}
+        {/* TAB 3: STEP-BY-STEP PRACTICE */}
+        {activeTab === 'step' && (
+          <motion.div
+            key="tab-step"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+          >
+            <StepByStepPractice
+              method={method}
+              voiceEnabled={voiceEnabled}
+              onComplete={onStepComplete}
+            />
+          </motion.div>
+        )}
+
+        {/* TAB 4: TEST YOURSELF */}
         {activeTab === 'test' && (
           <motion.div
             key="tab-test"

@@ -19,27 +19,27 @@
   "steps": [
     {
       "stepNumber": 1,
-      "title": "Draw Circles Below",
-      "description": "Draw a circle underneath each number you are multiplying.",
-      "tip": "Think of each circle as a cozy basket holding what is missing to reach 10!"
+      "title": "Set Reference Number (10) & Draw Circles",
+      "description": "Put reference number (10) on the left and draw a circle underneath each number showing how far below 10 it is.",
+      "tip": "For 8, write -2 below 10. For 6, write -4 below 10."
     },
     {
       "stepNumber": 2,
-      "title": "How Many to Make 10?",
-      "description": "Ask: how many more do I need to reach 10? Write that number inside each circle.",
-      "tip": "For 8, you need 2 to reach 10. For 6, you need 4."
+      "title": "Subtract Crossways",
+      "description": "Subtract diagonally — either way gives the exact same number!",
+      "tip": "8 - 4 = 4 (or 6 - 2 = 4). Pick whichever diagonal feels easier!"
     },
     {
       "stepNumber": 3,
-      "title": "Subtract Crossways",
-      "description": "Subtract diagonally — either way gives the exact same answer! This is the first digit of your answer.",
-      "tip": "Pick whichever diagonal feels easier to subtract in your head!"
+      "title": "Multiply by the Reference Number (× 10)",
+      "description": "Multiply your crossways answer by the reference number 10 (just stick a zero on the end) to get your subtotal!",
+      "tip": "4 × 10 = 40! That is why 4 becomes the tens place!"
     },
     {
       "stepNumber": 4,
-      "title": "Multiply the Circles",
-      "description": "Multiply the two numbers inside the circles together. That gives the last digit!",
-      "tip": "Put the two parts together and boom — instant answer!"
+      "title": "Multiply the Circles & Add",
+      "description": "Multiply the two numbers inside the circles together and add that to your subtotal!",
+      "tip": "2 × 4 = 8 → 40 + 8 = 48!"
     }
   ],
   "examples": [
@@ -57,34 +57,35 @@
         "subtotal": 40,
         "circleProduct": 8,
         "finalAnswer": 48,
-        "showRef": false
+        "showRef": true
       },
       "walkthrough": [
-        "Start with 8 × 6 and draw two circles underneath.",
-        "8 needs 2 more to reach 10 (write -2). 6 needs 4 more to reach 10 (write -4).",
-        "Subtract crossways: 8 - 4 = 4 (or 6 - 2 = 4). That is our tens digit: 40!",
-        "Multiply the circles: 2 × 4 = 8. Combine 40 + 8 = 48!"
+        "Start with 8 × 6 using Reference Number (10) on the left!",
+        "Draw circles below: 8 is 2 below 10 (-2), and 6 is 4 below 10 (-4).",
+        "Subtract crossways: 8 - 4 = 4 (or 6 - 2 = 4).",
+        "Multiply by Reference Number (10): 4 × 10 = 40!",
+        "Multiply the circles (2 × 4 = 8) and add: 40 + 8 = 48!"
       ],
       "dragChallenge": {
-        "instruction": "Drag the missing numbers into the magic circles and answer boxes for 8 × 6!",
+        "instruction": "Drag the missing numbers into the magic circles, ×10 subtotal, and circle product for 8 × 6!",
         "slots": [
           {
             "id": "diffA",
             "label": "Circle under 8",
-            "expected": "2",
-            "zoneHint": "10 - 8 = ?"
+            "expected": "-2",
+            "zoneHint": "8 - 10 = ?"
           },
           {
             "id": "diffB",
             "label": "Circle under 6",
-            "expected": "4",
-            "zoneHint": "10 - 6 = ?"
+            "expected": "-4",
+            "zoneHint": "6 - 10 = ?"
           },
           {
-            "id": "cross",
-            "label": "Subtract crossways",
-            "expected": "4",
-            "zoneHint": "8 - 4 or 6 - 2"
+            "id": "subtotal",
+            "label": "Crossways × 10",
+            "expected": "40",
+            "zoneHint": "(8 - 4) × 10"
           },
           {
             "id": "prod",
@@ -94,14 +95,14 @@
           }
         ],
         "tiles": [
-          "2",
-          "4",
-          "4",
+          "-2",
+          "-4",
+          "40",
           "8",
-          "6",
-          "3"
+          "60",
+          "6"
         ],
-        "celebration": "Woohoo! 8 × 6 = 48 using magic circles!"
+        "celebration": "Woohoo! (4 × 10) + (2 × 4) = 40 + 8 = 48!"
       }
     },
     {
@@ -118,34 +119,35 @@
         "subtotal": 50,
         "circleProduct": 6,
         "finalAnswer": 56,
-        "showRef": false
+        "showRef": true
       },
       "walkthrough": [
-        "Start with 7 × 8 and draw circles underneath both numbers.",
-        "7 is 3 below 10 (write 3). 8 is 2 below 10 (write 2).",
-        "Subtract diagonally: 7 - 2 = 5 (or 8 - 3 = 5). First digit is 5!",
-        "Multiply the circles: 3 × 2 = 6. Put them together: 56!"
+        "Start with 7 × 8 using Reference Number (10) on the left!",
+        "7 is 3 below 10 (-3). 8 is 2 below 10 (-2).",
+        "Subtract crossways: 7 - 2 = 5 (or 8 - 3 = 5).",
+        "Multiply by Reference Number (10): 5 × 10 = 50!",
+        "Multiply the circles (3 × 2 = 6) and add: 50 + 6 = 56!"
       ],
       "dragChallenge": {
-        "instruction": "Build the circle solution for 7 × 8!",
+        "instruction": "Build the circle + Reference (10) solution for 7 × 8!",
         "slots": [
           {
             "id": "diffA",
             "label": "Circle under 7",
-            "expected": "3",
-            "zoneHint": "10 - 7 = ?"
+            "expected": "-3",
+            "zoneHint": "7 - 10 = ?"
           },
           {
             "id": "diffB",
             "label": "Circle under 8",
-            "expected": "2",
-            "zoneHint": "10 - 8 = ?"
+            "expected": "-2",
+            "zoneHint": "8 - 10 = ?"
           },
           {
-            "id": "cross",
-            "label": "Subtract crossways",
-            "expected": "5",
-            "zoneHint": "7 - 2 = ?"
+            "id": "subtotal",
+            "label": "Crossways × 10",
+            "expected": "50",
+            "zoneHint": "(7 - 2) × 10"
           },
           {
             "id": "prod",
@@ -155,14 +157,14 @@
           }
         ],
         "tiles": [
-          "3",
-          "2",
-          "5",
+          "-3",
+          "-2",
+          "50",
           "6",
-          "4",
-          "1"
+          "40",
+          "5"
         ],
-        "celebration": "Spot on! 7 × 8 = 56 in a flash!"
+        "celebration": "Spot on! (5 × 10) + (3 × 2) = 50 + 6 = 56!"
       }
     }
   ],

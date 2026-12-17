@@ -103,6 +103,22 @@ for (const ch of allChapters) {
       };
     });
 
+    // Ensure every reference-circles example has an explicit 5-step walkthrough including Multiply by Reference Number!
+    const normalizedExamples = m.examples.map((ex) => {
+      if (m.visualEngine === 'reference-circles' && ex.visual && ex.walkthrough?.length === 4) {
+        const v = ex.visual;
+        const signOp = v.diffB >= 0 ? '+' : '−';
+        const crossStep = `Combine crossways: ${v.a} ${signOp} ${Math.abs(v.diffB)} = ${v.crossResult}.`;
+        const refStep = `Multiply by Reference Number (${v.ref}): ${v.crossResult} × ${v.ref} = ${v.subtotal.toLocaleString()}!`;
+        return {
+          ...ex,
+          visual: { ...v, showRef: true },
+          walkthrough: [ex.walkthrough[0], ex.walkthrough[1], crossStep, refStep, ex.walkthrough[3]]
+        };
+      }
+      return ex;
+    });
+
     const methodPayload = {
       id: m.id,
       chapterId: ch.chapterId,
@@ -119,7 +135,7 @@ for (const ch of allChapters) {
       jsonPath: relPath,
       kidIntro: m.kidIntro,
       steps: m.steps,
-      examples: m.examples,
+      examples: normalizedExamples,
       testYourself: normalizedTY
     };
 

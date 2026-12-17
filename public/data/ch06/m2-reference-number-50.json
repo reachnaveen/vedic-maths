@@ -62,7 +62,8 @@
       "walkthrough": [
         "Reference (50) for 47 × 45.",
         "Circles below: -3 and -5.",
-        "Crossways: 45 - 3 = 42. Half of 42 is 21 → ×100 = 2,100!",
+        "Combine crossways: 47 − 5 = 42.",
+        "Multiply by Reference Number (50): 42 × 50 = 2,100!",
         "Circles: 3 × 5 = 15 → 2,100 + 15 = 2,115!"
       ],
       "dragChallenge": {
@@ -123,7 +124,8 @@
       "walkthrough": [
         "Reference (50) for 53 × 57.",
         "Balloons above: +3 and +7.",
-        "Crossways: 53 + 7 = 60. Half of 60 is 30 → ×100 = 3,000!",
+        "Combine crossways: 53 + 7 = 60.",
+        "Multiply by Reference Number (50): 60 × 50 = 3,000!",
         "Circles: 3 × 7 = 21 → 3,000 + 21 = 3,021!"
       ],
       "dragChallenge": {
@@ -184,7 +186,8 @@
       "walkthrough": [
         "Odd crossways alert! Reference (50) for 51 × 64.",
         "Balloons above: +1 and +14.",
-        "Crossways: 64 + 1 = 65. Half of 6,500 is 3,250!",
+        "Combine crossways: 51 + 14 = 65.",
+        "Multiply by Reference Number (50): 65 × 50 = 3,250!",
         "Circles: 1 × 14 = 14 → 3,250 + 14 = 3,264!"
       ],
       "dragChallenge": {

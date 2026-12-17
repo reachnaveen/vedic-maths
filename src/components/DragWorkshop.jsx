@@ -46,6 +46,7 @@ export default function DragWorkshop({ method, example, onSolved }) {
   const [pipMood, setPipMood] = useState('happy');
   const [pipMsg, setPipMsg] = useState(challenge?.instruction || 'Drag the colorful tiles into the matching slots!');
   const [solved, setSolved] = useState(false);
+  const [floatingBurst, setFloatingBurst] = useState(null);
 
   useEffect(() => {
     setPlaced({});
@@ -88,6 +89,8 @@ export default function DragWorkshop({ method, example, onSolved }) {
         soundFX.snap();
         setPipMood('excited');
         setPipMsg(`Nice snap! "${tile.value}" fits right into ${slot.label}! Keep going!`);
+        setFloatingBurst({ id: Date.now(), text: 'NICE SNAP! ✨' });
+        setTimeout(() => setFloatingBurst(null), 950);
       }
     } else {
       soundFX.wrong();
@@ -144,7 +147,20 @@ export default function DragWorkshop({ method, example, onSolved }) {
       <PipMascot mood={pipMood} message={pipMsg} size="sm" />
 
       {/* Interactive Problem Board */}
-      <div className="math-board-grid rounded-3xl border-4 border-violet-200 p-5 sm:p-7 shadow-inner">
+      <div className="math-board-grid rounded-3xl border-4 border-violet-200 p-5 sm:p-7 shadow-inner relative overflow-hidden">
+        <AnimatePresence>
+          {floatingBurst && (
+            <motion.div
+              key={floatingBurst.id}
+              initial={{ opacity: 0, y: 10, scale: 0.6 }}
+              animate={{ opacity: 1, y: -32, scale: 1.15 }}
+              exit={{ opacity: 0, y: -56 }}
+              className="pointer-events-none absolute top-14 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-fuchsia-500 text-white font-display font-bold text-lg shadow-lg"
+            >
+              {floatingBurst.text}
+            </motion.div>
+          )}
+        </AnimatePresence>
         {/* Problem Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div className="flex items-center gap-3">

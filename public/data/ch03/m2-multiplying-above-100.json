@@ -62,7 +62,8 @@
       "walkthrough": [
         "Set Reference (100) for 113 × 102.",
         "Balloons above: +13 and +2.",
-        "Add crossways: 113 + 2 = 115 → ×100 = 11,500.",
+        "Combine crossways: 113 + 2 = 115.",
+        "Multiply by Reference Number (100): 115 × 100 = 11,500!",
         "Multiply circles: 13 × 2 = 26 → 11,500 + 26 = 11,526!"
       ],
       "dragChallenge": {
@@ -123,7 +124,8 @@
       "walkthrough": [
         "Solving 16 × 16 in your head with Ref (10)!",
         "Balloons above: +6 and +6.",
-        "Add crossways: 16 + 6 = 22 → ×10 = 220.",
+        "Combine crossways: 16 + 6 = 22.",
+        "Multiply by Reference Number (10): 22 × 10 = 220!",
         "Multiply circles: 6 × 6 = 36 → 220 + 36 = 256!"
       ],
       "dragChallenge": {

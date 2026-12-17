@@ -62,7 +62,8 @@
       "walkthrough": [
         "Write (10) beside 13 × 15. Both numbers are above 10!",
         "Draw balloon circles ABOVE: +3 over 13, and +5 over 15.",
-        "Add crossways: 13 + 5 = 18. Multiply by 10 → 180.",
+        "Combine crossways: 13 + 5 = 18.",
+        "Multiply by Reference Number (10): 18 × 10 = 180!",
         "Multiply circles: 3 × 5 = 15. Add: 180 + 15 = 195!"
       ],
       "dragChallenge": {
@@ -123,7 +124,8 @@
       "walkthrough": [
         "Reference (10) with 12 × 17.",
         "Balloons above: +2 and +7.",
-        "Add crossways: 12 + 7 = 19 → ×10 = 190.",
+        "Combine crossways: 12 + 7 = 19.",
+        "Multiply by Reference Number (10): 19 × 10 = 190!",
         "Multiply circles: 2 × 7 = 14 → 190 + 14 = 204!"
       ],
       "dragChallenge": {
@@ -184,7 +186,8 @@
       "walkthrough": [
         "Even 13 × 21 works with Reference (10)!",
         "Balloons above: +3 and +11.",
-        "Add crossways: 21 + 3 = 24 → ×10 = 240.",
+        "Combine crossways: 13 + 11 = 24.",
+        "Multiply by Reference Number (10): 24 × 10 = 240!",
         "Multiply circles: 3 × 11 = 33 → 240 + 33 = 273!"
       ],
       "dragChallenge": {

@@ -70,7 +70,8 @@
       "walkthrough": [
         "Start 88 × 84 with Reference (100). Circles below: -12 and -16.",
         "Subtract crossways: 84 - 12 = 72 → ×100 = 7,200.",
-        "Multiply 12 × 16 with Ref (10) balloons (+2, +6): 180 + 12 = 192.",
+        "Combine crossways: 88 − 16 = 72.",
+        "Multiply by Reference Number (100): 72 × 100 = 7,200!",
         "Combine: 7,200 + 192 = 7,392!"
       ],
       "dragChallenge": {

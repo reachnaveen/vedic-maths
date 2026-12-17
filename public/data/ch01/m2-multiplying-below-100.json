@@ -19,27 +19,27 @@
   "steps": [
     {
       "stepNumber": 1,
-      "title": "How Far Below 100?",
-      "description": "Draw circles below each number and write how many more each needs to reach 100.",
-      "tip": "96 needs 4 to make 100. 97 needs 3 to make 100."
+      "title": "Set Reference (100) & Circles Below",
+      "description": "Put reference number (100) on the left and write how far below 100 each number is.",
+      "tip": "96 is -4 below 100. 97 is -3 below 100."
     },
     {
       "stepNumber": 2,
       "title": "Subtract Crossways",
-      "description": "Subtract diagonally to get the first two digits (hundreds) of your answer.",
-      "tip": "96 - 3 = 93 (or 97 - 4 = 93). That means 9,300!"
+      "description": "Subtract diagonally to get your starting number.",
+      "tip": "96 - 3 = 93 (or 97 - 4 = 93)."
     },
     {
       "stepNumber": 3,
-      "title": "Multiply the Circles",
-      "description": "Multiply the two small circle numbers to get the last two digits.",
-      "tip": "4 × 3 = 12. Combine 93 and 12 to get 9,312!"
+      "title": "Multiply by Reference Number (× 100)",
+      "description": "Multiply your crossways answer by 100 (attach two zeros) to get your subtotal!",
+      "tip": "93 × 100 = 9,300!"
     },
     {
       "stepNumber": 4,
-      "title": "Beat the Calculator!",
-      "description": "Say the first two digits out loud while multiplying the tiny circles in your head!",
-      "tip": "If the circle product is 1 digit (like 2 × 3 = 6), write 06!"
+      "title": "Multiply the Circles & Add!",
+      "description": "Multiply the two small circle numbers and add them to your subtotal!",
+      "tip": "4 × 3 = 12 → 9,300 + 12 = 9,312! Beat the calculator!"
     }
   ],
   "examples": [
@@ -57,51 +57,52 @@
         "subtotal": 9300,
         "circleProduct": 12,
         "finalAnswer": 9312,
-        "showRef": false
+        "showRef": true
       },
       "walkthrough": [
-        "Start with 96 × 97 — both are super close to 100!",
-        "96 needs 4 to make 100. 97 needs 3 to make 100.",
-        "Subtract crossways: 96 - 3 = 93 (that gives 9,300).",
-        "Multiply circles: 4 × 3 = 12. Answer: 9,312!"
+        "Start with 96 × 97 using Reference Number (100)!",
+        "96 is -4 below 100. 97 is -3 below 100.",
+        "Subtract crossways: 96 - 3 = 93.",
+        "Multiply by Reference Number (100): 93 × 100 = 9,300!",
+        "Multiply circles (4 × 3 = 12) and add: 9,300 + 12 = 9,312!"
       ],
       "dragChallenge": {
-        "instruction": "Beat the calculator! Drag the numbers into the circles and answer slots for 96 × 97.",
+        "instruction": "Beat the calculator! Drag the circles, ×100 subtotal, and circle product for 96 × 97.",
         "slots": [
           {
             "id": "diffA",
             "label": "Circle under 96",
-            "expected": "4",
-            "zoneHint": "100 - 96"
+            "expected": "-4",
+            "zoneHint": "96 - 100"
           },
           {
             "id": "diffB",
             "label": "Circle under 97",
-            "expected": "3",
-            "zoneHint": "100 - 97"
+            "expected": "-3",
+            "zoneHint": "97 - 100"
           },
           {
-            "id": "cross",
-            "label": "Crossways (first part)",
-            "expected": "93",
-            "zoneHint": "96 - 3"
+            "id": "subtotal",
+            "label": "Crossways × 100",
+            "expected": "9300",
+            "zoneHint": "(96 - 3) × 100"
           },
           {
             "id": "prod",
-            "label": "Circle product (last part)",
+            "label": "Circle product",
             "expected": "12",
             "zoneHint": "4 × 3"
           }
         ],
         "tiles": [
-          "4",
-          "3",
-          "93",
+          "-4",
+          "-3",
+          "9300",
           "12",
-          "94",
+          "9400",
           "7"
         ],
-        "celebration": "Lightning fast! 96 × 97 = 9,312!"
+        "celebration": "Lightning fast! 9,300 + 12 = 9,312!"
       }
     },
     {
@@ -118,34 +119,35 @@
         "subtotal": 9300,
         "circleProduct": 10,
         "finalAnswer": 9310,
-        "showRef": false
+        "showRef": true
       },
       "walkthrough": [
-        "Look at 98 × 95 — both are close to 100.",
-        "98 is 2 below 100. 95 is 5 below 100.",
+        "Start with 98 × 95 using Reference Number (100)!",
+        "98 is -2 below 100. 95 is -5 below 100.",
         "Subtract diagonally: 95 - 2 = 93 (or 98 - 5 = 93).",
-        "Multiply circles: 2 × 5 = 10. Combine: 9,310!"
+        "Multiply by Reference Number (100): 93 × 100 = 9,300!",
+        "Multiply circles (2 × 5 = 10) and add: 9,300 + 10 = 9,310!"
       ],
       "dragChallenge": {
-        "instruction": "Drag tiles to solve 98 × 95!",
+        "instruction": "Drag tiles to solve 98 × 95 with Reference (100)!",
         "slots": [
           {
             "id": "diffA",
             "label": "Circle under 98",
-            "expected": "2",
-            "zoneHint": "100 - 98"
+            "expected": "-2",
+            "zoneHint": "98 - 100"
           },
           {
             "id": "diffB",
             "label": "Circle under 95",
-            "expected": "5",
-            "zoneHint": "100 - 95"
+            "expected": "-5",
+            "zoneHint": "95 - 100"
           },
           {
-            "id": "cross",
-            "label": "Crossways",
-            "expected": "93",
-            "zoneHint": "95 - 2"
+            "id": "subtotal",
+            "label": "Crossways × 100",
+            "expected": "9300",
+            "zoneHint": "(95 - 2) × 100"
           },
           {
             "id": "prod",
@@ -155,14 +157,14 @@
           }
         ],
         "tiles": [
-          "2",
-          "5",
-          "93",
+          "-2",
+          "-5",
+          "9300",
           "10",
-          "92",
+          "9200",
           "7"
         ],
-        "celebration": "You beat the calculator! 98 × 95 = 9,310!"
+        "celebration": "You beat the calculator! 9,300 + 10 = 9,310!"
       }
     },
     {
@@ -179,34 +181,35 @@
         "subtotal": 9200,
         "circleProduct": 16,
         "finalAnswer": 9216,
-        "showRef": false
+        "showRef": true
       },
       "walkthrough": [
-        "Squaring 96 × 96 is a breeze with circles!",
-        "Both 96s are 4 below 100.",
+        "Squaring 96 × 96 with Reference Number (100)!",
+        "Both 96s are -4 below 100.",
         "Subtract crossways: 96 - 4 = 92.",
-        "Multiply circles: 4 × 4 = 16. Answer: 9,216!"
+        "Multiply by Reference Number (100): 92 × 100 = 9,200!",
+        "Multiply circles (4 × 4 = 16) and add: 9,200 + 16 = 9,216!"
       ],
       "dragChallenge": {
-        "instruction": "Solve 96 × 96 by dragging the right numbers!",
+        "instruction": "Solve 96 × 96 by dragging the circles and ×100 subtotal!",
         "slots": [
           {
             "id": "diffA",
             "label": "Circle under 96",
-            "expected": "4",
-            "zoneHint": "100 - 96"
+            "expected": "-4",
+            "zoneHint": "96 - 100"
           },
           {
             "id": "diffB",
             "label": "Circle under 96",
-            "expected": "4",
-            "zoneHint": "100 - 96"
+            "expected": "-4",
+            "zoneHint": "96 - 100"
           },
           {
-            "id": "cross",
-            "label": "Crossways",
-            "expected": "92",
-            "zoneHint": "96 - 4"
+            "id": "subtotal",
+            "label": "Crossways × 100",
+            "expected": "9200",
+            "zoneHint": "(96 - 4) × 100"
           },
           {
             "id": "prod",
@@ -216,14 +219,14 @@
           }
         ],
         "tiles": [
-          "4",
-          "4",
-          "92",
+          "-4",
+          "-4",
+          "9200",
           "16",
-          "90",
+          "9000",
           "8"
         ],
-        "celebration": "Awesome squaring! 96 × 96 = 9,216!"
+        "celebration": "Awesome squaring! 9,200 + 16 = 9,216!"
       }
     }
   ],

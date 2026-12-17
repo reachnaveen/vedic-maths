@@ -23,27 +23,27 @@ export const part1Chapters = [
         steps: [
           {
             stepNumber: 1,
-            title: 'Draw Circles Below',
-            description: 'Draw a circle underneath each number you are multiplying.',
-            tip: 'Think of each circle as a cozy basket holding what is missing to reach 10!'
+            title: 'Set Reference Number (10) & Draw Circles',
+            description: 'Put reference number (10) on the left and draw a circle underneath each number showing how far below 10 it is.',
+            tip: 'For 8, write -2 below 10. For 6, write -4 below 10.'
           },
           {
             stepNumber: 2,
-            title: 'How Many to Make 10?',
-            description: 'Ask: how many more do I need to reach 10? Write that number inside each circle.',
-            tip: 'For 8, you need 2 to reach 10. For 6, you need 4.'
+            title: 'Subtract Crossways',
+            description: 'Subtract diagonally — either way gives the exact same number!',
+            tip: '8 - 4 = 4 (or 6 - 2 = 4). Pick whichever diagonal feels easier!'
           },
           {
             stepNumber: 3,
-            title: 'Subtract Crossways',
-            description: 'Subtract diagonally — either way gives the exact same answer! This is the first digit of your answer.',
-            tip: 'Pick whichever diagonal feels easier to subtract in your head!'
+            title: 'Multiply by the Reference Number (× 10)',
+            description: 'Multiply your crossways answer by the reference number 10 (just stick a zero on the end) to get your subtotal!',
+            tip: '4 × 10 = 40! That is why 4 becomes the tens place!'
           },
           {
             stepNumber: 4,
-            title: 'Multiply the Circles',
-            description: 'Multiply the two numbers inside the circles together. That gives the last digit!',
-            tip: 'Put the two parts together and boom — instant answer!'
+            title: 'Multiply the Circles & Add',
+            description: 'Multiply the two numbers inside the circles together and add that to your subtotal!',
+            tip: '2 × 4 = 8 → 40 + 8 = 48!'
           }
         ],
         examples: [
@@ -61,24 +61,25 @@ export const part1Chapters = [
               subtotal: 40,
               circleProduct: 8,
               finalAnswer: 48,
-              showRef: false
+              showRef: true
             },
             walkthrough: [
-              'Start with 8 × 6 and draw two circles underneath.',
-              '8 needs 2 more to reach 10 (write -2). 6 needs 4 more to reach 10 (write -4).',
-              'Subtract crossways: 8 - 4 = 4 (or 6 - 2 = 4). That is our tens digit: 40!',
-              'Multiply the circles: 2 × 4 = 8. Combine 40 + 8 = 48!'
+              'Start with 8 × 6 using Reference Number (10) on the left!',
+              'Draw circles below: 8 is 2 below 10 (-2), and 6 is 4 below 10 (-4).',
+              'Subtract crossways: 8 - 4 = 4 (or 6 - 2 = 4).',
+              'Multiply by Reference Number (10): 4 × 10 = 40!',
+              'Multiply the circles (2 × 4 = 8) and add: 40 + 8 = 48!'
             ],
             dragChallenge: {
-              instruction: 'Drag the missing numbers into the magic circles and answer boxes for 8 × 6!',
+              instruction: 'Drag the missing numbers into the magic circles, ×10 subtotal, and circle product for 8 × 6!',
               slots: [
-                { id: 'diffA', label: 'Circle under 8', expected: '2', zoneHint: '10 - 8 = ?' },
-                { id: 'diffB', label: 'Circle under 6', expected: '4', zoneHint: '10 - 6 = ?' },
-                { id: 'cross', label: 'Subtract crossways', expected: '4', zoneHint: '8 - 4 or 6 - 2' },
+                { id: 'diffA', label: 'Circle under 8', expected: '-2', zoneHint: '8 - 10 = ?' },
+                { id: 'diffB', label: 'Circle under 6', expected: '-4', zoneHint: '6 - 10 = ?' },
+                { id: 'subtotal', label: 'Crossways × 10', expected: '40', zoneHint: '(8 - 4) × 10' },
                 { id: 'prod', label: 'Multiply circles', expected: '8', zoneHint: '2 × 4 = ?' }
               ],
-              tiles: ['2', '4', '4', '8', '6', '3'],
-              celebration: 'Woohoo! 8 × 6 = 48 using magic circles!'
+              tiles: ['-2', '-4', '40', '8', '60', '6'],
+              celebration: 'Woohoo! (4 × 10) + (2 × 4) = 40 + 8 = 48!'
             }
           },
           {
@@ -95,24 +96,25 @@ export const part1Chapters = [
               subtotal: 50,
               circleProduct: 6,
               finalAnswer: 56,
-              showRef: false
+              showRef: true
             },
             walkthrough: [
-              'Start with 7 × 8 and draw circles underneath both numbers.',
-              '7 is 3 below 10 (write 3). 8 is 2 below 10 (write 2).',
-              'Subtract diagonally: 7 - 2 = 5 (or 8 - 3 = 5). First digit is 5!',
-              'Multiply the circles: 3 × 2 = 6. Put them together: 56!'
+              'Start with 7 × 8 using Reference Number (10) on the left!',
+              '7 is 3 below 10 (-3). 8 is 2 below 10 (-2).',
+              'Subtract crossways: 7 - 2 = 5 (or 8 - 3 = 5).',
+              'Multiply by Reference Number (10): 5 × 10 = 50!',
+              'Multiply the circles (3 × 2 = 6) and add: 50 + 6 = 56!'
             ],
             dragChallenge: {
-              instruction: 'Build the circle solution for 7 × 8!',
+              instruction: 'Build the circle + Reference (10) solution for 7 × 8!',
               slots: [
-                { id: 'diffA', label: 'Circle under 7', expected: '3', zoneHint: '10 - 7 = ?' },
-                { id: 'diffB', label: 'Circle under 8', expected: '2', zoneHint: '10 - 8 = ?' },
-                { id: 'cross', label: 'Subtract crossways', expected: '5', zoneHint: '7 - 2 = ?' },
+                { id: 'diffA', label: 'Circle under 7', expected: '-3', zoneHint: '7 - 10 = ?' },
+                { id: 'diffB', label: 'Circle under 8', expected: '-2', zoneHint: '8 - 10 = ?' },
+                { id: 'subtotal', label: 'Crossways × 10', expected: '50', zoneHint: '(7 - 2) × 10' },
                 { id: 'prod', label: 'Multiply circles', expected: '6', zoneHint: '3 × 2 = ?' }
               ],
-              tiles: ['3', '2', '5', '6', '4', '1'],
-              celebration: 'Spot on! 7 × 8 = 56 in a flash!'
+              tiles: ['-3', '-2', '50', '6', '40', '5'],
+              celebration: 'Spot on! (5 × 10) + (3 × 2) = 50 + 6 = 56!'
             }
           }
         ],
@@ -197,27 +199,27 @@ export const part1Chapters = [
         steps: [
           {
             stepNumber: 1,
-            title: 'How Far Below 100?',
-            description: 'Draw circles below each number and write how many more each needs to reach 100.',
-            tip: '96 needs 4 to make 100. 97 needs 3 to make 100.'
+            title: 'Set Reference (100) & Circles Below',
+            description: 'Put reference number (100) on the left and write how far below 100 each number is.',
+            tip: '96 is -4 below 100. 97 is -3 below 100.'
           },
           {
             stepNumber: 2,
             title: 'Subtract Crossways',
-            description: 'Subtract diagonally to get the first two digits (hundreds) of your answer.',
-            tip: '96 - 3 = 93 (or 97 - 4 = 93). That means 9,300!'
+            description: 'Subtract diagonally to get your starting number.',
+            tip: '96 - 3 = 93 (or 97 - 4 = 93).'
           },
           {
             stepNumber: 3,
-            title: 'Multiply the Circles',
-            description: 'Multiply the two small circle numbers to get the last two digits.',
-            tip: '4 × 3 = 12. Combine 93 and 12 to get 9,312!'
+            title: 'Multiply by Reference Number (× 100)',
+            description: 'Multiply your crossways answer by 100 (attach two zeros) to get your subtotal!',
+            tip: '93 × 100 = 9,300!'
           },
           {
             stepNumber: 4,
-            title: 'Beat the Calculator!',
-            description: 'Say the first two digits out loud while multiplying the tiny circles in your head!',
-            tip: 'If the circle product is 1 digit (like 2 × 3 = 6), write 06!'
+            title: 'Multiply the Circles & Add!',
+            description: 'Multiply the two small circle numbers and add them to your subtotal!',
+            tip: '4 × 3 = 12 → 9,300 + 12 = 9,312! Beat the calculator!'
           }
         ],
         examples: [
@@ -235,24 +237,25 @@ export const part1Chapters = [
               subtotal: 9300,
               circleProduct: 12,
               finalAnswer: 9312,
-              showRef: false
+              showRef: true
             },
             walkthrough: [
-              'Start with 96 × 97 — both are super close to 100!',
-              '96 needs 4 to make 100. 97 needs 3 to make 100.',
-              'Subtract crossways: 96 - 3 = 93 (that gives 9,300).',
-              'Multiply circles: 4 × 3 = 12. Answer: 9,312!'
+              'Start with 96 × 97 using Reference Number (100)!',
+              '96 is -4 below 100. 97 is -3 below 100.',
+              'Subtract crossways: 96 - 3 = 93.',
+              'Multiply by Reference Number (100): 93 × 100 = 9,300!',
+              'Multiply circles (4 × 3 = 12) and add: 9,300 + 12 = 9,312!'
             ],
             dragChallenge: {
-              instruction: 'Beat the calculator! Drag the numbers into the circles and answer slots for 96 × 97.',
+              instruction: 'Beat the calculator! Drag the circles, ×100 subtotal, and circle product for 96 × 97.',
               slots: [
-                { id: 'diffA', label: 'Circle under 96', expected: '4', zoneHint: '100 - 96' },
-                { id: 'diffB', label: 'Circle under 97', expected: '3', zoneHint: '100 - 97' },
-                { id: 'cross', label: 'Crossways (first part)', expected: '93', zoneHint: '96 - 3' },
-                { id: 'prod', label: 'Circle product (last part)', expected: '12', zoneHint: '4 × 3' }
+                { id: 'diffA', label: 'Circle under 96', expected: '-4', zoneHint: '96 - 100' },
+                { id: 'diffB', label: 'Circle under 97', expected: '-3', zoneHint: '97 - 100' },
+                { id: 'subtotal', label: 'Crossways × 100', expected: '9300', zoneHint: '(96 - 3) × 100' },
+                { id: 'prod', label: 'Circle product', expected: '12', zoneHint: '4 × 3' }
               ],
-              tiles: ['4', '3', '93', '12', '94', '7'],
-              celebration: 'Lightning fast! 96 × 97 = 9,312!'
+              tiles: ['-4', '-3', '9300', '12', '9400', '7'],
+              celebration: 'Lightning fast! 9,300 + 12 = 9,312!'
             }
           },
           {
@@ -269,24 +272,25 @@ export const part1Chapters = [
               subtotal: 9300,
               circleProduct: 10,
               finalAnswer: 9310,
-              showRef: false
+              showRef: true
             },
             walkthrough: [
-              'Look at 98 × 95 — both are close to 100.',
-              '98 is 2 below 100. 95 is 5 below 100.',
+              'Start with 98 × 95 using Reference Number (100)!',
+              '98 is -2 below 100. 95 is -5 below 100.',
               'Subtract diagonally: 95 - 2 = 93 (or 98 - 5 = 93).',
-              'Multiply circles: 2 × 5 = 10. Combine: 9,310!'
+              'Multiply by Reference Number (100): 93 × 100 = 9,300!',
+              'Multiply circles (2 × 5 = 10) and add: 9,300 + 10 = 9,310!'
             ],
             dragChallenge: {
-              instruction: 'Drag tiles to solve 98 × 95!',
+              instruction: 'Drag tiles to solve 98 × 95 with Reference (100)!',
               slots: [
-                { id: 'diffA', label: 'Circle under 98', expected: '2', zoneHint: '100 - 98' },
-                { id: 'diffB', label: 'Circle under 95', expected: '5', zoneHint: '100 - 95' },
-                { id: 'cross', label: 'Crossways', expected: '93', zoneHint: '95 - 2' },
+                { id: 'diffA', label: 'Circle under 98', expected: '-2', zoneHint: '98 - 100' },
+                { id: 'diffB', label: 'Circle under 95', expected: '-5', zoneHint: '95 - 100' },
+                { id: 'subtotal', label: 'Crossways × 100', expected: '9300', zoneHint: '(95 - 2) × 100' },
                 { id: 'prod', label: 'Circle product', expected: '10', zoneHint: '2 × 5' }
               ],
-              tiles: ['2', '5', '93', '10', '92', '7'],
-              celebration: 'You beat the calculator! 98 × 95 = 9,310!'
+              tiles: ['-2', '-5', '9300', '10', '9200', '7'],
+              celebration: 'You beat the calculator! 9,300 + 10 = 9,310!'
             }
           },
           {
@@ -303,24 +307,25 @@ export const part1Chapters = [
               subtotal: 9200,
               circleProduct: 16,
               finalAnswer: 9216,
-              showRef: false
+              showRef: true
             },
             walkthrough: [
-              'Squaring 96 × 96 is a breeze with circles!',
-              'Both 96s are 4 below 100.',
+              'Squaring 96 × 96 with Reference Number (100)!',
+              'Both 96s are -4 below 100.',
               'Subtract crossways: 96 - 4 = 92.',
-              'Multiply circles: 4 × 4 = 16. Answer: 9,216!'
+              'Multiply by Reference Number (100): 92 × 100 = 9,200!',
+              'Multiply circles (4 × 4 = 16) and add: 9,200 + 16 = 9,216!'
             ],
             dragChallenge: {
-              instruction: 'Solve 96 × 96 by dragging the right numbers!',
+              instruction: 'Solve 96 × 96 by dragging the circles and ×100 subtotal!',
               slots: [
-                { id: 'diffA', label: 'Circle under 96', expected: '4', zoneHint: '100 - 96' },
-                { id: 'diffB', label: 'Circle under 96', expected: '4', zoneHint: '100 - 96' },
-                { id: 'cross', label: 'Crossways', expected: '92', zoneHint: '96 - 4' },
+                { id: 'diffA', label: 'Circle under 96', expected: '-4', zoneHint: '96 - 100' },
+                { id: 'diffB', label: 'Circle under 96', expected: '-4', zoneHint: '96 - 100' },
+                { id: 'subtotal', label: 'Crossways × 100', expected: '9200', zoneHint: '(96 - 4) × 100' },
                 { id: 'prod', label: 'Circle product', expected: '16', zoneHint: '4 × 4' }
               ],
-              tiles: ['4', '4', '92', '16', '90', '8'],
-              celebration: 'Awesome squaring! 96 × 96 = 9,216!'
+              tiles: ['-4', '-4', '9200', '16', '9000', '8'],
+              celebration: 'Awesome squaring! 9,200 + 16 = 9,216!'
             }
           }
         ],
