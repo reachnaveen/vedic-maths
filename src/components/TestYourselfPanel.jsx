@@ -282,7 +282,7 @@ export default function TestYourselfPanel({ method, onComplete }) {
       : `Good try! The exact answer is ${currentQ.answer}. Check the trick steps below!`
     : mode === 'race'
       ? `Beat Calc-Bot 3000 before its bar hits ${targetSec}s! Ready... GO!`
-      : `Question ${qIndex + 1} of ${questions.length} from the book’s Test Yourself section!`;
+      : `Question ${qIndex + 1} of ${questions.length} — solve it fast with your Speed Math trick!`;
 
   return (
     <div className="space-y-5">

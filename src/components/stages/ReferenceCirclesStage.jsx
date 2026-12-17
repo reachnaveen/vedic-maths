@@ -135,11 +135,13 @@ export default function ReferenceCirclesStage({ visual, stepIndex }) {
               )}
             </div>
 
-            {/* Factor A Number */}
+            {/* Factor A Number — 3D Extruded Tile */}
             <motion.div
-              animate={stepIndex === 2 ? { scale: [1, 1.1, 1] } : {}}
-              transition={{ duration: 1.1, repeat: stepIndex === 2 ? Infinity : 0 }}
-              className={`px-5 py-3 rounded-2xl bg-amber-50 border-4 font-display font-bold text-3xl sm:text-5xl text-slate-800 shadow-sm min-w-[78px] text-center ${
+              initial={{ rotateY: -90, opacity: 0 }}
+              animate={stepIndex === 2 ? { rotateY: 0, opacity: 1, scale: [1, 1.1, 1] } : { rotateY: 0, opacity: 1 }}
+              transition={{ rotateY: { type: 'spring', bounce: 0.45 }, scale: { duration: 1.1, repeat: stepIndex === 2 ? Infinity : 0 } }}
+              style={{ transform: 'translateZ(20px)' }}
+              className={`tile-3d px-5 py-3 rounded-2xl bg-amber-50 border-4 font-display font-bold text-3xl sm:text-5xl text-slate-800 min-w-[78px] text-center ${
                 stepIndex === 2 ? 'border-amber-500 ring-4 ring-amber-200' : 'border-amber-300'
               }`}
             >
@@ -229,10 +231,16 @@ export default function ReferenceCirclesStage({ visual, stepIndex }) {
               )}
             </div>
 
-            {/* Factor B Number */}
-            <div className="px-5 py-3 rounded-2xl bg-sky-50 border-4 border-sky-300 font-display font-bold text-3xl sm:text-5xl text-slate-800 shadow-sm min-w-[78px] text-center">
+            {/* Factor B Number — 3D Extruded Tile */}
+            <motion.div
+              initial={{ rotateY: 90, opacity: 0 }}
+              animate={{ rotateY: 0, opacity: 1 }}
+              transition={{ type: 'spring', bounce: 0.45, delay: 0.08 }}
+              style={{ transform: 'translateZ(20px)' }}
+              className="tile-3d px-5 py-3 rounded-2xl bg-sky-50 border-4 border-sky-300 font-display font-bold text-3xl sm:text-5xl text-slate-800 min-w-[78px] text-center"
+            >
               {b}
-            </div>
+            </motion.div>
 
             {/* Circle Below if negative */}
             <div className="h-16 flex items-center justify-center">
@@ -370,10 +378,11 @@ export default function ReferenceCirclesStage({ visual, stepIndex }) {
             </motion.div>
 
             <motion.div
-              initial={{ scale: 0.4, rotate: -8, opacity: 0 }}
-              animate={{ scale: [0.4, 1.12, 1], rotate: 0, opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.16 }}
-              className="relative px-5 py-2.5 rounded-2xl bg-gradient-to-r from-violet-500 via-fuchsia-500 to-pink-500 text-white shadow-xl border-b-4 border-violet-800 text-center"
+              initial={{ scale: 0.4, rotateY: 180, opacity: 0 }}
+              animate={{ scale: [0.4, 1.12, 1], rotateY: 0, opacity: 1 }}
+              transition={{ duration: 0.7, delay: 0.14 }}
+              style={{ transform: 'translateZ(32px)' }}
+              className="sheen-3d tile-3d relative px-5 py-2.5 rounded-2xl bg-gradient-to-r from-violet-500 via-fuchsia-500 to-pink-500 text-white border-b-4 border-violet-800 text-center"
             >
               <motion.span
                 animate={{ scale: [1, 1.35, 1], rotate: [0, 20, 0] }}

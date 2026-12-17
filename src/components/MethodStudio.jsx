@@ -16,7 +16,8 @@ import {
   CheckCircle2,
   ListChecks,
   Mic,
-  MicOff
+  MicOff,
+  Box
 } from 'lucide-react';
 import PipMascot from './PipMascot';
 import AnimatedStage from './stages/AnimatedStage';
@@ -29,7 +30,7 @@ import { voiceNarrator, getPersonaById } from '../utils/voice';
 
 export default function MethodStudio({
   method,
-  chapter,
+  operationMeta,
   progress,
   voiceEnabled = true,
   defaultSpeed = 'normal',
@@ -48,6 +49,7 @@ export default function MethodStudio({
   const [stepIndex, setStepIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playSpeed, setPlaySpeed] = useState(defaultSpeed); // 'slow' | 'normal' | 'fast'
+  const [enable3D, setEnable3D] = useState(true);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [showJson, setShowJson] = useState(false);
 
@@ -190,7 +192,7 @@ export default function MethodStudio({
           }}
           className="btn-3d px-4 py-2 rounded-2xl bg-white hover:bg-amber-50 border-2 border-amber-200 border-b-4 font-bold text-sm text-slate-700 flex items-center gap-2 cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4" /> All Chapters
+          <ArrowLeft className="w-4 h-4" /> All Math Tricks
         </button>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -235,15 +237,15 @@ export default function MethodStudio({
       </div>
 
       {/* Method Hero Header */}
-      <div className={`rounded-3xl bg-gradient-to-r ${chapter?.color || 'from-amber-400 to-orange-500'} p-6 sm:p-7 text-white shadow-lg relative overflow-hidden`}>
+      <div className={`rounded-3xl bg-gradient-to-r ${operationMeta?.color || 'from-amber-400 to-orange-500'} p-6 sm:p-7 text-white shadow-lg relative overflow-hidden`}>
         <div className="relative z-10 flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1.5 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold uppercase tracking-wider">
               <span className="px-3 py-1 rounded-full bg-white/25 backdrop-blur-xs">
-                Chapter {method.chapterNumber}: {method.chapterTitle}
+                🎓 {method.gradeLabel}
               </span>
               <span className="px-3 py-1 rounded-full bg-black/15">
-                Method {method.methodNumber} • {method.bookPage}
+                {operationMeta?.emoji || '✨'} {method.operationLabel} • {method.topic}
               </span>
             </div>
             <h2 className="font-display font-bold text-2xl sm:text-4xl drop-shadow-xs">
@@ -404,8 +406,24 @@ export default function MethodStudio({
               )}
 
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold uppercase text-slate-400 mb-2">
-                <span>🎬 Interactive Animated Stage</span>
+                <span>🎬 Interactive 3D Stage</span>
                 <div className="flex flex-wrap items-center gap-2">
+                  {/* 3D Perspective Stage Toggle */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundFX.click();
+                      setEnable3D((v) => !v);
+                    }}
+                    className={`px-3 py-1 rounded-full font-extrabold text-xs flex items-center gap-1 cursor-pointer transition-all border ${
+                      enable3D
+                        ? 'bg-violet-500 text-white border-violet-600 shadow-xs'
+                        : 'bg-slate-100 text-slate-500 border-slate-200 hover:bg-slate-200'
+                    }`}
+                  >
+                    <Box className="w-3.5 h-3.5" />
+                    <span>{enable3D ? '3D ON' : '3D OFF'}</span>
+                  </button>
                   {/* Voice Narration Toggle + Quick Switch to Settings */}
                   <div className="inline-flex items-center rounded-full overflow-hidden border border-sky-300">
                     <button
@@ -474,6 +492,7 @@ export default function MethodStudio({
                   visualEngine={method.visualEngine}
                   visual={currentExample?.visual}
                   stepIndex={stepIndex}
+                  enable3D={enable3D}
                 />
               </div>
 

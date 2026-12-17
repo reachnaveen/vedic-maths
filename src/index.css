@@ -33,6 +33,69 @@
   background-size: 20px 20px;
 }
 
+/* 3D Perspective & Depth Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.perspective-1200 {
+  perspective: 1200px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-visible {
+  backface-visibility: visible;
+}
+
+/* Thick tactile 3D extruded tile depth */
+.tile-3d {
+  box-shadow:
+    0 6px 0 rgba(15, 23, 42, 0.14),
+    0 12px 22px -6px rgba(15, 23, 42, 0.18);
+}
+
+/* Holographic metallic sheen for 3D answer cards */
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+  }
+  55%, 100% {
+    transform: translateX(220%) skewX(-24deg);
+  }
+}
+.sheen-3d {
+  position: relative;
+  overflow: hidden;
+}
+.sheen-3d::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: sheenSweep 3.2s infinite ease-in-out;
+  pointer-events: none;
+}
+
+/* 3D Rotating Math Cube */
+@keyframes cubeSpin3D {
+  0% {
+    transform: rotateX(-20deg) rotateY(0deg);
+  }
+  50% {
+    transform: rotateX(22deg) rotateY(180deg);
+  }
+  100% {
+    transform: rotateX(-20deg) rotateY(360deg);
+  }
+}
+.animate-cube-3d {
+  animation: cubeSpin3D 11s infinite linear;
+}
+.animate-cube-3d-fast {
+  animation: cubeSpin3D 1.1s infinite linear;
+}
+
 /* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 8px;

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Volume2, VolumeX, Award, Map, Sparkles, X, Settings } from 'lucide-react';
-import ChapterMap from './components/ChapterMap';
+import GradeOperationMap from './components/GradeOperationMap';
 import MethodStudio from './components/MethodStudio';
 import SettingsPage from './components/SettingsPage';
 import AnimatedBackdrop from './components/AnimatedBackdrop';
@@ -18,7 +18,6 @@ export default function App() {
   const [progress, setProgress] = useState(() => loadProgress());
   const [showBadges, setShowBadges] = useState(false);
 
-  // Sync audio, jingles, and voice persona preferences + localStorage
   useEffect(() => {
     soundFX.setConfig({
       soundEnabled: progress.soundEnabled !== false,
@@ -40,16 +39,11 @@ export default function App() {
       .catch((err) => setError(err.message));
   }, []);
 
-  const allMethodsFlat = useMemo(() => {
-    if (!curriculum) return [];
-    const list = [];
-    for (const ch of curriculum.chapters) {
-      for (const m of ch.methods) {
-        list.push({ ...m, chapter: ch });
-      }
-    }
-    return list;
-  }, [curriculum]);
+  const allMethodsFlat = useMemo(() => curriculum?.methods || [], [curriculum]);
+  const opMap = useMemo(
+    () => Object.fromEntries((curriculum?.operations || []).map((o) => [o.id, o])),
+    [curriculum]
+  );
 
   const openMethod = async (methodMeta) => {
     voiceNarrator.stop();
@@ -146,7 +140,7 @@ export default function App() {
   const activeIdx = activeMethodData
     ? allMethodsFlat.findIndex((m) => m.id === activeMethodData.id)
     : -1;
-  const activeChapter = activeIdx >= 0 ? allMethodsFlat[activeIdx].chapter : null;
+  const activeOp = activeMethodData ? opMap[activeMethodData.operation] : null;
   const prevMethod = activeIdx > 0 ? allMethodsFlat[activeIdx - 1] : null;
   const nextMethod =
     activeIdx >= 0 && activeIdx + 1 < allMethodsFlat.length ? allMethodsFlat[activeIdx + 1] : null;
@@ -156,7 +150,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col relative">
-      {/* Gentle Animated Floating Math World Backdrop */}
       <AnimatedBackdrop />
 
       {/* Sticky Playful Navbar */}
@@ -183,7 +176,7 @@ export default function App() {
                 Speed Math Adventure
               </div>
               <div className="text-[11px] font-extrabold text-amber-700 hidden sm:block">
-                Fast, Fun Math Tricks for Kids!
+                3D Interactive Math Tricks by Grade!
               </div>
             </div>
           </button>
@@ -201,11 +194,10 @@ export default function App() {
                 className="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 border-2 border-amber-200 font-bold text-xs sm:text-sm text-slate-700 flex items-center gap-1.5 cursor-pointer"
               >
                 <Map className="w-4 h-4 text-amber-600" />
-                <span className="hidden md:inline">Adventure Map</span>
+                <span className="hidden md:inline">Skill Map</span>
               </button>
             )}
 
-            {/* Settings / Voice Config Button */}
             <button
               type="button"
               onClick={() => {
@@ -280,13 +272,13 @@ export default function App() {
           <div className="py-24 text-center space-y-3">
             <Sparkles className="w-10 h-10 text-amber-500 mx-auto animate-spin" />
             <div className="font-display font-bold text-xl text-slate-700">
-              Opening trick studio...
+              Opening 3D trick studio...
             </div>
           </div>
         ) : activeMethodData ? (
           <MethodStudio
             method={activeMethodData}
-            chapter={activeChapter}
+            operationMeta={activeOp}
             progress={progress}
             voiceEnabled={progress.voiceEnabled !== false}
             defaultSpeed={progress.defaultSpeed || 'normal'}
@@ -307,7 +299,7 @@ export default function App() {
             nextMethod={nextMethod}
           />
         ) : (
-          <ChapterMap
+          <GradeOperationMap
             curriculum={curriculum}
             progress={progress}
             onOpenMethod={openMethod}
@@ -368,7 +360,7 @@ export default function App() {
                       {m.badge?.name || m.methodName}
                     </div>
                     <div className="text-[11px] font-bold text-slate-500 mt-0.5">
-                      Method {m.methodNumber}
+                      {m.gradeLabel} • {m.operationLabel}
                     </div>
                   </button>
                 );

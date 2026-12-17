@@ -1,13 +1,13 @@
 # Speed Math Adventure 🦉⚡
 
-A kid-friendly interactive web application with animations, hands-on drag-and-drop workshops, and timed **Test Yourself** practice exercises covering every chapter and method from *Speed Math for Kids: The Fast, Fun Way to Do Basic Calculations* by Bill Handley.
+A kid-friendly **3D interactive web application** with voice narration, step-by-step guided practice, drag-and-drop workshops, and timed **Test Yourself** drills organized by **Grades (Grades 1–6+)** and **Operations (Multiply, Add, Subtract, Divide)**.
 
 ## Highlights
-- **20 Chapters + 5 Bonus Appendix Sections** (Divisibility Rules, Easy Percentages, Quick Estimating, Squaring Numbers Ending in 5, and Practice Sheets 1–7).
-- **58 Standalone Method JSON Files** under `public/data/ch01/` through `public/data/ch20/` and `public/data/bonus/`, indexed by `public/data/curriculum.json`.
-- **11 Animated Visual Trick Engines**: Reference Circles & Double Multiplication, Two Reference Numbers, Casting Out Nines Detective, Multiply by 11, Decimal Frog-Hop, Round & Adjust / Bridge 100, All from 9 Last from 10, Short/Circle/Factor/Direct Division, Butterfly Fractions, Criss-Cross One-Line Multiplication, and Bonus Tricks.
-- **Drag & Drop Workshops** for every worked example (with tap-to-place support, hints, confetti, and synthesized sound effects).
-- **Test Yourself & Beat the Calculator Mode** racing against Calc-Bot 3000 with stars and trick badges saved locally.
+- **Grouped by Grades & Operations**: 58 interactive math tricks organized across **Grades 1–2, Grade 3, Grade 4, Grade 5, and Grade 6+** and the 4 core operations (**Multiply, Add, Subtract, Divide**).
+- **Standalone JSON Method Files**: 58 JSON files organized under `public/data/multiply/`, `public/data/add/`, `public/data/subtract/`, and `public/data/divide/`, indexed by `public/data/curriculum.json`.
+- **3D Interactive Animations**: Interactive 3D spinning Math Cube, mouse-reactive 3D Tilt Cards, 3D perspective animated math stages with card-flip & holographic answer reveals, animated SVG arrows, fluttering butterfly wings, and hopping decimal frogs.
+- **Voice Narration & 3 Voice Personas**: Choose between **🦉 Pip the Owl**, **🤖 Robo-Calc**, and **🧚 Professor Sparkle** in the Settings page, with event-only musical jingles after steps and victories.
+- **4 Learning Modes per Trick**: Watch & Animate, Drag & Drop Play, Step-by-Step Guided Practice, and Test Yourself / Beat the Calculator.
 
 ## Getting Started
 
