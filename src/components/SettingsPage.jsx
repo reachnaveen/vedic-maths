@@ -11,11 +11,9 @@ import {
   CheckCircle2,
   RotateCcw,
   Gauge,
-  Palette,
-  LogOut
+  Palette
 } from 'lucide-react';
 import PipMascot from './PipMascot';
-import { GoogleGLogo } from './GoogleSignInModal';
 import {
   VOICE_PERSONAS,
   voiceNarrator,
@@ -26,15 +24,7 @@ import { BACKGROUND_THEMES, CRAYON_PRESETS } from '../utils/themes';
 
 const JINGLE_LIST = Object.values(JINGLE_STYLES);
 
-export default function SettingsPage({
-  progress,
-  googleUser,
-  onOpenGoogleSignIn,
-  onGoogleSignOut,
-  onUpdate,
-  onResetProgress,
-  onBack
-}) {
+export default function SettingsPage({ progress, onUpdate, onResetProgress, onBack }) {
   const [testingVoiceId, setTestingVoiceId] = useState(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -97,55 +87,6 @@ export default function SettingsPage({
           Customize your background world, pick your favorite math narrator voice, and tune step &amp; victory jingles!
         </p>
       </div>
-
-      {/* Account & Google Sign-In Card */}
-      <section className="bg-white rounded-3xl border-3 border-sky-200 p-5 sm:p-6 shadow-md flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
-          {googleUser?.picture ? (
-            <img
-              src={googleUser.picture}
-              alt={googleUser.name}
-              referrerPolicy="no-referrer"
-              className="w-12 h-12 rounded-2xl border-2 border-sky-300 object-cover shadow-xs"
-            />
-          ) : (
-            <div className="w-12 h-12 rounded-2xl bg-sky-50 border-2 border-sky-200 flex items-center justify-center">
-              <GoogleGLogo className="w-6 h-6" />
-            </div>
-          )}
-          <div>
-            <div className="font-display font-bold text-lg text-slate-900">
-              {googleUser ? `Signed in as ${googleUser.name}` : 'Playing as Guest Explorer'}
-            </div>
-            <p className="text-xs font-bold text-slate-500">
-              {googleUser
-                ? `${googleUser.email || 'Google Account'} • Stars & settings saved for your profile on this browser.`
-                : 'Sign in with Google to keep your own personal Star Backpack, Buddy Avatar & Background World!'}
-            </p>
-          </div>
-        </div>
-
-        {googleUser ? (
-          <button
-            type="button"
-            onClick={onGoogleSignOut}
-            className="btn-3d px-4 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 text-rose-700 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer"
-          >
-            <LogOut className="w-4 h-4" /> Sign Out
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={() => {
-              soundFX.click();
-              onOpenGoogleSignIn();
-            }}
-            className="btn-3d px-5 py-2.5 rounded-2xl bg-white hover:bg-sky-50 border-2 border-sky-300 border-b-4 font-display font-bold text-sm text-slate-800 flex items-center gap-2 cursor-pointer shadow-xs"
-          >
-            <GoogleGLogo className="w-4 h-4" /> Sign in with Google
-          </button>
-        )}
-      </section>
 
       <PipMascot
         mood={isSpeaking ? 'excited' : 'happy'}

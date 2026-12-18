@@ -11,7 +11,6 @@ export default function StorybookSkyHeader({
   curriculum,
   continueMethod,
   buddy,
-  googleUser = null,
   themeId = 'meadow',
   customBgTop = '#BAE6FD',
   customBgBottom = '#FBCFE8',
@@ -85,7 +84,6 @@ export default function StorybookSkyHeader({
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/92 border-2 border-amber-300 text-amber-900 font-extrabold text-xs sm:text-sm shadow-xs">
             <span className="text-base">{buddy.emoji}</span>
             <span>
-              {googleUser ? `Welcome, ${googleUser.givenName}! • ` : ''}
               {theme.emoji} {theme.name} World • {curriculum.totalMethods} Fun 3D Tricks!
             </span>
           </div>
