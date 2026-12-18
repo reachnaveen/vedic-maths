@@ -28,6 +28,7 @@ export default function GradeOperationMap({
   curriculum,
   progress,
   buddy,
+  googleUser = null,
   themeId = 'meadow',
   customBgTop,
   customBgBottom,
@@ -103,6 +104,7 @@ export default function GradeOperationMap({
         curriculum={curriculum}
         continueMethod={continueMethod}
         buddy={buddy}
+        googleUser={googleUser}
         themeId={themeId}
         customBgTop={customBgTop}
         customBgBottom={customBgBottom}

@@ -1,11 +1,22 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Volume2, VolumeX, Award, Map, Sparkles, X, Settings, Palette } from 'lucide-react';
+import { Volume2, VolumeX, Award, Map, Sparkles, X, Settings, Palette, LogOut } from 'lucide-react';
 import GradeOperationMap from './components/GradeOperationMap';
 import MethodStudio from './components/MethodStudio';
 import SettingsPage from './components/SettingsPage';
 import AnimatedBackdrop from './components/AnimatedBackdrop';
-import { loadProgress, saveProgress, getDefaultProgress } from './utils/storage';
+import GoogleSignInModal, { GoogleGLogo } from './components/GoogleSignInModal';
+import {
+  loadProgress,
+  saveProgress,
+  mergeProgress,
+  getDefaultProgress
+} from './utils/storage';
+import {
+  loadSavedGoogleUser,
+  saveGoogleUser,
+  clearGoogleUser
+} from './utils/googleAuth';
 import { soundFX } from './utils/sound';
 import { voiceNarrator, getPersonaById } from './utils/voice';
 import { BUDDY_AVATARS, getBuddyById, toFriendlyTitle } from './utils/formatTitle';
@@ -17,10 +28,13 @@ export default function App() {
   const [showSettings, setShowSettings] = useState(false);
   const [loadingMethod, setLoadingMethod] = useState(false);
   const [error, setError] = useState(null);
-  const [progress, setProgress] = useState(() => loadProgress());
+  const [googleUser, setGoogleUser] = useState(() => loadSavedGoogleUser());
+  const [progress, setProgress] = useState(() => loadProgress(loadSavedGoogleUser()?.sub));
   const [showBadges, setShowBadges] = useState(false);
   const [showBuddyPicker, setShowBuddyPicker] = useState(false);
   const [showThemePicker, setShowThemePicker] = useState(false);
+  const [showGoogleModal, setShowGoogleModal] = useState(false);
+  const [showAccountMenu, setShowAccountMenu] = useState(false);
 
   useEffect(() => {
     soundFX.setConfig({
@@ -30,11 +44,12 @@ export default function App() {
     });
     voiceNarrator.setEnabled(progress.voiceEnabled !== false);
     voiceNarrator.setPersona(progress.voicePersona || 'pip');
-    saveProgress(progress);
-  }, [progress]);
+    saveProgress(progress, googleUser?.sub);
+  }, [progress, googleUser]);
 
   useEffect(() => {
-    fetch('./data/curriculum.json')
+    const baseUrl = import.meta.env.BASE_URL || './';
+    fetch(`${baseUrl}data/curriculum.json`)
       .then((res) => {
         if (!res.ok) throw new Error(`Failed to load curriculum (${res.status})`);
         return res.json();
@@ -56,7 +71,8 @@ export default function App() {
     setLoadingMethod(true);
     setError(null);
     try {
-      const res = await fetch(`./${methodMeta.jsonPath}`);
+      const baseUrl = import.meta.env.BASE_URL || './';
+      const res = await fetch(`${baseUrl}${methodMeta.jsonPath}`);
       if (!res.ok) throw new Error(`Failed to load ${methodMeta.jsonPath}`);
       const data = await res.json();
       setActiveMethodData(data);
@@ -103,6 +119,25 @@ export default function App() {
 
   const updateSettings = (patch) => {
     setProgress((prev) => ({ ...prev, ...patch }));
+  };
+
+  const handleGoogleSignInSuccess = (user) => {
+    saveGoogleUser(user);
+    const existingUserProgress = loadProgress(user.sub);
+    const merged = mergeProgress(existingUserProgress, progress);
+    saveProgress(merged, user.sub);
+    setGoogleUser(user);
+    setProgress(merged);
+    setShowGoogleModal(false);
+    setShowAccountMenu(false);
+  };
+
+  const handleGoogleSignOut = () => {
+    soundFX.click();
+    clearGoogleUser();
+    setGoogleUser(null);
+    setProgress(loadProgress(null));
+    setShowAccountMenu(false);
   };
 
   const resetQuestProgress = () => {
@@ -206,10 +241,11 @@ export default function App() {
                   setShowSettings(false);
                   setActiveMethodData(null);
                 }}
-                className="btn-3d px-3.5 py-2 rounded-full bg-sky-100 hover:bg-sky-200 border-b-3 border-sky-300 font-display font-bold text-xs sm:text-sm text-sky-900 flex items-center gap-1.5 cursor-pointer"
+                className="btn-3d px-3 py-2 rounded-full bg-sky-100 hover:bg-sky-200 border-b-3 border-sky-300 font-display font-bold text-xs sm:text-sm text-sky-900 flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
               >
-                <Map className="w-4 h-4 text-sky-600" />
-                <span className="hidden md:inline">Adventure Map</span>
+                <Map className="w-4 h-4 text-sky-600 shrink-0" />
+                <span className="hidden lg:inline">Adventure Map</span>
+                <span className="hidden md:inline lg:hidden">Map</span>
               </button>
             )}
 
@@ -220,6 +256,7 @@ export default function App() {
                 onClick={() => {
                   soundFX.pop();
                   setShowBuddyPicker(false);
+                  setShowAccountMenu(false);
                   setShowThemePicker((v) => !v);
                 }}
                 title="Customize Background World"
@@ -284,6 +321,8 @@ export default function App() {
                 type="button"
                 onClick={() => {
                   soundFX.pop();
+                  setShowThemePicker(false);
+                  setShowAccountMenu(false);
                   setShowBuddyPicker((v) => !v);
                 }}
                 title="Pick your Buddy Sticker!"
@@ -375,6 +414,102 @@ export default function App() {
                 <VolumeX className="w-4 h-4 text-slate-400" />
               )}
             </button>
+
+            {/* Google Sign-In / Profile Pill */}
+            {googleUser ? (
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFX.pop();
+                    setShowThemePicker(false);
+                    setShowBuddyPicker(false);
+                    setShowAccountMenu((v) => !v);
+                  }}
+                  title={`Signed in as ${googleUser.name}`}
+                  className="btn-3d pl-1.5 pr-3 py-1 rounded-full bg-white hover:bg-sky-50 border-2 border-sky-300 font-extrabold text-xs sm:text-sm text-slate-800 flex items-center gap-1.5 cursor-pointer"
+                >
+                  {googleUser.picture ? (
+                    <img
+                      src={googleUser.picture}
+                      alt={googleUser.givenName}
+                      referrerPolicy="no-referrer"
+                      className="w-7 h-7 rounded-full border border-sky-200 object-cover"
+                    />
+                  ) : (
+                    <span className="w-7 h-7 rounded-full bg-sky-500 text-white font-display font-bold text-xs flex items-center justify-center">
+                      {(googleUser.givenName || 'G')[0].toUpperCase()}
+                    </span>
+                  )}
+                  <span className="hidden md:inline max-w-[90px] truncate">
+                    {googleUser.givenName}
+                  </span>
+                </button>
+
+                <AnimatePresence>
+                  {showAccountMenu && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -8, scale: 0.92 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -6, scale: 0.92 }}
+                      className="absolute right-0 mt-2 w-64 bg-white rounded-3xl border-3 border-sky-200 shadow-xl p-4 z-50 space-y-3"
+                    >
+                      <div className="flex items-center gap-3">
+                        {googleUser.picture ? (
+                          <img
+                            src={googleUser.picture}
+                            alt={googleUser.name}
+                            referrerPolicy="no-referrer"
+                            className="w-10 h-10 rounded-full border-2 border-sky-200 object-cover"
+                          />
+                        ) : (
+                          <span className="w-10 h-10 rounded-full bg-sky-500 text-white font-display font-bold flex items-center justify-center">
+                            {(googleUser.givenName || 'G')[0].toUpperCase()}
+                          </span>
+                        )}
+                        <div className="min-w-0">
+                          <div className="font-display font-bold text-sm text-slate-900 truncate">
+                            {googleUser.name}
+                          </div>
+                          {googleUser.email && (
+                            <div className="text-[11px] font-bold text-slate-500 truncate">
+                              {googleUser.email}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-2.5 py-1.5">
+                        ⭐ Progress saved for {googleUser.givenName} in this browser
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={handleGoogleSignOut}
+                        className="w-full py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-extrabold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                      >
+                        <LogOut className="w-3.5 h-3.5" /> Sign Out (Switch to Guest)
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  soundFX.click();
+                  setShowThemePicker(false);
+                  setShowBuddyPicker(false);
+                  setShowGoogleModal(true);
+                }}
+                title="Sign in with Google"
+                className="btn-3d px-3 py-1.5 rounded-full bg-white hover:bg-sky-50 border-2 border-sky-300 font-extrabold text-xs sm:text-sm text-slate-700 flex items-center gap-1.5 cursor-pointer shadow-xs whitespace-nowrap shrink-0"
+              >
+                <GoogleGLogo className="w-4 h-4 shrink-0" />
+                <span className="hidden sm:inline">Sign in</span>
+              </button>
+            )}
           </div>
         </div>
       </header>
@@ -390,6 +525,9 @@ export default function App() {
         {showSettings ? (
           <SettingsPage
             progress={progress}
+            googleUser={googleUser}
+            onOpenGoogleSignIn={() => setShowGoogleModal(true)}
+            onGoogleSignOut={handleGoogleSignOut}
             onUpdate={updateSettings}
             onResetProgress={resetQuestProgress}
             onBack={() => setShowSettings(false)}
@@ -436,6 +574,7 @@ export default function App() {
             curriculum={curriculum}
             progress={progress}
             buddy={activeBuddy}
+            googleUser={googleUser}
             themeId={progress.bgTheme || 'meadow'}
             customBgTop={progress.customBgTop}
             customBgBottom={progress.customBgBottom}
@@ -506,6 +645,15 @@ export default function App() {
           </motion.div>
         </div>
       )}
+      {/* Google Sign-In Modal */}
+      <AnimatePresence>
+        {showGoogleModal && (
+          <GoogleSignInModal
+            onSuccess={handleGoogleSignInSuccess}
+            onClose={() => setShowGoogleModal(false)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
